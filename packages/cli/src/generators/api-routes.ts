@@ -2,7 +2,7 @@ import { entityName } from './names.js';
 import type { FileWriter } from './files.js';
 
 /**
- * Generate a Hono CRUD route file for a domain.
+ * Generate a Hono CRUD route file backed by Drizzle.
  */
 export function generateRouteFile(
 	w: FileWriter,
@@ -15,18 +15,19 @@ export function generateRouteFile(
 	w.write(
 		`${routesPath}/${domain}.ts`,
 		`import { Hono } from 'hono';
-import { ${Name}, ${Name}Create, ${Name}Update } from '${scope}/sdk';
+import { eq } from 'drizzle-orm';
+import { ${Name}Create, ${Name}Update } from '${scope}/sdk';
+import { db, ${domain} } from '${scope}/db';
 
 export const ${domain}Routes = new Hono();
 
-const store = new Map<string, any>();
-
 ${domain}Routes.get('/', (c) => {
-\treturn c.json({ ok: true, result: [...store.values()] });
+\tconst items = db.select().from(${domain}).all();
+\treturn c.json({ ok: true, result: items });
 });
 
 ${domain}Routes.get('/:id', (c) => {
-\tconst item = store.get(c.req.param('id'));
+\tconst item = db.select().from(${domain}).where(eq(${domain}.id, c.req.param('id'))).get();
 \tif (!item) return c.json({ ok: false, error: { code: 'NOT_FOUND', message: '${Name} not found' } }, 404);
 \treturn c.json({ ok: true, result: item });
 });
@@ -37,30 +38,31 @@ ${domain}Routes.post('/', async (c) => {
 \tif (!parsed.success) {
 \t\treturn c.json({ ok: false, error: { code: 'VALIDATION', message: 'Invalid input', context: parsed.error.issues } }, 400);
 \t}
-\tconst id = crypto.randomUUID();
-\tconst now = new Date().toISOString();
-\tconst item = { id, ...parsed.data, createdAt: now, updatedAt: now };
-\tstore.set(id, item);
+\tconst item = db.insert(${domain}).values(parsed.data).returning().get();
 \treturn c.json({ ok: true, result: item }, 201);
 });
 
 ${domain}Routes.patch('/:id', async (c) => {
-\tconst existing = store.get(c.req.param('id'));
+\tconst id = c.req.param('id');
+\tconst existing = db.select().from(${domain}).where(eq(${domain}.id, id)).get();
 \tif (!existing) return c.json({ ok: false, error: { code: 'NOT_FOUND', message: '${Name} not found' } }, 404);
 \tconst body = await c.req.json();
 \tconst parsed = ${Name}Update.safeParse(body);
 \tif (!parsed.success) {
 \t\treturn c.json({ ok: false, error: { code: 'VALIDATION', message: 'Invalid input', context: parsed.error.issues } }, 400);
 \t}
-\tconst updated = { ...existing, ...parsed.data, updatedAt: new Date().toISOString() };
-\tstore.set(c.req.param('id'), updated);
+\tconst updated = db.update(${domain})
+\t\t.set({ ...parsed.data, updatedAt: new Date().toISOString() })
+\t\t.where(eq(${domain}.id, id))
+\t\t.returning()
+\t\t.get();
 \treturn c.json({ ok: true, result: updated });
 });
 
 ${domain}Routes.delete('/:id', (c) => {
-\tif (!store.delete(c.req.param('id'))) {
-\t\treturn c.json({ ok: false, error: { code: 'NOT_FOUND', message: '${Name} not found' } }, 404);
-\t}
+\tconst id = c.req.param('id');
+\tconst deleted = db.delete(${domain}).where(eq(${domain}.id, id)).returning().get();
+\tif (!deleted) return c.json({ ok: false, error: { code: 'NOT_FOUND', message: '${Name} not found' } }, 404);
 \treturn c.json({ ok: true, result: { deleted: true } });
 });
 `,
@@ -68,7 +70,7 @@ ${domain}Routes.delete('/:id', (c) => {
 }
 
 /**
- * Generate the Hono API entry point that mounts all domain routes.
+ * Generate the Hono API entry point.
  */
 export function generateApiEntry(
 	w: FileWriter,

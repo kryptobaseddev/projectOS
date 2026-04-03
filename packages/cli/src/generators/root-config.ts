@@ -26,6 +26,12 @@ export function generateRootConfigs(
 					test: 'vitest',
 					lint: 'biome check .',
 					'lint:fix': 'biome check --write .',
+					...(isApiServer
+						? {
+								'db:push': 'cd packages/db && npx drizzle-kit push',
+								'db:studio': 'cd packages/db && npx drizzle-kit studio',
+							}
+						: {}),
 				},
 				devDependencies: {
 					'@biomejs/biome': '^1.9.0',

@@ -14,6 +14,8 @@ import {
 	generateApiEntry,
 	generateAgentsMd,
 	generateManifest,
+	generateDatabasePackage,
+	generateFrontendPackage,
 } from '../generators/index.js';
 
 const InitInput = z.object({
@@ -98,13 +100,25 @@ export const initCommand = defineCommand({
 		}, ['../contracts']);
 		w.write('packages/sdk/src/index.ts', `export * from '${scope}/contracts';\nexport { type Result, ok, err } from '${scope}/io';\n`);
 
-		// 5. API server (if applicable)
+		// 5. Database package
+		if (isApiServer) {
+			generateDatabasePackage(w, scope, domainList);
+		}
+
+		// 6. API server (if applicable)
 		if (isApiServer) {
 			generatePackage(w, 'packages/api', {
 				name: `${scope}/api`,
 				description: `${name} API server`,
 				scripts: { dev: 'node --watch --experimental-strip-types src/index.ts', start: 'node dist/index.js' },
-				dependencies: { [`${scope}/sdk`]: 'workspace:*', hono: '^4.6.0', '@hono/node-server': '^1.13.0', zod: '^3.24.0' },
+				dependencies: {
+					[`${scope}/sdk`]: 'workspace:*',
+					[`${scope}/db`]: 'workspace:*',
+					hono: '^4.6.0',
+					'@hono/node-server': '^1.13.0',
+					'drizzle-orm': '^0.44.0',
+					zod: '^3.24.0',
+				},
 				devDependencies: { '@types/node': '^22.0.0' },
 			}, ['../contracts'], { composite: false, incremental: false });
 			for (const domain of domainList) {
@@ -113,7 +127,12 @@ export const initCommand = defineCommand({
 			generateApiEntry(w, 'packages/api/src', domainList, name);
 		}
 
-		// 6. Documentation
+		// 7. Frontend package
+		if (isApiServer) {
+			generateFrontendPackage(w, name, scope, description, domainList);
+		}
+
+		// 8. Documentation
 		generateAgentsMd(w, name, description, type, framework, domainList, isApiServer);
 		generateManifest(w, name, description, type, framework, domainList, isApiServer);
 
