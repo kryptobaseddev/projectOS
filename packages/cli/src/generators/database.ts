@@ -77,29 +77,45 @@ ${fields}
 ${tableExports.join('\n')}`,
 	);
 
-	// Database client (resolves path relative to this file, not cwd)
-	w.write(
-		'packages/db/src/client.ts',
-		`import Database from 'better-sqlite3';
-import { drizzle } from 'drizzle-orm/better-sqlite3';
-import * as schema from './schema.js';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+	// Database client — auto-creates data dir AND tables on first import
+	// Build CREATE TABLE SQL statements
+	const createStatements: string[] = [];
+	for (const domain of domains) {
+		const isTag = domain === 'tags';
+		const cols = isTag
+			? 'name TEXT NOT NULL, color TEXT'
+			: "title TEXT NOT NULL, content TEXT DEFAULT ''";
+		createStatements.push(
+			`sqlite.exec("CREATE TABLE IF NOT EXISTS ${domain} (id TEXT PRIMARY KEY, ${cols}, status TEXT NOT NULL DEFAULT 'active', tags TEXT DEFAULT '[]', created_at TEXT NOT NULL, updated_at TEXT NOT NULL)");`,
+		);
+	}
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const defaultDbPath = path.resolve(__dirname, '..', 'data', 'local.db');
-const dbPath = process.env.DATABASE_URL ?? defaultDbPath;
-const dbDir = path.dirname(dbPath);
-if (!fs.existsSync(dbDir)) fs.mkdirSync(dbDir, { recursive: true });
+	const clientLines = [
+		"import Database from 'better-sqlite3';",
+		"import { drizzle } from 'drizzle-orm/better-sqlite3';",
+		"import * as schema from './schema.js';",
+		"import fs from 'node:fs';",
+		"import path from 'node:path';",
+		"import { fileURLToPath } from 'node:url';",
+		'',
+		'const __dirname = path.dirname(fileURLToPath(import.meta.url));',
+		"const defaultDbPath = path.resolve(__dirname, '..', 'data', 'local.db');",
+		'const dbPath = process.env.DATABASE_URL ?? defaultDbPath;',
+		'const dbDir = path.dirname(dbPath);',
+		"if (!fs.existsSync(dbDir)) fs.mkdirSync(dbDir, { recursive: true });",
+		'',
+		'const sqlite = new Database(dbPath);',
+		"sqlite.pragma('journal_mode = WAL');",
+		'',
+		'// Auto-create tables on first import',
+		...createStatements,
+		'',
+		'export const db = drizzle(sqlite, { schema });',
+		'export { schema };',
+		'',
+	];
 
-const sqlite = new Database(dbPath);
-sqlite.pragma('journal_mode = WAL');
-
-export const db = drizzle(sqlite, { schema });
-export { schema };
-`,
-	);
+	w.write('packages/db/src/client.ts', clientLines.join('\n'));
 
 	// Barrel
 	w.write(
