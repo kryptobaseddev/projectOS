@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://projectos.dev/schemas/core/AuditMeta.json",
+  "x-projectos-domain": "core",
+  "x-projectos-qualified-name": "core.AuditMeta",
+  "$ref": "#/definitions/AuditMeta",
+  "definitions": {
+    "AuditMeta": {
+      "type": "object",
+      "properties": {
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "createdAt",
+        "updatedAt",
+        "createdBy",
+        "updatedBy"
+      ],
+      "additionalProperties": false,
+      "description": "Audit trail with actor information"
+    }
+  }
+}

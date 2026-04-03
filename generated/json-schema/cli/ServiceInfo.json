@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://projectos.dev/schemas/cli/ServiceInfo.json",
+  "x-projectos-domain": "cli",
+  "x-projectos-qualified-name": "cli.ServiceInfo",
+  "$ref": "#/definitions/ServiceInfo",
+  "definitions": {
+    "ServiceInfo": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Unique service name"
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable service description"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Names of services this depends on"
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether the service is enabled"
+        }
+      },
+      "required": [
+        "name",
+        "description"
+      ],
+      "additionalProperties": false,
+      "description": "Metadata about a registered service"
+    }
+  }
+}

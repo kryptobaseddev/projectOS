@@ -1,0 +1,33 @@
+{
+  "name": "@projectos/cli-kernel",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Reusable CLI kernel runtime — daemon, services, IPC, Citty integration",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@projectos/contracts": "workspace:*",
+    "@projectos/io": "workspace:*",
+    "citty": "^0.1.6",
+    "env-paths": "^3.0.0",
+    "tree-kill": "^1.2.2",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@forge-ts/cli": "^0.23.0",
+    "@types/node": "^22.0.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.7.0"
+  }
+}

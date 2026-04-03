@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://projectos.dev/schemas/cli/ServiceCommand.json",
+  "x-projectos-domain": "cli",
+  "x-projectos-qualified-name": "cli.ServiceCommand",
+  "$ref": "#/definitions/ServiceCommand",
+  "definitions": {
+    "ServiceCommand": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Dot-namespaced command path (e.g., \"codegen.run\")"
+        },
+        "description": {
+          "type": "string",
+          "description": "What this command does"
+        },
+        "service": {
+          "type": "string",
+          "description": "Name of the service that handles this command"
+        },
+        "requiresDaemon": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether this command requires a running daemon"
+        }
+      },
+      "required": [
+        "path",
+        "description",
+        "service"
+      ],
+      "additionalProperties": false,
+      "description": "A command registered by a service"
+    }
+  }
+}

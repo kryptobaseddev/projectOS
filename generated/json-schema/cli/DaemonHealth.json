@@ -1,0 +1,111 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://projectos.dev/schemas/cli/DaemonHealth.json",
+  "x-projectos-domain": "cli",
+  "x-projectos-qualified-name": "cli.DaemonHealth",
+  "$ref": "#/definitions/DaemonHealth",
+  "definitions": {
+    "DaemonHealth": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "healthy",
+            "degraded",
+            "unhealthy"
+          ],
+          "description": "Overall daemon health"
+        },
+        "pid": {
+          "type": "integer",
+          "description": "Daemon process ID"
+        },
+        "uptime": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds since daemon start"
+        },
+        "services": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Service name"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "initializing",
+                  "running",
+                  "stopped",
+                  "error"
+                ],
+                "description": "Current state of a service"
+              },
+              "lastCheck": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Timestamp of last health check"
+              },
+              "message": {
+                "type": "string",
+                "description": "Status message or error detail"
+              },
+              "metadata": {
+                "type": "object",
+                "additionalProperties": {},
+                "description": "Service-specific health data"
+              }
+            },
+            "required": [
+              "name",
+              "status"
+            ],
+            "additionalProperties": false,
+            "description": "Health report for a single service"
+          },
+          "description": "Per-service health reports"
+        },
+        "memory": {
+          "type": "object",
+          "properties": {
+            "heapUsed": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Heap used in bytes"
+            },
+            "heapTotal": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Total heap in bytes"
+            },
+            "rss": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Resident set size in bytes"
+            }
+          },
+          "required": [
+            "heapUsed",
+            "heapTotal",
+            "rss"
+          ],
+          "additionalProperties": false,
+          "description": "Memory usage"
+        }
+      },
+      "required": [
+        "status",
+        "pid",
+        "uptime",
+        "services",
+        "memory"
+      ],
+      "additionalProperties": false,
+      "description": "Full daemon health report"
+    }
+  }
+}

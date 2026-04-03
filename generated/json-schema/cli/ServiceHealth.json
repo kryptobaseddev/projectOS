@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://projectos.dev/schemas/cli/ServiceHealth.json",
+  "x-projectos-domain": "cli",
+  "x-projectos-qualified-name": "cli.ServiceHealth",
+  "$ref": "#/definitions/ServiceHealth",
+  "definitions": {
+    "ServiceHealth": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Service name"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "initializing",
+            "running",
+            "stopped",
+            "error"
+          ],
+          "description": "Current state of a service"
+        },
+        "lastCheck": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of last health check"
+        },
+        "message": {
+          "type": "string",
+          "description": "Status message or error detail"
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": {},
+          "description": "Service-specific health data"
+        }
+      },
+      "required": [
+        "name",
+        "status"
+      ],
+      "additionalProperties": false,
+      "description": "Health report for a single service"
+    }
+  }
+}

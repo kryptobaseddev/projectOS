@@ -1,0 +1,24 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "codegen": {
+      "dependsOn": ["@projectos/contracts#build"],
+      "outputs": ["generated/**", "packages/sdk/src/generated/**"],
+      "inputs": ["packages/contracts/src/**/*.schema.ts"]
+    },
+    "typecheck": {
+      "dependsOn": ["^build"]
+    },
+    "test": {
+      "dependsOn": ["build"]
+    },
+    "lint": {},
+    "clean": {
+      "cache": false
+    }
+  }
+}

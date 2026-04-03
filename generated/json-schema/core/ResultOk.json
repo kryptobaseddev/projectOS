@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://projectos.dev/schemas/core/ResultOk.json",
+  "x-projectos-domain": "core",
+  "x-projectos-qualified-name": "core.ResultOk",
+  "$ref": "#/definitions/ResultOk",
+  "definitions": {
+    "ResultOk": {
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "value": {}
+      },
+      "required": [
+        "ok"
+      ],
+      "additionalProperties": false,
+      "description": "Successful result envelope"
+    }
+  }
+}

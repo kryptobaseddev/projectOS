@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://projectos.dev/schemas/cli/IpcEvent.json",
+  "x-projectos-domain": "cli",
+  "x-projectos-qualified-name": "cli.IpcEvent",
+  "$ref": "#/definitions/IpcEvent",
+  "definitions": {
+    "IpcEvent": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Event type (e.g., \"task.progress\", \"service.status\")"
+        },
+        "data": {
+          "description": "Event payload"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 event timestamp"
+        }
+      },
+      "required": [
+        "type",
+        "timestamp"
+      ],
+      "additionalProperties": false,
+      "description": "Push event from daemon to connected clients"
+    }
+  }
+}

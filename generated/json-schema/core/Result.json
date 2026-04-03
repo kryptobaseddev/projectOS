@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://projectos.dev/schemas/core/Result.json",
+  "x-projectos-domain": "core",
+  "x-projectos-qualified-name": "core.Result",
+  "$ref": "#/definitions/Result",
+  "definitions": {
+    "Result": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "const": true
+            },
+            "value": {}
+          },
+          "required": [
+            "ok"
+          ],
+          "additionalProperties": false,
+          "description": "Successful result envelope"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "const": false
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "context": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "ok",
+            "error"
+          ],
+          "additionalProperties": false,
+          "description": "Error result envelope"
+        }
+      ],
+      "description": "Discriminated union result type — ok: true with value, or ok: false with error"
+    }
+  }
+}

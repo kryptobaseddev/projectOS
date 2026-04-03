@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://projectos.dev/schemas/core/PageInfo.json",
+  "x-projectos-domain": "core",
+  "x-projectos-qualified-name": "core.PageInfo",
+  "$ref": "#/definitions/PageInfo",
+  "definitions": {
+    "PageInfo": {
+      "type": "object",
+      "properties": {
+        "hasNextPage": {
+          "type": "boolean"
+        },
+        "hasPreviousPage": {
+          "type": "boolean"
+        },
+        "startCursor": {
+          "type": "string"
+        },
+        "endCursor": {
+          "type": "string"
+        },
+        "totalCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "hasNextPage",
+        "hasPreviousPage"
+      ],
+      "additionalProperties": false,
+      "description": "Pagination metadata returned with paginated results"
+    }
+  }
+}

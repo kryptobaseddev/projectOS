@@ -1,0 +1,35 @@
+{
+  "name": "@projectos/codegen",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Codegen pipeline: Zod schemas -> JSON Schema -> SDK barrel exports",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "pos-codegen": "./dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "codegen": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@projectos/contracts": "workspace:*",
+    "glob": "^11.0.0",
+    "zod": "^3.24.0",
+    "zod-to-json-schema": "^3.24.0"
+  },
+  "devDependencies": {
+    "@forge-ts/cli": "^0.23.0",
+    "@types/node": "^22.0.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.7.0"
+  }
+}

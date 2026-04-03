@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://projectos.dev/schemas/cli/CliConfig.json",
+  "x-projectos-domain": "cli",
+  "x-projectos-qualified-name": "cli.CliConfig",
+  "$ref": "#/definitions/CliConfig",
+  "definitions": {
+    "CliConfig": {
+      "type": "object",
+      "properties": {
+        "json": {
+          "type": "boolean",
+          "default": false,
+          "description": "Machine-readable JSON output"
+        },
+        "quiet": {
+          "type": "boolean",
+          "default": false,
+          "description": "Suppress non-essential output"
+        },
+        "verbose": {
+          "type": "boolean",
+          "default": false,
+          "description": "Detailed output for debugging"
+        },
+        "timeout": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 30000,
+          "description": "Request timeout in ms"
+        },
+        "socket": {
+          "type": "string",
+          "description": "Path or address of daemon socket"
+        }
+      },
+      "additionalProperties": false,
+      "description": "CLI runtime configuration from global flags"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://projectos.dev/schemas/core/SoftDeletable.json",
+  "x-projectos-domain": "core",
+  "x-projectos-qualified-name": "core.SoftDeletable",
+  "$ref": "#/definitions/SoftDeletable",
+  "definitions": {
+    "SoftDeletable": {
+      "type": "object",
+      "properties": {
+        "deletedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "deletedAt"
+      ],
+      "additionalProperties": false,
+      "description": "Soft-delete marker"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://projectos.dev/schemas/core/Versioned.json",
+  "x-projectos-domain": "core",
+  "x-projectos-qualified-name": "core.Versioned",
+  "$ref": "#/definitions/Versioned",
+  "definitions": {
+    "Versioned": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "additionalProperties": false,
+      "description": "Optimistic concurrency version field"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://projectos.dev/schemas/core/OffsetPagination.json",
+  "x-projectos-domain": "core",
+  "x-projectos-qualified-name": "core.OffsetPagination",
+  "$ref": "#/definitions/OffsetPagination",
+  "definitions": {
+    "OffsetPagination": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "default": 20
+        }
+      },
+      "additionalProperties": false,
+      "description": "Offset-based pagination parameters"
+    }
+  }
+}

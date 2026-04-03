@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://projectos.dev/schemas/cli/ServiceStatus.json",
+  "x-projectos-domain": "cli",
+  "x-projectos-qualified-name": "cli.ServiceStatus",
+  "$ref": "#/definitions/ServiceStatus",
+  "definitions": {
+    "ServiceStatus": {
+      "type": "string",
+      "enum": [
+        "initializing",
+        "running",
+        "stopped",
+        "error"
+      ],
+      "description": "Current state of a service"
+    }
+  }
+}

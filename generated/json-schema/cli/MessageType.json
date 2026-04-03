@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://projectos.dev/schemas/cli/MessageType.json",
+  "x-projectos-domain": "cli",
+  "x-projectos-qualified-name": "cli.MessageType",
+  "$ref": "#/definitions/MessageType",
+  "definitions": {
+    "MessageType": {
+      "type": "string",
+      "enum": [
+        "request",
+        "response",
+        "event"
+      ],
+      "description": "IPC message type"
+    }
+  }
+}

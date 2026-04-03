@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://projectos.dev/schemas/core/CursorPagination.json",
+  "x-projectos-domain": "core",
+  "x-projectos-qualified-name": "core.CursorPagination",
+  "$ref": "#/definitions/CursorPagination",
+  "definitions": {
+    "CursorPagination": {
+      "type": "object",
+      "properties": {
+        "cursor": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "default": 20
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "forward",
+            "backward"
+          ],
+          "default": "forward"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Cursor-based pagination parameters"
+    }
+  }
+}

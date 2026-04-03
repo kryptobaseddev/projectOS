@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://projectos.dev/schemas/core/Timestamps.json",
+  "x-projectos-domain": "core",
+  "x-projectos-qualified-name": "core.Timestamps",
+  "$ref": "#/definitions/Timestamps",
+  "definitions": {
+    "Timestamps": {
+      "type": "object",
+      "properties": {
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "createdAt",
+        "updatedAt"
+      ],
+      "additionalProperties": false,
+      "description": "Standard creation and modification timestamps"
+    }
+  }
+}

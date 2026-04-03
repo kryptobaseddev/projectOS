@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.turbo/
+*.tsbuildinfo
+.DS_Store
+*.log
+.cleo/
+*.d.ts.map
+forge-ts.config.d.ts
+forge-ts.config.js
+forge-ts.config.js.map
+forge-ts.config.d.ts.map
+packages/*/tsup.config.d.ts
+packages/*/tsup.config.d.ts.map
+packages/*/tsup.config.js
+packages/*/tsup.config.js.map

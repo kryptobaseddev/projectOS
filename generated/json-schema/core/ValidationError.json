@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://projectos.dev/schemas/core/ValidationError.json",
+  "x-projectos-domain": "core",
+  "x-projectos-qualified-name": "core.ValidationError",
+  "$ref": "#/definitions/ValidationError",
+  "definitions": {
+    "ValidationError": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "const": "VALIDATION"
+        },
+        "message": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string"
+        },
+        "expected": {
+          "type": "string"
+        },
+        "received": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "field"
+      ],
+      "additionalProperties": false,
+      "description": "Field-level validation error"
+    }
+  }
+}
