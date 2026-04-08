@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { zodToJsonSchema } from 'zod-to-json-schema';
+import { z } from 'zod';
 import type { DiscoveredSchema } from './discover.js';
 
 /**
@@ -45,9 +45,9 @@ export async function generateJsonSchemas(
 	const results: GeneratedJsonSchema[] = [];
 
 	for (const entry of schemas) {
-		const jsonSchema = zodToJsonSchema(entry.schema, {
-			name: entry.name,
-			$refStrategy: 'none',
+		const jsonSchema = z.toJSONSchema(entry.schema, {
+			target: 'draft-2020-12',
+			reused: 'inline',
 		});
 
 		// Add projectOS metadata

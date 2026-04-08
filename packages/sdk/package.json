@@ -1,6 +1,7 @@
 {
   "name": "@projectos/sdk",
-  "version": "0.1.0",
+  "version": "2026.4.1",
+  "private": true,
   "type": "module",
   "description": "ProjectOS SDK — re-exports contracts with runtime validators",
   "main": "./dist/index.js",
@@ -19,7 +20,7 @@
   "dependencies": {
     "@projectos/contracts": "workspace:*",
     "@projectos/io": "workspace:*",
-    "zod": "^3.24.0"
+    "zod": "^4.3.6"
   },
   "devDependencies": {
     "@forge-ts/cli": "^0.23.0",

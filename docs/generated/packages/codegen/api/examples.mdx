@@ -1,0 +1,50 @@
+---
+title: codegen — Examples
+description: Usage examples for the codegen package
+---
+
+All usage examples from the package, aggregated for quick reference.
+
+## `discover()`
+
+*Discover all schema files in the contracts package.*
+
+[View in API reference](/packages/codegen/api/functions#discover)
+
+```typescript
+const schemas = await discover('packages/contracts/dist');
+console.log(schemas.map(s => s.qualifiedName));
+```
+
+## `generateJsonSchemas()`
+
+*Convert each discovered Zod schema to JSON Schema and write output files.*
+
+[View in API reference](/packages/codegen/api/functions#generatejsonschemas)
+
+```typescript
+const jsonSchemas = await generateJsonSchemas(schemas, 'generated/json-schema');
+console.log(jsonSchemas.length);
+```
+
+## `generateSdkBarrel()`
+
+*Generate SDK barrel exports with validator functions.*
+
+[View in API reference](/packages/codegen/api/functions#generatesdkbarrel)
+
+```typescript
+const barrelPath = await generateSdkBarrel(schemas, 'packages/sdk/src/generated');
+console.log(`Generated barrel at ${barrelPath}`);
+```
+
+## `runPipeline()`
+
+*Run the codegen pipeline.*
+
+[View in API reference](/packages/codegen/api/functions#runpipeline)
+
+```typescript
+const result = await runPipeline({ rootDir: '/path/to/repo' });
+console.log(result.schemas.length);
+```

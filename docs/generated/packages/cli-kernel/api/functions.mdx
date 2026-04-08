@@ -1,0 +1,530 @@
+---
+title: cli-kernel — Functions
+description: Functions and classes for the cli-kernel package
+---
+
+Functions and classes exported by this package.
+
+## resolveAppPaths(appName)
+
+Resolve platform-specific application paths for the given app name.
+
+**Signature**
+
+```typescript
+(appName: string) => AppPaths
+```
+
+**Parameters**
+
+| Name      | Type     | Description                                     |
+| --------- | -------- | ----------------------------------------------- |
+| `appName` | `string` | Application name used to derive directory paths |
+
+**Returns** — Resolved filesystem paths for data, config, cache, log, and temp directories
+
+**Example**
+
+```typescript
+const paths = resolveAppPaths('myapp');
+console.log(paths.data); // ~/.local/share/myapp
+```
+
+## daemonize(scriptPath, args, logPath)
+
+Fork the current script as a detached background daemon.
+
+**Signature**
+
+```typescript
+(scriptPath: string, args: string[], logPath?: string) => Result<number, IOError>
+```
+
+**Parameters**
+
+| Name         | Type       | Description                                      |
+| ------------ | ---------- | ------------------------------------------------ |
+| `scriptPath` | `string`   | Absolute path to the Node.js script to fork      |
+| `args`       | `string[]` | CLI arguments forwarded to the child process     |
+| `logPath`    | `: string` | Optional file path for stdout/stderr redirection |
+
+**Returns** — The child process PID on success, or an IOError on failure
+
+**Example**
+
+```typescript
+const result = daemonize('./server.js', ['--port', '3000']);
+if (result.ok) {
+  console.log(`Daemon started with PID ${result.value}`);
+}
+```
+
+## isProcessRunning(pid)
+
+Check if a process is running via signal-0.
+
+**Signature**
+
+```typescript
+(pid: number) => boolean
+```
+
+**Parameters**
+
+| Name  | Type     | Description         |
+| ----- | -------- | ------------------- |
+| `pid` | `number` | Process ID to check |
+
+**Returns** — `true` if the process exists and is reachable, `false` otherwise
+
+**Example**
+
+```typescript
+if (isProcessRunning(1234)) {
+  console.log('Process is alive');
+}
+```
+
+## killProcess(pid, signal)
+
+Send a signal to a process.
+
+**Signature**
+
+```typescript
+(pid: number, signal?: NodeJS.Signals) => Result<void, IOError>
+```
+
+**Parameters**
+
+| Name     | Type               | Description               |
+| -------- | ------------------ | ------------------------- |
+| `pid`    | `number`           | Process ID to signal      |
+| `signal` | `: NodeJS.Signals` | POSIX signal name to send |
+
+**Returns** — Void on success, or an IOError if the signal could not be delivered
+
+**Example**
+
+```typescript
+const result = killProcess(1234, 'SIGINT');
+if (!result.ok) {
+  console.error(result.error.message);
+}
+```
+
+## installSignalHandlers(handler)
+
+Install signal handlers for graceful shutdown.
+
+**Signature**
+
+```typescript
+(handler: ShutdownHandler) => () => void
+```
+
+**Parameters**
+
+| Name      | Type              | Description                                                   |
+| --------- | ----------------- | ------------------------------------------------------------- |
+| `handler` | `ShutdownHandler` | Async function called once when SIGTERM or SIGINT is received |
+
+**Example**
+
+```typescript
+const remove = installSignalHandlers(async (signal) => {
+  console.log(`Received ${signal}, cleaning up...`);
+  await cleanup();
+  process.exit(0);
+});
+// Later, to remove the handlers:
+remove();
+```
+
+## createPidManager(pidFilePath)
+
+Create a PID manager backed by the given file path.
+
+**Signature**
+
+```typescript
+(pidFilePath: string) => PidManager
+```
+
+**Parameters**
+
+| Name          | Type     | Description                        |
+| ------------- | -------- | ---------------------------------- |
+| `pidFilePath` | `string` | Absolute path to the PID lock file |
+
+**Returns** — A new PidManager instance
+
+**Example**
+
+```typescript
+const pid = createPidManager('/tmp/myapp/daemon.pid');
+const result = pid.acquire();
+if (result.ok) {
+  // PID lock held
+  pid.release();
+}
+```
+
+## createShutdownController(forceTimeoutMs)
+
+Create a LIFO shutdown controller with a forced-exit timeout.
+
+**Signature**
+
+```typescript
+(forceTimeoutMs: number) => ShutdownController
+```
+
+**Parameters**
+
+| Name             | Type     | Description                                                   |
+| ---------------- | -------- | ------------------------------------------------------------- |
+| `forceTimeoutMs` | `number` | Maximum milliseconds allowed for the entire shutdown sequence |
+
+**Returns** — A new ShutdownController instance
+
+**Example**
+
+```typescript
+const shutdown = createShutdownController(5000);
+shutdown.register({ name: 'close DB', fn: async () => db.close() });
+shutdown.register({ name: 'flush logs', fn: async () => logger.flush() });
+await shutdown.execute(logger); // flush logs runs first, then close DB
+```
+
+## resolveDependencyOrder(services)
+
+Resolve service start order using Kahn's algorithm (topological sort).
+
+**Signature**
+
+```typescript
+(services: Service[]) => Result<string[], IOError>
+```
+
+**Parameters**
+
+| Name       | Type        | Description                                                 |
+| ---------- | ----------- | ----------------------------------------------------------- |
+| `services` | `Service[]` | Array of services whose dependency graph should be resolved |
+
+**Returns** — Ordered service names on success, or an IOError describing the cycle or missing dependency
+
+**Example**
+
+```typescript
+const services = [dbService, apiService];
+const order = resolveDependencyOrder(services);
+if (order.ok) {
+  console.log('Start order:', order.value);
+}
+```
+
+## createServiceRegistry(logger)
+
+Create a service registry that manages service lifecycle and command routing.
+
+**Signature**
+
+```typescript
+(logger: Logger) => ServiceRegistry
+```
+
+**Parameters**
+
+| Name     | Type     | Description                                    |
+| -------- | -------- | ---------------------------------------------- |
+| `logger` | `Logger` | Logger instance for service lifecycle messages |
+
+**Returns** — A new ServiceRegistry instance
+
+**Example**
+
+```typescript
+const registry = createServiceRegistry(logger);
+registry.register(myService);
+await registry.startAll({ logger, config: {}, paths });
+const result = await registry.routeCommand('myservice.status', {});
+```
+
+## encodeMessage(type, payload)
+
+Encode a typed payload into a length-prefixed binary frame.
+
+**Signature**
+
+```typescript
+(type: FrameType, payload: unknown) => Buffer
+```
+
+**Parameters**
+
+| Name      | Type        | Description                                   |
+| --------- | ----------- | --------------------------------------------- |
+| `type`    | `FrameType` | Frame type byte (request, response, or event) |
+| `payload` | `unknown`   | Arbitrary data to serialize as JSON           |
+
+**Returns** — A Buffer containing the complete wire-format frame
+
+**Example**
+
+```typescript
+const frame = encodeMessage(MSG_REQUEST, { command: 'ping' });
+socket.write(frame);
+```
+
+## decodeMessage(buffer)
+
+Decode a single frame from a buffer into its type and payload.
+
+**Signature**
+
+```typescript
+(buffer: Buffer) => { type: FrameType; payload: unknown; } | null
+```
+
+**Parameters**
+
+| Name     | Type     | Description                                     |
+| -------- | -------- | ----------------------------------------------- |
+| `buffer` | `Buffer` | Buffer containing a potential wire-format frame |
+
+**Returns** — The decoded frame type and payload, or `null` if the buffer is incomplete
+
+**Example**
+
+```typescript
+const result = decodeMessage(buffer);
+if (result) {
+  console.log(result.type, result.payload);
+}
+```
+
+## createFrameReader()
+
+Create a stateful frame reader that accumulates TCP chunks and yields complete frames.
+
+**Signature**
+
+```typescript
+() => { push(chunk: Buffer): Array<{ type: FrameType; payload: unknown; }>; }
+```
+
+**Returns** — An object with a `push` method that accepts chunks and returns decoded frames
+
+**Example**
+
+```typescript
+const reader = createFrameReader();
+socket.on('data', (chunk) => {
+  const frames = reader.push(chunk);
+  for (const frame of frames) {
+    console.log(frame.type, frame.payload);
+  }
+});
+```
+
+## createTcpServer(options)
+
+Create a TCP server that handles length-prefixed JSON IPC requests.
+
+**Signature**
+
+```typescript
+(options: TcpServerOptions) => TcpServer
+```
+
+**Parameters**
+
+| Name      | Type               | Description                                                            |
+| --------- | ------------------ | ---------------------------------------------------------------------- |
+| `options` | `TcpServerOptions` | Server configuration including host, port, command handler, and logger |
+
+**Returns** — A TcpServer instance that can be started and stopped
+
+**Example**
+
+```typescript
+const opts: TcpServerOptions = {
+  host: '127.0.0.1',
+  port: 9000,
+  onCommand: async (cmd, params) => ok({ pong: true }),
+  logger,
+};
+const server = createTcpServer(opts);
+await server.listen();
+```
+
+## createDaemon(options)
+
+Create a daemon instance with PID management, signal handling, and service orchestration.
+
+**Signature**
+
+```typescript
+(options: DaemonOptions) => Daemon
+```
+
+**Parameters**
+
+| Name      | Type            | Description                       |
+| --------- | --------------- | --------------------------------- |
+| `options` | `DaemonOptions` | Daemon configuration and services |
+
+**Returns** — A fully wired Daemon instance ready to be started
+
+**Example**
+
+```typescript
+const opts: DaemonOptions = {
+  name: 'myapp',
+  config: { host: '127.0.0.1', port: 9000, logLevel: 'info', gracePeriod: 5000 },
+  services: [myService],
+};
+const daemon = createDaemon(opts);
+await daemon.start();
+```
+
+## sendCommand(host, port, command, params, timeout)
+
+Send a command to the daemon via TCP and wait for the response.
+
+**Signature**
+
+```typescript
+(host: string, port: number, command: string, params?: Record<string, unknown>, timeout?: number) => Promise<Result<unknown, IOError>>
+```
+
+**Parameters**
+
+| Name      | Type              | Description                                   |
+| --------- | ----------------- | --------------------------------------------- |
+| `host`    | `string`          | Hostname or IP address of the daemon          |
+| `port`    | `number`          | TCP port the daemon is listening on           |
+| `command` | `string`          | Dot-delimited command path to invoke          |
+| `params`  | `: Record<string` | Key-value parameters to pass with the command |
+| `timeout` | `: number`        | Maximum milliseconds to wait for a response   |
+
+**Returns** — The command result on success, or an IOError on failure or timeout
+
+**Example**
+
+```typescript
+const result = await sendCommand('127.0.0.1', 9000, 'daemon.health', {}, 5000);
+if (result.ok) {
+  console.log(result.value);
+}
+```
+
+## createOutput(jsonMode)
+
+Create a dual-mode output handler.
+
+**Signature**
+
+```typescript
+(jsonMode: boolean) => OutputHandler
+```
+
+**Parameters**
+
+| Name       | Type      | Description                                                               |
+| ---------- | --------- | ------------------------------------------------------------------------- |
+| `jsonMode` | `boolean` | When `true`, emit structured JSON; when `false`, emit human-readable text |
+
+**Returns** — An OutputHandler configured for the specified mode
+
+**Example**
+
+```typescript
+const output = createOutput(false);
+output.success({ status: 'ok' });
+output.info('Operation complete');
+```
+
+## zodToCittyArgs(schema)
+
+Convert a Zod object schema into Citty argument definitions.
+
+**Signature**
+
+```typescript
+(schema: ZodObject) => ArgsDef
+```
+
+**Parameters**
+
+| Name     | Type        | Description                  |
+| -------- | ----------- | ---------------------------- |
+| `schema` | `ZodObject` | Zod object schema to convert |
+
+**Returns** — Citty argument definitions derived from the schema
+
+**Example**
+
+```typescript
+import { z } from 'zod';
+const schema = z.object({ port: z.number().default(3000).describe('Server port') });
+const args = zodToCittyArgs(schema);
+```
+
+## zodToCommand(options)
+
+Build a complete Citty command from a Zod schema.
+
+**Signature**
+
+```typescript
+(options: ZodCommandOptions) => CommandDef<{ json: { type: "boolean"; description: string; default: false; }; quiet: { type: "boolean"; description: string; default: false; }; verbose: { type: "boolean"; description: string; default: false; }; }>
+```
+
+**Parameters**
+
+| Name      | Type                | Description                                        |
+| --------- | ------------------- | -------------------------------------------------- |
+| `options` | `ZodCommandOptions` | Command name, description, Zod schema, and handler |
+
+**Returns** — A Citty CommandDef ready to be registered with a CLI application
+
+**Example**
+
+```typescript
+const opts: ZodCommandOptions = {
+  name: 'greet',
+  description: 'Say hello',
+  inputSchema: z.object({ name: z.string() }),
+  handler: async (input) => ok(`Hello, ${input.name}!`),
+};
+const cmd = zodToCommand(opts);
+```
+
+## createCliApp(options)
+
+Assemble a full CLI application with built-in daemon/service subcommands plus user-provided domain commands.
+
+**Signature**
+
+```typescript
+(options: CliAppOptions) => import("citty").CommandDef<import("citty").ArgsDef>
+```
+
+**Parameters**
+
+| Name      | Type            | Description                                          |
+| --------- | --------------- | ---------------------------------------------------- |
+| `options` | `CliAppOptions` | Application identity, commands, services, and config |
+
+**Returns** — A Citty root CommandDef ready for `runMain`
+
+**Example**
+
+```typescript
+const opts: CliAppOptions = { name: 'myapp', version: pkg.version, description: 'My CLI tool' };
+const app = createCliApp(opts);
+runMain(app);
+```

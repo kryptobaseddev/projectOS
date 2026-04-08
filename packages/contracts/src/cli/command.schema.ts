@@ -28,7 +28,7 @@ export const IpcRequest = z
 	.object({
 		id: z.string().uuid().describe('Unique request identifier'),
 		command: z.string().describe('Dot-namespaced command path (e.g., "service.list")'),
-		params: z.record(z.unknown()).default({}).describe('Command parameters'),
+		params: z.record(z.string(), z.unknown()).default({}).describe('Command parameters'),
 		timestamp: z.string().datetime().describe('ISO 8601 request timestamp'),
 	})
 	.describe('IPC request envelope sent from CLI to daemon');
@@ -59,7 +59,7 @@ export const IpcResponse = z
 				code: z.string().describe('Machine-readable error code'),
 				message: z.string().describe('Human-readable description'),
 				suggestion: z.string().optional().describe('How to fix the error'),
-				context: z.record(z.unknown()).optional().describe('Debugging context'),
+				context: z.record(z.string(), z.unknown()).optional().describe('Debugging context'),
 			})
 			.optional()
 			.describe('Error details when ok=false'),

@@ -1,5 +1,6 @@
 import { DaemonConfig } from '@projectos/contracts';
 import { defineCommand } from 'citty';
+import type { z } from 'zod';
 import { createDaemon } from '../daemon/daemon.js';
 import type { Service } from '../service/types.js';
 import { sendCommand } from '../transport/client.js';
@@ -37,7 +38,7 @@ export interface CliAppOptions {
 	 *
 	 * @defaultValue `undefined` (use schema defaults)
 	 */
-	defaultConfig?: Partial<typeof DaemonConfig._type>;
+	defaultConfig?: Partial<z.infer<typeof DaemonConfig>>;
 }
 
 /**
@@ -52,7 +53,7 @@ export interface CliAppOptions {
  *
  * @example
  * ```typescript
- * const opts: CliAppOptions = { name: 'myapp', version: '1.0.0', description: 'My CLI tool' };
+ * const opts: CliAppOptions = { name: 'myapp', version: pkg.version, description: 'My CLI tool' };
  * const app = createCliApp(opts);
  * runMain(app);
  * ```

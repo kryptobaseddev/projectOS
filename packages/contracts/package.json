@@ -1,6 +1,7 @@
 {
   "name": "@projectos/contracts",
-  "version": "0.1.0",
+  "version": "2026.4.1",
+  "private": true,
   "type": "module",
   "description": "Zod schemas — the single source of truth for all projectOS types",
   "main": "./dist/index.js",
@@ -25,7 +26,7 @@
     "clean": "rm -rf dist *.tsbuildinfo"
   },
   "dependencies": {
-    "zod": "^3.24.0"
+    "zod": "^4.3.6"
   },
   "devDependencies": {
     "@forge-ts/cli": "^0.23.0",

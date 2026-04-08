@@ -40,7 +40,7 @@ export const ErrorEnvelope = z
 	.object({
 		code: ErrorCode,
 		message: z.string(),
-		context: z.record(z.unknown()).optional(),
+		context: z.record(z.string(), z.unknown()).optional(),
 		cause: z.string().optional(),
 		timestamp: z.string().datetime().optional(),
 	})

@@ -1,0 +1,311 @@
+---
+title: io — Examples
+description: Usage examples for the io package
+---
+
+All usage examples from the package, aggregated for quick reference.
+
+## `IOError`
+
+*Structured error class that carries a machine-readable code and optional context.*
+
+[View in API reference](/packages/io/api/functions#ioerror)
+
+```typescript
+const error = new IOError('NOT_FOUND', 'User not found', {
+  context: { userId: '123' },
+});
+console.log(error.code);    // 'NOT_FOUND'
+console.log(error.context); // { userId: '123' }
+```
+
+## `normalizeError()`
+
+*Normalizes any thrown value into an IOError.*
+
+[View in API reference](/packages/io/api/functions#normalizeerror)
+
+```typescript
+try {
+  throw 'something went wrong';
+} catch (e) {
+  const ioErr = normalizeError(e);
+  console.log(ioErr.code); // 'UNKNOWN'
+}
+```
+
+## `isErrorCode()`
+
+*Checks whether an unknown value is an IOError with a specific code.*
+
+[View in API reference](/packages/io/api/functions#iserrorcode)
+
+```typescript
+try {
+  await loadUser(id);
+} catch (e) {
+  if (isErrorCode(e, 'NOT_FOUND')) {
+    return null;
+  }
+  throw e;
+}
+```
+
+## `notFound()`
+
+*Creates an IOError with code `'NOT_FOUND'`.*
+
+[View in API reference](/packages/io/api/functions#notfound)
+
+```typescript
+throw notFound('User not found', { userId: '123' });
+```
+
+## `validation()`
+
+*Creates an IOError with code `'VALIDATION'`.*
+
+[View in API reference](/packages/io/api/functions#validation)
+
+```typescript
+throw validation('Email is required', { field: 'email' });
+```
+
+## `unauthorized()`
+
+*Creates an IOError with code `'UNAUTHORIZED'`.*
+
+[View in API reference](/packages/io/api/functions#unauthorized)
+
+```typescript
+throw unauthorized('Invalid token', { endpoint: '/api/admin' });
+```
+
+## `conflict()`
+
+*Creates an IOError with code `'CONFLICT'`.*
+
+[View in API reference](/packages/io/api/functions#conflict)
+
+```typescript
+throw conflict('Username already taken', { username: 'alice' });
+```
+
+## `ok()`
+
+*Creates a successful Result containing the given value.*
+
+[View in API reference](/packages/io/api/functions#ok)
+
+```typescript
+const result = ok(42);
+// => { ok: true, value: 42 }
+```
+
+## `err()`
+
+*Creates a failed Result containing the given error.*
+
+[View in API reference](/packages/io/api/functions#err)
+
+```typescript
+const result = err(new Error('not found'));
+// => { ok: false, error: Error('not found') }
+```
+
+## `isOk()`
+
+*Type guard that checks whether a Result is in the success state.*
+
+[View in API reference](/packages/io/api/functions#isok)
+
+```typescript
+const result = ok(42);
+if (isOk(result)) {
+  console.log(result.value); // 42
+}
+```
+
+## `isErr()`
+
+*Type guard that checks whether a Result is in the error state.*
+
+[View in API reference](/packages/io/api/functions#iserr)
+
+```typescript
+const result = err(new Error('fail'));
+if (isErr(result)) {
+  console.log(result.error.message); // 'fail'
+}
+```
+
+## `unwrap()`
+
+*Extracts the success value from a Result, throwing if it is an error.*
+
+[View in API reference](/packages/io/api/functions#unwrap)
+
+```typescript
+const value = unwrap(ok(42)); // 42
+unwrap(err(new Error('boom'))); // throws Error('boom')
+```
+
+## `unwrapOr()`
+
+*Extracts the success value from a Result, returning a fallback if it is an error.*
+
+[View in API reference](/packages/io/api/functions#unwrapor)
+
+```typescript
+unwrapOr(ok(42), 0);  // 42
+unwrapOr(err(new Error('fail')), 0);  // 0
+```
+
+## `mapResult()`
+
+*Transforms the success value of a Result using the provided function.*
+
+[View in API reference](/packages/io/api/functions#mapresult)
+
+```typescript
+const doubled = mapResult(ok(21), (v) => v * 2);
+// => { ok: true, value: 42 }
+```
+
+## `mapErr()`
+
+*Transforms the error value of a Result using the provided function.*
+
+[View in API reference](/packages/io/api/functions#maperr)
+
+```typescript
+const mapped = mapErr(err('not found'), (msg) => new Error(msg));
+// => { ok: false, error: Error('not found') }
+```
+
+## `flatMap()`
+
+*Chains a Result-producing function onto a successful Result.*
+
+[View in API reference](/packages/io/api/functions#flatmap)
+
+```typescript
+const parsed = flatMap(ok('42'), (s) => {
+  const n = Number(s);
+  return isNaN(n) ? err(new Error('NaN')) : ok(n);
+});
+// => { ok: true, value: 42 }
+```
+
+## `fromPromise()`
+
+*Converts a Promise into a Result, catching any rejection as an error.*
+
+[View in API reference](/packages/io/api/functions#frompromise)
+
+```typescript
+const result = await fromPromise(fetch('/api/data'));
+if (isOk(result)) {
+  console.log(result.value);
+}
+```
+
+## `loadConfig()`
+
+*Loads and validates configuration from environment variables against a Zod schema.*
+
+[View in API reference](/packages/io/api/functions#loadconfig)
+
+```typescript
+import { z } from 'zod';
+import { loadConfig, isOk } from '@projectos/io';
+
+const schema = z.object({ port: z.coerce.number(), host: z.string() });
+const result = loadConfig({ name: 'server', schema, defaults: { port: 3000 } });
+if (isOk(result)) {
+  console.log(result.value.port);
+}
+```
+
+## `createContext()`
+
+*Creates a new Context with a unique ID, timestamp, and empty metadata map.*
+
+[View in API reference](/packages/io/api/functions#createcontext)
+
+```typescript
+const ctx = createContext('user-request', 'req-001');
+ctx.set('userId', '123');
+console.log(ctx.elapsed()); // ms since creation
+```
+
+## `detectEnv()`
+
+*Detects the current runtime environment from `NODE_ENV`.*
+
+[View in API reference](/packages/io/api/functions#detectenv)
+
+```typescript
+const env = detectEnv(process.env);
+const env2 = detectEnv({ NODE_ENV: 'prod' }); // 'production'
+```
+
+## `isDev()`
+
+*Checks whether the given (or detected) environment is `'development'`.*
+
+[View in API reference](/packages/io/api/functions#isdev)
+
+```typescript
+if (isDev('development')) {
+  enableDevTools();
+}
+```
+
+## `isProd()`
+
+*Checks whether the given (or detected) environment is `'production'`.*
+
+[View in API reference](/packages/io/api/functions#isprod)
+
+```typescript
+if (isProd('production')) {
+  enableStrictSecurity();
+}
+```
+
+## `isTest()`
+
+*Checks whether the given (or detected) environment is `'test'`.*
+
+[View in API reference](/packages/io/api/functions#istest)
+
+```typescript
+if (isTest('test')) {
+  useMockDatabase();
+}
+```
+
+## `createLogger()`
+
+*Creates a structured Logger backed by pino.*
+
+[View in API reference](/packages/io/api/functions#createlogger)
+
+```typescript
+const opts: LoggerOptions = { name: 'app', level: 'debug', pretty: true };
+const logger = createLogger(opts);
+logger.info('Server started', { port: 3000 });
+```
+
+## `createIO()`
+
+*Creates a fully configured IO instance with logging, environment, and context support.*
+
+[View in API reference](/packages/io/api/functions#createio)
+
+```typescript
+const io = createIO({ name: 'my-service' });
+io.logger.info('Started', { env: io.env });
+const ctx = io.createContext('request');
+```

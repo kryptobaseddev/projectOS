@@ -1,0 +1,147 @@
+# projectos — Full Context
+
+> The pos CLI — scaffold, codegen, validate, and manage type-safe projectOS projects
+
+Version: 2026.4.1
+Generated: 2026-04-08T21:03:34.368Z
+
+## Package: main
+
+### Functions
+
+#### createFileWriter()
+
+(rootDir: string) => FileWriter
+
+Create a `FileWriter` rooted at `rootDir`.
+
+Parameters:
+- rootDir: Directory that all written paths are resolved against.
+
+Returns: A writer that records every path it writes.
+
+#### capitalize()
+
+(s: string) => string
+
+#### entityName()
+
+(domain: string) => string
+
+Derive singular entity name from a domain name (e.g., "thoughts" - "Thought").
+
+#### schemaFileName()
+
+(domain: string) => string
+
+Derive schema filename from domain (e.g., "thoughts" - "thought").
+
+#### generateDomainSchema()
+
+(w: FileWriter, basePath: string, domain: string) => void
+
+Generate a Zod schema file + barrel for a domain. Produces: domain/entity.schema.ts and domain/index.ts
+
+#### generateContractsIndex()
+
+(w: FileWriter, basePath: string, domains: string[]) => void
+
+Generate the contracts barrel index that re-exports all domains.
+
+#### generatePackage()
+
+(w: FileWriter, pkgPath: string, opts: PkgOptions, tsRefs?: string[], tsOpts?: Record<string, unknown>) => void
+
+Generate a workspace package (package.json + tsconfig.json).
+
+#### generateRouteFile()
+
+(w: FileWriter, routesPath: string, domain: string, scope: string) => void
+
+Generate a Hono CRUD route file backed by Drizzle.
+
+#### generateApiEntry()
+
+(w: FileWriter, apiSrcPath: string, domains: string[], name: string) => void
+
+Generate the Hono API entry point.
+
+#### generateRootConfigs()
+
+(w: FileWriter, name: string, description: string, isApiServer: boolean) => void
+
+Generate all root config files (tsconfig, turbo, biome, gitignore, etc).
+
+#### generateAgentsMd()
+
+(w: FileWriter, name: string, description: string, type: string, framework: string, domains: string[], isApiServer: boolean) => void
+
+Generate AGENTS.md with full project documentation.
+
+#### generateManifest()
+
+(w: FileWriter, name: string, description: string, type: string, framework: string, domains: string[], isApiServer: boolean) => void
+
+Generate the LLM-readable project manifest.
+
+#### generateDatabasePackage()
+
+(w: FileWriter, scope: string, domains: string[]) => void
+
+Generate the full database package with Drizzle ORM + SQLite.
+
+#### generateFrontendPackage()
+
+(w: FileWriter, name: string, scope: string, description: string, domains: string[]) => void
+
+Generate a full SvelteKit 5 + DaisyUI frontend package.
+
+### Interfaces
+
+#### FileWriter
+
+FileWriter
+
+Tracked file writer that creates parent dirs and records all written paths.
+
+Members:
+
+##### write()
+
+(relativePath: string, content: string) => void
+
+##### files
+
+string[]
+
+### Variables
+
+#### codegenCommand
+
+import("citty").CommandDef<{ stage: { type: "string"; description: string; default: string; }; json: { type: "boolean"; description: string; default: false; }; }>
+
+CLI command that runs the codegen pipeline to convert Zod schemas to JSON Schema and SDK barrel exports.
+
+#### devCommand
+
+import("citty").CommandDef<{ port: { type: "string"; description: string; }; json: { type: "boolean"; description: string; default: false; }; }>
+
+CLI command that starts the projectOS development daemon in the foreground.
+
+#### initCommand
+
+import("citty").CommandDef<{ name: { type: "positional"; description: string; required: true; }; type: { type: "string"; description: string; default: string; }; description: { type: "string"; description: string; default: string; }; domains: { type: "string"; description: string; default: string; }; framework: { type: "string"; description: string; default: string; }; path: { type: "string"; description: string; }; json: { type: "boolean"; description: string; default: false; }; }>
+
+CLI command that scaffolds a new projectOS project.
+
+#### manifestCommand
+
+import("citty").CommandDef<{ json: { type: "boolean"; description: string; default: false; }; }>
+
+CLI command that regenerates the `projectos.manifest.json` file from discovered packages.
+
+#### validateCommand
+
+import("citty").CommandDef<{ json: { type: "boolean"; description: string; default: false; }; }>
+
+CLI command that runs TypeScript type-checking on the project for compile errors.

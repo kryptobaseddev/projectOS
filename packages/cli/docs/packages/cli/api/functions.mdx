@@ -1,0 +1,151 @@
+---
+title: ''
+---
+
+Functions and classes exported by this package.
+
+## createFileWriter(rootDir)
+
+Create a `FileWriter` rooted at `rootDir`.
+
+**Signature**
+
+```typescript
+(rootDir: string) => FileWriter
+```
+
+**Parameters**
+
+| Name      | Type     | Description                                            |
+| --------- | -------- | ------------------------------------------------------ |
+| `rootDir` | `string` | Directory that all written paths are resolved against. |
+
+**Returns** — A writer that records every path it writes.
+
+## capitalize()
+
+**Signature**
+
+```typescript
+(s: string) => string
+```
+
+## entityName()
+
+Derive singular entity name from a domain name (e.g., "thoughts" - "Thought").
+
+**Signature**
+
+```typescript
+(domain: string) => string
+```
+
+## schemaFileName()
+
+Derive schema filename from domain (e.g., "thoughts" - "thought").
+
+**Signature**
+
+```typescript
+(domain: string) => string
+```
+
+## generateDomainSchema()
+
+Generate a Zod schema file + barrel for a domain. Produces: domain/entity.schema.ts and domain/index.ts
+
+**Signature**
+
+```typescript
+(w: FileWriter, basePath: string, domain: string) => void
+```
+
+## generateContractsIndex()
+
+Generate the contracts barrel index that re-exports all domains.
+
+**Signature**
+
+```typescript
+(w: FileWriter, basePath: string, domains: string[]) => void
+```
+
+## generatePackage()
+
+Generate a workspace package (package.json + tsconfig.json).
+
+**Signature**
+
+```typescript
+(w: FileWriter, pkgPath: string, opts: PkgOptions, tsRefs?: string[], tsOpts?: Record<string, unknown>) => void
+```
+
+## generateRouteFile()
+
+Generate a Hono CRUD route file backed by Drizzle.
+
+**Signature**
+
+```typescript
+(w: FileWriter, routesPath: string, domain: string, scope: string) => void
+```
+
+## generateApiEntry()
+
+Generate the Hono API entry point.
+
+**Signature**
+
+```typescript
+(w: FileWriter, apiSrcPath: string, domains: string[], name: string) => void
+```
+
+## generateRootConfigs()
+
+Generate all root config files (tsconfig, turbo, biome, gitignore, etc).
+
+**Signature**
+
+```typescript
+(w: FileWriter, name: string, description: string, isApiServer: boolean) => void
+```
+
+## generateAgentsMd()
+
+Generate AGENTS.md with full project documentation.
+
+**Signature**
+
+```typescript
+(w: FileWriter, name: string, description: string, type: string, framework: string, domains: string[], isApiServer: boolean) => void
+```
+
+## generateManifest()
+
+Generate the LLM-readable project manifest.
+
+**Signature**
+
+```typescript
+(w: FileWriter, name: string, description: string, type: string, framework: string, domains: string[], isApiServer: boolean) => void
+```
+
+## generateDatabasePackage()
+
+Generate the full database package with Drizzle ORM + SQLite.
+
+**Signature**
+
+```typescript
+(w: FileWriter, scope: string, domains: string[]) => void
+```
+
+## generateFrontendPackage()
+
+Generate a full SvelteKit 5 + DaisyUI frontend package.
+
+**Signature**
+
+```typescript
+(w: FileWriter, name: string, scope: string, description: string, domains: string[]) => void
+```

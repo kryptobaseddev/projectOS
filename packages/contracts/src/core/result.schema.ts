@@ -35,7 +35,7 @@ export const ResultErr = z
 		error: z.object({
 			code: z.string(),
 			message: z.string(),
-			context: z.record(z.unknown()).optional(),
+			context: z.record(z.string(), z.unknown()).optional(),
 		}),
 	})
 	.describe('Error result envelope');

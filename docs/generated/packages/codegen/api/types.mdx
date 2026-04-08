@@ -1,0 +1,49 @@
+---
+title: codegen — Types
+description: Type contracts for the codegen package
+---
+
+Type contracts exported by this package: interfaces, type aliases, and enums.
+
+## DiscoveredSchema
+
+A schema discovered from the contracts package.
+
+| Property        | Type                                                                                   | Required | Description                                             |
+| --------------- | -------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------- |
+| `domain`        | `string`                                                                               | Yes      | The domain the schema belongs to (e.g. `"core"`).       |
+| `name`          | `string`                                                                               | Yes      | The short name of the schema (e.g. `"Error"`).          |
+| `qualifiedName` | `string`                                                                               | Yes      | The fully qualified name in `domain.name` format.       |
+| `schema`        | `ZodType<unknown, unknown, import("zod/v4/core").$ZodTypeInternals<unknown, unknown>>` | Yes      | The Zod schema instance.                                |
+| `filePath`      | `string`                                                                               | Yes      | The relative file path where the schema was discovered. |
+
+## GeneratedJsonSchema
+
+A JSON Schema generated from a discovered Zod schema.
+
+| Property        | Type                      | Required | Description                                               |
+| --------------- | ------------------------- | -------- | --------------------------------------------------------- |
+| `qualifiedName` | `string`                  | Yes      | The fully qualified name in `domain.name` format.         |
+| `domain`        | `string`                  | Yes      | The domain this schema belongs to.                        |
+| `name`          | `string`                  | Yes      | The short name of the schema.                             |
+| `filePath`      | `string`                  | Yes      | The relative file path of the generated JSON Schema file. |
+| `schema`        | `Record<string, unknown>` | Yes      | The JSON Schema object with projectOS metadata.           |
+
+## PipelineResult
+
+Result of a completed codegen pipeline run.
+
+| Property        | Type                    | Required | Description                                                           |
+| --------------- | ----------------------- | -------- | --------------------------------------------------------------------- |
+| `schemas`       | `DiscoveredSchema[]`    | Yes      | The discovered Zod schemas from the contracts package.                |
+| `jsonSchemas`   | `GeneratedJsonSchema[]` | Yes      | The generated JSON Schema files produced from the discovered schemas. |
+| `sdkBarrelPath` | `string`                | Yes      | The file path of the generated SDK barrel module.                     |
+
+## PipelineOptions
+
+Options that control the codegen pipeline execution.
+
+| Property  | Type                                                                | Required | Description                                   |
+| --------- | ------------------------------------------------------------------- | -------- | --------------------------------------------- |
+| `rootDir` | `string`                                                            | Yes      | The root directory of the projectOS monorepo. |
+| `stage`   | `"all" \| "discover" \| "json-schema" \| "sdk-barrel" \| undefined` | No       | Which pipeline stage to run.                  |

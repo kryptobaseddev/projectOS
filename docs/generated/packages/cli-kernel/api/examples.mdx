@@ -1,0 +1,264 @@
+---
+title: cli-kernel — Examples
+description: Usage examples for the cli-kernel package
+---
+
+All usage examples from the package, aggregated for quick reference.
+
+## `resolveAppPaths()`
+
+*Resolve platform-specific application paths for the given app name.*
+
+[View in API reference](/packages/cli-kernel/api/functions#resolveapppaths)
+
+```typescript
+const paths = resolveAppPaths('myapp');
+console.log(paths.data); // ~/.local/share/myapp
+```
+
+## `daemonize()`
+
+*Fork the current script as a detached background daemon.*
+
+[View in API reference](/packages/cli-kernel/api/functions#daemonize)
+
+```typescript
+const result = daemonize('./server.js', ['--port', '3000']);
+if (result.ok) {
+  console.log(`Daemon started with PID ${result.value}`);
+}
+```
+
+## `isProcessRunning()`
+
+*Check if a process is running via signal-0.*
+
+[View in API reference](/packages/cli-kernel/api/functions#isprocessrunning)
+
+```typescript
+if (isProcessRunning(1234)) {
+  console.log('Process is alive');
+}
+```
+
+## `killProcess()`
+
+*Send a signal to a process.*
+
+[View in API reference](/packages/cli-kernel/api/functions#killprocess)
+
+```typescript
+const result = killProcess(1234, 'SIGINT');
+if (!result.ok) {
+  console.error(result.error.message);
+}
+```
+
+## `installSignalHandlers()`
+
+*Install signal handlers for graceful shutdown.*
+
+[View in API reference](/packages/cli-kernel/api/functions#installsignalhandlers)
+
+```typescript
+const remove = installSignalHandlers(async (signal) => {
+  console.log(`Received ${signal}, cleaning up...`);
+  await cleanup();
+  process.exit(0);
+});
+// Later, to remove the handlers:
+remove();
+```
+
+## `createPidManager()`
+
+*Create a PID manager backed by the given file path.*
+
+[View in API reference](/packages/cli-kernel/api/functions#createpidmanager)
+
+```typescript
+const pid = createPidManager('/tmp/myapp/daemon.pid');
+const result = pid.acquire();
+if (result.ok) {
+  // PID lock held
+  pid.release();
+}
+```
+
+## `createShutdownController()`
+
+*Create a LIFO shutdown controller with a forced-exit timeout.*
+
+[View in API reference](/packages/cli-kernel/api/functions#createshutdowncontroller)
+
+```typescript
+const shutdown = createShutdownController(5000);
+shutdown.register({ name: 'close DB', fn: async () => db.close() });
+shutdown.register({ name: 'flush logs', fn: async () => logger.flush() });
+await shutdown.execute(logger); // flush logs runs first, then close DB
+```
+
+## `resolveDependencyOrder()`
+
+*Resolve service start order using Kahn's algorithm (topological sort).*
+
+[View in API reference](/packages/cli-kernel/api/functions#resolvedependencyorder)
+
+```typescript
+const services = [dbService, apiService];
+const order = resolveDependencyOrder(services);
+if (order.ok) {
+  console.log('Start order:', order.value);
+}
+```
+
+## `createServiceRegistry()`
+
+*Create a service registry that manages service lifecycle and command routing.*
+
+[View in API reference](/packages/cli-kernel/api/functions#createserviceregistry)
+
+```typescript
+const registry = createServiceRegistry(logger);
+registry.register(myService);
+await registry.startAll({ logger, config: {}, paths });
+const result = await registry.routeCommand('myservice.status', {});
+```
+
+## `encodeMessage()`
+
+*Encode a typed payload into a length-prefixed binary frame.*
+
+[View in API reference](/packages/cli-kernel/api/functions#encodemessage)
+
+```typescript
+const frame = encodeMessage(MSG_REQUEST, { command: 'ping' });
+socket.write(frame);
+```
+
+## `decodeMessage()`
+
+*Decode a single frame from a buffer into its type and payload.*
+
+[View in API reference](/packages/cli-kernel/api/functions#decodemessage)
+
+```typescript
+const result = decodeMessage(buffer);
+if (result) {
+  console.log(result.type, result.payload);
+}
+```
+
+## `createFrameReader()`
+
+*Create a stateful frame reader that accumulates TCP chunks and yields complete frames.*
+
+[View in API reference](/packages/cli-kernel/api/functions#createframereader)
+
+```typescript
+const reader = createFrameReader();
+socket.on('data', (chunk) => {
+  const frames = reader.push(chunk);
+  for (const frame of frames) {
+    console.log(frame.type, frame.payload);
+  }
+});
+```
+
+## `createTcpServer()`
+
+*Create a TCP server that handles length-prefixed JSON IPC requests.*
+
+[View in API reference](/packages/cli-kernel/api/functions#createtcpserver)
+
+```typescript
+const opts: TcpServerOptions = {
+  host: '127.0.0.1',
+  port: 9000,
+  onCommand: async (cmd, params) => ok({ pong: true }),
+  logger,
+};
+const server = createTcpServer(opts);
+await server.listen();
+```
+
+## `createDaemon()`
+
+*Create a daemon instance with PID management, signal handling, and service orchestration.*
+
+[View in API reference](/packages/cli-kernel/api/functions#createdaemon)
+
+```typescript
+const opts: DaemonOptions = {
+  name: 'myapp',
+  config: { host: '127.0.0.1', port: 9000, logLevel: 'info', gracePeriod: 5000 },
+  services: [myService],
+};
+const daemon = createDaemon(opts);
+await daemon.start();
+```
+
+## `sendCommand()`
+
+*Send a command to the daemon via TCP and wait for the response.*
+
+[View in API reference](/packages/cli-kernel/api/functions#sendcommand)
+
+```typescript
+const result = await sendCommand('127.0.0.1', 9000, 'daemon.health', {}, 5000);
+if (result.ok) {
+  console.log(result.value);
+}
+```
+
+## `createOutput()`
+
+*Create a dual-mode output handler.*
+
+[View in API reference](/packages/cli-kernel/api/functions#createoutput)
+
+```typescript
+const output = createOutput(false);
+output.success({ status: 'ok' });
+output.info('Operation complete');
+```
+
+## `zodToCittyArgs()`
+
+*Convert a Zod object schema into Citty argument definitions.*
+
+[View in API reference](/packages/cli-kernel/api/functions#zodtocittyargs)
+
+```typescript
+import { z } from 'zod';
+const schema = z.object({ port: z.number().default(3000).describe('Server port') });
+const args = zodToCittyArgs(schema);
+```
+
+## `zodToCommand()`
+
+*Build a complete Citty command from a Zod schema.*
+
+[View in API reference](/packages/cli-kernel/api/functions#zodtocommand)
+
+```typescript
+const opts: ZodCommandOptions = {
+  name: 'greet',
+  description: 'Say hello',
+  inputSchema: z.object({ name: z.string() }),
+  handler: async (input) => ok(`Hello, ${input.name}!`),
+};
+const cmd = zodToCommand(opts);
+```
+
+## `createCliApp()`
+
+*Assemble a full CLI application with built-in daemon/service subcommands plus user-provided domain commands.*
+
+[View in API reference](/packages/cli-kernel/api/functions#createcliapp)
+
+```typescript
+const opts: CliAppOptions = { name: 'myapp', version: pkg.version, description: 'My CLI tool' };
+const app = createCliApp(opts);
+runMain(app);
+```

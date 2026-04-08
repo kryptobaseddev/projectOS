@@ -702,7 +702,7 @@ Plugins are discovered from:
 ```json
 {
   "name": "@mycli/plugin-scheduler",
-  "version": "1.0.0",
+  "version": "X.Y.Z",
   "description": "Cron-like task scheduler service",
   "services": ["scheduler"],
   "commands": ["schedule.*"],
@@ -946,7 +946,7 @@ Every generated CLI ships with a `SKILL.md` that AI agents can read:
 ---
 name: "mycli"
 description: "Brief description of what the CLI does"
-version: "1.0.0"
+version: "X.Y.Z"
 triggers:
   - "manage services"
   - "start daemon"

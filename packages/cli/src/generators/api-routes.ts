@@ -1,8 +1,17 @@
+/**
+ * @packageDocumentation
+ *
+ * Internal Hono + Drizzle route scaffold generator used by `pos init`.
+ *
+ * @internal
+ */
+
 import { entityName } from './names.js';
 import type { FileWriter } from './files.js';
 
 /**
  * Generate a Hono CRUD route file backed by Drizzle.
+ * @internal
  */
 export function generateRouteFile(
 	w: FileWriter,
@@ -71,6 +80,7 @@ ${domain}Routes.delete('/:id', (c) => {
 
 /**
  * Generate the Hono API entry point.
+ * @internal
  */
 export function generateApiEntry(
 	w: FileWriter,

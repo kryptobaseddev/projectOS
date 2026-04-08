@@ -1,0 +1,1497 @@
+{
+  "$schema": "https://ckm.dev/schemas/v2.json",
+  "version": "2.0.0",
+  "meta": {
+    "project": "projectos-monorepo",
+    "language": "typescript",
+    "generator": "forge-ts@2026.4.0",
+    "generated": "2026-04-08T20:57:32.454Z"
+  },
+  "concepts": [
+    {
+      "id": "concept-TcpServerOptions",
+      "name": "TcpServerOptions",
+      "slug": "tcpserver",
+      "what": "Configuration for creating a TCP-based IPC server.",
+      "tags": [
+        "options"
+      ],
+      "properties": [
+        {
+          "name": "host",
+          "type": {
+            "canonical": "string"
+          },
+          "description": "Hostname or IP address to bind the server to.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "port",
+          "type": {
+            "canonical": "number"
+          },
+          "description": "TCP port number to listen on.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "onCommand",
+          "type": {
+            "canonical": "object",
+            "original": "(command: string, params: Record<string, unknown>) => Promise<Result<unknown, IOError>>"
+          },
+          "description": "Callback invoked for each incoming IPC request with command name and parameters.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "logger",
+          "type": {
+            "canonical": "object",
+            "original": "Logger"
+          },
+          "description": "Logger instance for connection-level error and debug messages.",
+          "required": true,
+          "default": null
+        }
+      ]
+    },
+    {
+      "id": "concept-DaemonState",
+      "name": "DaemonState",
+      "slug": "daemonstate",
+      "what": "Union of lifecycle states a daemon can be in.",
+      "tags": [
+        "state"
+      ]
+    },
+    {
+      "id": "concept-DaemonOptions",
+      "name": "DaemonOptions",
+      "slug": "daemon",
+      "what": "Configuration options for creating a daemon instance.",
+      "tags": [
+        "options"
+      ],
+      "properties": [
+        {
+          "name": "name",
+          "type": {
+            "canonical": "string"
+          },
+          "description": "Unique name identifying this daemon, used for path resolution and logging.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "config",
+          "type": {
+            "canonical": "string",
+            "original": "{ host: string; port: number; logLevel: \"error\" | \"trace\" | \"debug\" | \"info\" | \"warn\" | \"fatal\"; gracePeriod: number; }"
+          },
+          "description": "Daemon configuration including host, port, log level, and grace period.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "services",
+          "type": {
+            "canonical": "array",
+            "original": "Service[]"
+          },
+          "description": "Services to register and manage within the daemon lifecycle.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "logger",
+          "type": {
+            "canonical": "string",
+            "original": "Logger | undefined"
+          },
+          "description": "Optional logger override.",
+          "required": true,
+          "default": null
+        }
+      ]
+    },
+    {
+      "id": "concept-ZodCommandOptions",
+      "name": "ZodCommandOptions",
+      "slug": "zodcommand",
+      "what": "Options for building a Citty command backed by a Zod schema.",
+      "tags": [
+        "options"
+      ],
+      "properties": [
+        {
+          "name": "name",
+          "type": {
+            "canonical": "string"
+          },
+          "description": "Command name shown in CLI help output.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": {
+            "canonical": "string"
+          },
+          "description": "Human-readable description of what the command does.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "inputSchema",
+          "type": {
+            "canonical": "object",
+            "original": "z.ZodObject<z.core.$ZodLooseShape, z.core.$strip>"
+          },
+          "description": "Zod object schema used to validate and parse CLI arguments.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "handler",
+          "type": {
+            "canonical": "object",
+            "original": "(parsed: unknown) => Promise<Result<unknown, IOError>>"
+          },
+          "description": "Async handler invoked with the Zod-validated input, returning a Result.",
+          "required": true,
+          "default": null
+        }
+      ]
+    },
+    {
+      "id": "concept-CliAppOptions",
+      "name": "CliAppOptions",
+      "slug": "cliapp",
+      "what": "Configuration options for assembling a CLI application.",
+      "tags": [
+        "options"
+      ],
+      "properties": [
+        {
+          "name": "name",
+          "type": {
+            "canonical": "string"
+          },
+          "description": "Application name used in help text and daemon path resolution.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "version",
+          "type": {
+            "canonical": "string"
+          },
+          "description": "Semantic version string displayed by the `version` subcommand.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": {
+            "canonical": "string"
+          },
+          "description": "Human-readable description shown in CLI help output.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "commands",
+          "type": {
+            "canonical": "object",
+            "original": "Record<string, any> | undefined"
+          },
+          "description": "Additional subcommands to register alongside built-in daemon commands.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "services",
+          "type": {
+            "canonical": "array",
+            "original": "Service[] | undefined"
+          },
+          "description": "Services to register with the daemon for lifecycle management.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "defaultConfig",
+          "type": {
+            "canonical": "string",
+            "original": "Partial<{ host: string; port: number; logLevel: \"error\" | \"trace\" | \"debug\" | \"info\" | \"warn\" | \"fatal\"; gracePeriod: number; }> | undefined"
+          },
+          "description": "Partial daemon config overrides merged with schema defaults.",
+          "required": true,
+          "default": null
+        }
+      ]
+    },
+    {
+      "id": "concept-PipelineResult",
+      "name": "PipelineResult",
+      "slug": "pipeline",
+      "what": "Result of a completed codegen pipeline run.",
+      "tags": [
+        "result"
+      ],
+      "properties": [
+        {
+          "name": "schemas",
+          "type": {
+            "canonical": "array",
+            "original": "DiscoveredSchema[]"
+          },
+          "description": "The discovered Zod schemas from the contracts package.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "jsonSchemas",
+          "type": {
+            "canonical": "array",
+            "original": "GeneratedJsonSchema[]"
+          },
+          "description": "The generated JSON Schema files produced from the discovered schemas.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "sdkBarrelPath",
+          "type": {
+            "canonical": "string"
+          },
+          "description": "The file path of the generated SDK barrel module.",
+          "required": true,
+          "default": null
+        }
+      ]
+    },
+    {
+      "id": "concept-PipelineOptions",
+      "name": "PipelineOptions",
+      "slug": "pipeline",
+      "what": "Options that control the codegen pipeline execution.",
+      "tags": [
+        "options"
+      ],
+      "properties": [
+        {
+          "name": "rootDir",
+          "type": {
+            "canonical": "string"
+          },
+          "description": "The root directory of the projectOS monorepo.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "stage",
+          "type": {
+            "canonical": "string",
+            "original": "\"all\" | \"discover\" | \"json-schema\" | \"sdk-barrel\" | undefined"
+          },
+          "description": "Which pipeline stage to run.",
+          "required": true,
+          "default": null
+        }
+      ]
+    },
+    {
+      "id": "concept-IpcEvent",
+      "name": "IpcEvent",
+      "slug": "ipcevent",
+      "what": "Inferred TypeScript type for the IpcEvent schema.",
+      "tags": [
+        "event"
+      ],
+      "relatedTo": [
+        "`IpcEvent`"
+      ]
+    },
+    {
+      "id": "concept-DaemonConfig",
+      "name": "DaemonConfig",
+      "slug": "daemon",
+      "what": "Inferred TypeScript type for the DaemonConfig schema.",
+      "tags": [
+        "config"
+      ],
+      "relatedTo": [
+        "`DaemonConfig`"
+      ]
+    },
+    {
+      "id": "concept-CliConfig",
+      "name": "CliConfig",
+      "slug": "cli",
+      "what": "Inferred TypeScript type for the CliConfig schema.",
+      "tags": [
+        "config"
+      ],
+      "relatedTo": [
+        "`CliConfig`"
+      ]
+    },
+    {
+      "id": "concept-ServiceStatus",
+      "name": "ServiceStatus",
+      "slug": "servicestatus",
+      "what": "Inferred TypeScript type for the ServiceStatus schema.",
+      "tags": [
+        "state"
+      ],
+      "relatedTo": [
+        "`ServiceStatus`"
+      ]
+    },
+    {
+      "id": "concept-ValidationResult",
+      "name": "ValidationResult",
+      "slug": "validation",
+      "what": "Inferred TypeScript type for the ValidationResult schema.",
+      "tags": [
+        "result"
+      ],
+      "relatedTo": [
+        "`ValidationResult`"
+      ]
+    },
+    {
+      "id": "concept-ResultOk",
+      "name": "ResultOk",
+      "slug": "resultok",
+      "what": "Inferred TypeScript type for the ResultOk schema.",
+      "tags": [
+        "domain"
+      ],
+      "relatedTo": [
+        "`ResultOk`"
+      ]
+    },
+    {
+      "id": "concept-ResultErr",
+      "name": "ResultErr",
+      "slug": "resulterr",
+      "what": "Inferred TypeScript type for the ResultErr schema.",
+      "tags": [
+        "domain"
+      ],
+      "relatedTo": [
+        "`ResultErr`"
+      ]
+    },
+    {
+      "id": "concept-Result",
+      "name": "Result",
+      "slug": "",
+      "what": "Inferred TypeScript type for the Result schema.",
+      "tags": [
+        "result"
+      ],
+      "relatedTo": [
+        "`Result`"
+      ]
+    },
+    {
+      "id": "concept-ConfigOptions",
+      "name": "ConfigOptions",
+      "slug": "config",
+      "what": "Options for loading and validating configuration from environment variables.",
+      "tags": [
+        "options"
+      ],
+      "properties": [
+        {
+          "name": "name",
+          "type": {
+            "canonical": "string"
+          },
+          "description": "The configuration namespace name, used to derive the default env prefix.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "schema",
+          "type": {
+            "canonical": "object",
+            "original": "T"
+          },
+          "description": "The Zod schema used to validate the merged configuration.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "defaults",
+          "type": {
+            "canonical": "string",
+            "original": "Partial<z.core.output<T>> | undefined"
+          },
+          "description": "Default values to use when environment variables are not set.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "envPrefix",
+          "type": {
+            "canonical": "string",
+            "original": "string | undefined"
+          },
+          "description": "The prefix for environment variable names (e.g. `'APP'` maps `dbHost` to `APP_DB_HOST`).",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "env",
+          "type": {
+            "canonical": "object",
+            "original": "Record<string, string | undefined> | undefined"
+          },
+          "description": "A custom environment variable source to read from instead of `process.env`.",
+          "required": true,
+          "default": null
+        }
+      ]
+    },
+    {
+      "id": "concept-LoggerOptions",
+      "name": "LoggerOptions",
+      "slug": "logger",
+      "what": "Configuration options for creating a Logger instance.",
+      "tags": [
+        "options"
+      ],
+      "properties": [
+        {
+          "name": "level",
+          "type": {
+            "canonical": "string",
+            "original": "LogLevel | undefined"
+          },
+          "description": "The minimum log level to emit.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": {
+            "canonical": "string",
+            "original": "string | undefined"
+          },
+          "description": "A name to include in each log entry for identification.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "pretty",
+          "type": {
+            "canonical": "string",
+            "original": "boolean | undefined"
+          },
+          "description": "Whether to enable pretty-printed, colorized output for development.",
+          "required": true,
+          "default": null
+        }
+      ]
+    },
+    {
+      "id": "concept-IOOptions",
+      "name": "IOOptions",
+      "slug": "io",
+      "what": "Configuration options for creating an IO instance.",
+      "tags": [
+        "options"
+      ],
+      "properties": [
+        {
+          "name": "name",
+          "type": {
+            "canonical": "string",
+            "original": "string | undefined"
+          },
+          "description": "A name to identify this IO instance in log output.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "logger",
+          "type": {
+            "canonical": "string",
+            "original": "LoggerOptions | undefined"
+          },
+          "description": "Logger configuration overrides.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "env",
+          "type": {
+            "canonical": "string",
+            "original": "Environment | undefined"
+          },
+          "description": "An explicit environment to use instead of auto-detecting from `NODE_ENV`.",
+          "required": true,
+          "default": null
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "op-codegenCommand",
+      "name": "codegenCommand",
+      "what": "CLI command that runs the codegen pipeline to convert Zod schemas to JSON Schema and SDK barrel exports.",
+      "tags": [
+        "pipeline",
+        "cli"
+      ],
+      "inputs": []
+    },
+    {
+      "id": "op-devCommand",
+      "name": "devCommand",
+      "what": "CLI command that starts the projectOS development daemon in the foreground.",
+      "tags": [
+        "daemon",
+        "cli"
+      ],
+      "inputs": []
+    },
+    {
+      "id": "op-createFileWriter",
+      "name": "createFileWriter",
+      "what": "Create a `FileWriter` rooted at `rootDir`.",
+      "tags": [],
+      "inputs": [
+        {
+          "name": "rootDir",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "Directory that all written paths are resolved against."
+        }
+      ],
+      "outputs": {
+        "type": {
+          "canonical": "object",
+          "original": "A writer that records every path it writes."
+        },
+        "description": "A writer that records every path it writes."
+      }
+    },
+    {
+      "id": "op-generateDomainSchema",
+      "name": "generateDomainSchema",
+      "what": "Generate a Zod schema file + barrel for a domain. Produces: domain/entity.schema.ts and domain/index.ts",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-generateContractsIndex",
+      "name": "generateContractsIndex",
+      "what": "Generate the contracts barrel index that re-exports all domains.",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-generatePackage",
+      "name": "generatePackage",
+      "what": "Generate a workspace package (package.json + tsconfig.json).",
+      "tags": [
+        "config"
+      ],
+      "inputs": []
+    },
+    {
+      "id": "op-generateRouteFile",
+      "name": "generateRouteFile",
+      "what": "Generate a Hono CRUD route file backed by Drizzle.",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-generateApiEntry",
+      "name": "generateApiEntry",
+      "what": "Generate the Hono API entry point.",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-generateRootConfigs",
+      "name": "generateRootConfigs",
+      "what": "Generate all root config files (tsconfig, turbo, biome, gitignore, etc).",
+      "tags": [
+        "config",
+        "io"
+      ],
+      "inputs": []
+    },
+    {
+      "id": "op-generateAgentsMd",
+      "name": "generateAgentsMd",
+      "what": "Generate AGENTS.md with full project documentation.",
+      "tags": [
+        "io"
+      ],
+      "inputs": []
+    },
+    {
+      "id": "op-generateManifest",
+      "name": "generateManifest",
+      "what": "Generate the LLM-readable project manifest.",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-generateDatabasePackage",
+      "name": "generateDatabasePackage",
+      "what": "Generate the full database package with Drizzle ORM + SQLite.",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-generateFrontendPackage",
+      "name": "generateFrontendPackage",
+      "what": "Generate a full SvelteKit 5 + DaisyUI frontend package.",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-initCommand",
+      "name": "initCommand",
+      "what": "CLI command that scaffolds a new projectOS project.",
+      "tags": [
+        "cli"
+      ],
+      "inputs": []
+    },
+    {
+      "id": "op-manifestCommand",
+      "name": "manifestCommand",
+      "what": "CLI command that regenerates the `projectos.manifest.json` file from discovered packages.",
+      "tags": [
+        "cli"
+      ],
+      "inputs": []
+    },
+    {
+      "id": "op-validateCommand",
+      "name": "validateCommand",
+      "what": "CLI command that runs TypeScript type-checking on the project for compile errors.",
+      "tags": [
+        "cli"
+      ],
+      "inputs": []
+    },
+    {
+      "id": "op-createPidManager",
+      "name": "createPidManager",
+      "what": "Create a PID manager backed by the given file path.",
+      "tags": [],
+      "inputs": [
+        {
+          "name": "pidFilePath",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "Absolute path to the PID lock file"
+        }
+      ],
+      "outputs": {
+        "type": {
+          "canonical": "object",
+          "original": "A new PidManager instance"
+        },
+        "description": "A new PidManager instance"
+      }
+    },
+    {
+      "id": "op-createShutdownController",
+      "name": "createShutdownController",
+      "what": "Create a LIFO shutdown controller with a forced-exit timeout.",
+      "tags": [],
+      "inputs": [
+        {
+          "name": "forceTimeoutMs",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "Maximum milliseconds allowed for the entire shutdown sequence"
+        }
+      ],
+      "outputs": {
+        "type": {
+          "canonical": "object",
+          "original": "A new ShutdownController instance"
+        },
+        "description": "A new ShutdownController instance"
+      }
+    },
+    {
+      "id": "op-createServiceRegistry",
+      "name": "createServiceRegistry",
+      "what": "Create a service registry that manages service lifecycle and command routing.",
+      "tags": [],
+      "inputs": [
+        {
+          "name": "logger",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "Logger instance for service lifecycle messages"
+        }
+      ],
+      "outputs": {
+        "type": {
+          "canonical": "object",
+          "original": "A new ServiceRegistry instance"
+        },
+        "description": "A new ServiceRegistry instance"
+      }
+    },
+    {
+      "id": "op-createFrameReader",
+      "name": "createFrameReader",
+      "what": "Create a stateful frame reader that accumulates TCP chunks and yields complete frames.",
+      "tags": [],
+      "inputs": [],
+      "outputs": {
+        "type": {
+          "canonical": "object",
+          "original": "An object with a `push` method that accepts chunks and returns decoded frames"
+        },
+        "description": "An object with a `push` method that accepts chunks and returns decoded frames"
+      }
+    },
+    {
+      "id": "op-createTcpServer",
+      "name": "createTcpServer",
+      "what": "Create a TCP server that handles length-prefixed JSON IPC requests.",
+      "tags": [
+        "tcpserver"
+      ],
+      "inputs": [
+        {
+          "name": "options",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "Server configuration including host, port, command handler, and logger"
+        }
+      ],
+      "outputs": {
+        "type": {
+          "canonical": "object",
+          "original": "A TcpServer instance that can be started and stopped"
+        },
+        "description": "A TcpServer instance that can be started and stopped"
+      }
+    },
+    {
+      "id": "op-createDaemon",
+      "name": "createDaemon",
+      "what": "Create a daemon instance with PID management, signal handling, and service orchestration.",
+      "tags": [
+        "daemon",
+        "io"
+      ],
+      "inputs": [
+        {
+          "name": "options",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "Daemon configuration and services"
+        }
+      ],
+      "outputs": {
+        "type": {
+          "canonical": "object",
+          "original": "A fully wired Daemon instance ready to be started"
+        },
+        "description": "A fully wired Daemon instance ready to be started"
+      }
+    },
+    {
+      "id": "op-sendCommand",
+      "name": "sendCommand",
+      "what": "Send a command to the daemon via TCP and wait for the response.",
+      "tags": [
+        "daemon"
+      ],
+      "inputs": [
+        {
+          "name": "host",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "Hostname or IP address of the daemon"
+        },
+        {
+          "name": "port",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "TCP port the daemon is listening on"
+        },
+        {
+          "name": "command",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "Dot-delimited command path to invoke"
+        },
+        {
+          "name": "params",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "Key-value parameters to pass with the command"
+        },
+        {
+          "name": "timeout",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "Maximum milliseconds to wait for a response"
+        }
+      ],
+      "outputs": {
+        "type": {
+          "canonical": "object",
+          "original": "The command result on success, or an IOError on failure or timeout"
+        },
+        "description": "The command result on success, or an IOError on failure or timeout"
+      }
+    },
+    {
+      "id": "op-createOutput",
+      "name": "createOutput",
+      "what": "Create a dual-mode output handler.",
+      "tags": [],
+      "inputs": [
+        {
+          "name": "jsonMode",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "When `true`, emit structured JSON; when `false`, emit human-readable text"
+        }
+      ],
+      "outputs": {
+        "type": {
+          "canonical": "object",
+          "original": "An OutputHandler configured for the specified mode"
+        },
+        "description": "An OutputHandler configured for the specified mode"
+      }
+    },
+    {
+      "id": "op-zodToCommand",
+      "name": "zodToCommand",
+      "what": "Build a complete Citty command from a Zod schema.",
+      "tags": [],
+      "inputs": [
+        {
+          "name": "options",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "Command name, description, Zod schema, and handler"
+        }
+      ],
+      "outputs": {
+        "type": {
+          "canonical": "object",
+          "original": "A Citty CommandDef ready to be registered with a CLI application"
+        },
+        "description": "A Citty CommandDef ready to be registered with a CLI application"
+      }
+    },
+    {
+      "id": "op-createCliApp",
+      "name": "createCliApp",
+      "what": "Assemble a full CLI application with built-in daemon/service subcommands plus user-provided domain commands.",
+      "tags": [
+        "daemon",
+        "cliapp",
+        "cli",
+        "io"
+      ],
+      "inputs": [
+        {
+          "name": "options",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "Application identity, commands, services, and config"
+        }
+      ],
+      "outputs": {
+        "type": {
+          "canonical": "object",
+          "original": "A Citty root CommandDef ready for `runMain`"
+        },
+        "description": "A Citty root CommandDef ready for `runMain`"
+      }
+    },
+    {
+      "id": "op-generateJsonSchemas",
+      "name": "generateJsonSchemas",
+      "what": "Convert each discovered Zod schema to JSON Schema and write output files.",
+      "tags": [],
+      "inputs": [
+        {
+          "name": "schemas",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "The discovered Zod schemas to convert"
+        },
+        {
+          "name": "outputDir",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "The directory to write JSON Schema files to"
+        }
+      ],
+      "outputs": {
+        "type": {
+          "canonical": "object",
+          "original": "An array of generated JSON Schema descriptors"
+        },
+        "description": "An array of generated JSON Schema descriptors"
+      }
+    },
+    {
+      "id": "op-generateSdkBarrel",
+      "name": "generateSdkBarrel",
+      "what": "Generate SDK barrel exports with validator functions.",
+      "tags": [
+        "io"
+      ],
+      "inputs": [
+        {
+          "name": "schemas",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "The discovered schemas to generate barrel exports for"
+        },
+        {
+          "name": "outputDir",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "The directory where the generated barrel file will be written"
+        }
+      ],
+      "outputs": {
+        "type": {
+          "canonical": "object",
+          "original": "The absolute file path of the generated barrel module"
+        },
+        "description": "The absolute file path of the generated barrel module"
+      }
+    },
+    {
+      "id": "op-runPipeline",
+      "name": "runPipeline",
+      "what": "Run the codegen pipeline.",
+      "tags": [
+        "pipeline"
+      ],
+      "inputs": [
+        {
+          "name": "options",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "Configuration for the pipeline run including root directory and stage"
+        }
+      ],
+      "outputs": {
+        "type": {
+          "canonical": "object",
+          "original": "The pipeline result containing discovered schemas, JSON schemas, and barrel path"
+        },
+        "description": "The pipeline result containing discovered schemas, JSON schemas, and barrel path"
+      }
+    },
+    {
+      "id": "op-ServiceCommand",
+      "name": "ServiceCommand",
+      "what": "A command registered by a service.",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-createContext",
+      "name": "createContext",
+      "what": "Creates a new Context with a unique ID, timestamp, and empty metadata map.",
+      "tags": [],
+      "inputs": [
+        {
+          "name": "name",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "A human-readable name for the context"
+        },
+        {
+          "name": "id",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "An optional explicit ID; defaults to a random UUID"
+        }
+      ],
+      "outputs": {
+        "type": {
+          "canonical": "object",
+          "original": "A new Context instance"
+        },
+        "description": "A new Context instance"
+      }
+    },
+    {
+      "id": "op-createLogger",
+      "name": "createLogger",
+      "what": "Creates a structured Logger backed by pino.",
+      "tags": [
+        "logger"
+      ],
+      "inputs": [
+        {
+          "name": "options",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "Configuration options for the logger"
+        }
+      ],
+      "outputs": {
+        "type": {
+          "canonical": "object",
+          "original": "A Logger instance ready for use"
+        },
+        "description": "A Logger instance ready for use"
+      }
+    },
+    {
+      "id": "op-createIO",
+      "name": "createIO",
+      "what": "Creates a fully configured IO instance with logging, environment, and context support.",
+      "tags": [
+        "config",
+        "io"
+      ],
+      "inputs": [
+        {
+          "name": "options",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "Configuration options for the IO instance"
+        }
+      ],
+      "outputs": {
+        "type": {
+          "canonical": "object",
+          "original": "A fully configured IO instance"
+        },
+        "description": "A fully configured IO instance"
+      }
+    },
+    {
+      "id": "op-validate",
+      "name": "validate",
+      "what": "Validate arbitrary data against a registered schema.",
+      "tags": [],
+      "inputs": [
+        {
+          "name": "qualifiedName",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "Fully qualified schema name in `domain.Name` form."
+        },
+        {
+          "name": "data",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "Arbitrary input to validate."
+        }
+      ],
+      "outputs": {
+        "type": {
+          "canonical": "object",
+          "original": "Success Result with `value`, or error Result with parsed issues."
+        },
+        "description": "Success Result with `value`, or error Result with parsed issues."
+      }
+    }
+  ],
+  "constraints": [],
+  "workflows": [],
+  "configSchema": [
+    {
+      "key": "tcpserver.host",
+      "type": {
+        "canonical": "string"
+      },
+      "description": "Hostname or IP address to bind the server to.",
+      "required": true,
+      "default": null
+    },
+    {
+      "key": "tcpserver.port",
+      "type": {
+        "canonical": "number"
+      },
+      "description": "TCP port number to listen on.",
+      "required": true,
+      "default": null
+    },
+    {
+      "key": "tcpserver.onCommand",
+      "type": {
+        "canonical": "object",
+        "original": "(command: string, params: Record<string, unknown>) => Promise<Result<unknown, IOError>>"
+      },
+      "description": "Callback invoked for each incoming IPC request with command name and parameters.",
+      "required": true,
+      "default": null
+    },
+    {
+      "key": "tcpserver.logger",
+      "type": {
+        "canonical": "object",
+        "original": "Logger"
+      },
+      "description": "Logger instance for connection-level error and debug messages.",
+      "required": true,
+      "default": null
+    },
+    {
+      "key": "daemon.name",
+      "type": {
+        "canonical": "string"
+      },
+      "description": "Unique name identifying this daemon, used for path resolution and logging.",
+      "required": true,
+      "default": null
+    },
+    {
+      "key": "daemon.config",
+      "type": {
+        "canonical": "string",
+        "original": "{ host: string; port: number; logLevel: \"error\" | \"trace\" | \"debug\" | \"info\" | \"warn\" | \"fatal\"; gracePeriod: number; }"
+      },
+      "description": "Daemon configuration including host, port, log level, and grace period.",
+      "required": true,
+      "default": null
+    },
+    {
+      "key": "daemon.services",
+      "type": {
+        "canonical": "array",
+        "original": "Service[]"
+      },
+      "description": "Services to register and manage within the daemon lifecycle.",
+      "required": true,
+      "default": null
+    },
+    {
+      "key": "daemon.logger",
+      "type": {
+        "canonical": "string",
+        "original": "Logger | undefined"
+      },
+      "description": "Optional logger override.",
+      "required": true,
+      "default": "Logger created internally via `createIO`"
+    },
+    {
+      "key": "zodcommand.name",
+      "type": {
+        "canonical": "string"
+      },
+      "description": "Command name shown in CLI help output.",
+      "required": true,
+      "default": null
+    },
+    {
+      "key": "zodcommand.description",
+      "type": {
+        "canonical": "string"
+      },
+      "description": "Human-readable description of what the command does.",
+      "required": true,
+      "default": null
+    },
+    {
+      "key": "zodcommand.inputSchema",
+      "type": {
+        "canonical": "object",
+        "original": "z.ZodObject<z.core.$ZodLooseShape, z.core.$strip>"
+      },
+      "description": "Zod object schema used to validate and parse CLI arguments.",
+      "required": true,
+      "default": null
+    },
+    {
+      "key": "zodcommand.handler",
+      "type": {
+        "canonical": "object",
+        "original": "(parsed: unknown) => Promise<Result<unknown, IOError>>"
+      },
+      "description": "Async handler invoked with the Zod-validated input, returning a Result.",
+      "required": true,
+      "default": null
+    },
+    {
+      "key": "cliapp.name",
+      "type": {
+        "canonical": "string"
+      },
+      "description": "Application name used in help text and daemon path resolution.",
+      "required": true,
+      "default": null
+    },
+    {
+      "key": "cliapp.version",
+      "type": {
+        "canonical": "string"
+      },
+      "description": "Semantic version string displayed by the `version` subcommand.",
+      "required": true,
+      "default": null
+    },
+    {
+      "key": "cliapp.description",
+      "type": {
+        "canonical": "string"
+      },
+      "description": "Human-readable description shown in CLI help output.",
+      "required": true,
+      "default": null
+    },
+    {
+      "key": "cliapp.commands",
+      "type": {
+        "canonical": "object",
+        "original": "Record<string, any> | undefined"
+      },
+      "description": "Additional subcommands to register alongside built-in daemon commands.",
+      "required": true,
+      "default": "`undefined` (no extra commands)"
+    },
+    {
+      "key": "cliapp.services",
+      "type": {
+        "canonical": "array",
+        "original": "Service[] | undefined"
+      },
+      "description": "Services to register with the daemon for lifecycle management.",
+      "required": true,
+      "default": "`undefined` (no services)"
+    },
+    {
+      "key": "cliapp.defaultConfig",
+      "type": {
+        "canonical": "string",
+        "original": "Partial<{ host: string; port: number; logLevel: \"error\" | \"trace\" | \"debug\" | \"info\" | \"warn\" | \"fatal\"; gracePeriod: number; }> | undefined"
+      },
+      "description": "Partial daemon config overrides merged with schema defaults.",
+      "required": true,
+      "default": "`undefined` (use schema defaults)"
+    },
+    {
+      "key": "pipeline.rootDir",
+      "type": {
+        "canonical": "string"
+      },
+      "description": "The root directory of the projectOS monorepo.",
+      "required": true,
+      "default": null
+    },
+    {
+      "key": "pipeline.stage",
+      "type": {
+        "canonical": "string",
+        "original": "\"all\" | \"discover\" | \"json-schema\" | \"sdk-barrel\" | undefined"
+      },
+      "description": "Which pipeline stage to run.",
+      "required": true,
+      "default": "`'all'`"
+    },
+    {
+      "key": "config.name",
+      "type": {
+        "canonical": "string"
+      },
+      "description": "The configuration namespace name, used to derive the default env prefix.",
+      "required": true,
+      "default": null
+    },
+    {
+      "key": "config.schema",
+      "type": {
+        "canonical": "object",
+        "original": "T"
+      },
+      "description": "The Zod schema used to validate the merged configuration.",
+      "required": true,
+      "default": null
+    },
+    {
+      "key": "config.defaults",
+      "type": {
+        "canonical": "string",
+        "original": "Partial<z.core.output<T>> | undefined"
+      },
+      "description": "Default values to use when environment variables are not set.",
+      "required": true,
+      "default": "`undefined`"
+    },
+    {
+      "key": "config.envPrefix",
+      "type": {
+        "canonical": "string",
+        "original": "string | undefined"
+      },
+      "description": "The prefix for environment variable names (e.g. `'APP'` maps `dbHost` to `APP_DB_HOST`).",
+      "required": true,
+      "default": "Derived from `name` by upper-casing and replacing non-alphanumerics with underscores"
+    },
+    {
+      "key": "config.env",
+      "type": {
+        "canonical": "object",
+        "original": "Record<string, string | undefined> | undefined"
+      },
+      "description": "A custom environment variable source to read from instead of `process.env`.",
+      "required": true,
+      "default": "`process.env`"
+    },
+    {
+      "key": "logger.level",
+      "type": {
+        "canonical": "string",
+        "original": "LogLevel | undefined"
+      },
+      "description": "The minimum log level to emit.",
+      "required": true,
+      "default": "`'info'`"
+    },
+    {
+      "key": "logger.name",
+      "type": {
+        "canonical": "string",
+        "original": "string | undefined"
+      },
+      "description": "A name to include in each log entry for identification.",
+      "required": true,
+      "default": "`undefined`"
+    },
+    {
+      "key": "logger.pretty",
+      "type": {
+        "canonical": "string",
+        "original": "boolean | undefined"
+      },
+      "description": "Whether to enable pretty-printed, colorized output for development.",
+      "required": true,
+      "default": "`false`"
+    },
+    {
+      "key": "io.name",
+      "type": {
+        "canonical": "string",
+        "original": "string | undefined"
+      },
+      "description": "A name to identify this IO instance in log output.",
+      "required": true,
+      "default": "`undefined`"
+    },
+    {
+      "key": "io.logger",
+      "type": {
+        "canonical": "string",
+        "original": "LoggerOptions | undefined"
+      },
+      "description": "Logger configuration overrides.",
+      "required": true,
+      "default": "Derived from the detected environment"
+    },
+    {
+      "key": "io.env",
+      "type": {
+        "canonical": "string",
+        "original": "Environment | undefined"
+      },
+      "description": "An explicit environment to use instead of auto-detecting from `NODE_ENV`.",
+      "required": true,
+      "default": "Auto-detected via `detectEnv`"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { glob } from 'glob';
-import type { ZodTypeAny } from 'zod';
+import type { ZodType } from 'zod';
 
 /**
  * A schema discovered from the contracts package.
@@ -13,7 +13,7 @@ export interface DiscoveredSchema {
 	/** The fully qualified name in `domain.name` format. */
 	qualifiedName: string;
 	/** The Zod schema instance. */
-	schema: ZodTypeAny;
+	schema: ZodType;
 	/** The relative file path where the schema was discovered. */
 	filePath: string;
 }
@@ -57,7 +57,7 @@ export async function discover(contractsDir: string): Promise<DiscoveredSchema[]
 				domain,
 				name,
 				qualifiedName: `${domain}.${name}`,
-				schema: schema as ZodTypeAny,
+				schema: schema as ZodType,
 				filePath: relativePath,
 			});
 		}

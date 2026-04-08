@@ -1,3 +1,11 @@
+/**
+ * @packageDocumentation
+ *
+ * Internal package.json/tsconfig.json scaffolding used by `pos init`.
+ *
+ * @internal
+ */
+
 import type { FileWriter } from './files.js';
 
 interface PkgOptions {
@@ -19,6 +27,7 @@ const BASE_SCRIPTS = {
 
 /**
  * Generate a workspace package (package.json + tsconfig.json).
+ * @internal
  */
 export function generatePackage(
 	w: FileWriter,

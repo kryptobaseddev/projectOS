@@ -1,0 +1,81 @@
+---
+title: cli-kernel — API Reference
+description: Full API reference for the cli-kernel package
+---
+
+API reference for the `cli-kernel` package.
+
+## Functions & Classes
+
+| Symbol                                                                                      | Kind     | Description                                                                      |
+| ------------------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------- |
+| [`resolveAppPaths()`](/packages/cli-kernel/api/functions#resolveapppaths)                   | function | Resolve platform-specific application paths for the given app name.              |
+| [`daemonize()`](/packages/cli-kernel/api/functions#daemonize)                               | function | Fork the current script as a detached background daemon.                         |
+| [`isProcessRunning()`](/packages/cli-kernel/api/functions#isprocessrunning)                 | function | Check if a process is running via signal-0.                                      |
+| [`killProcess()`](/packages/cli-kernel/api/functions#killprocess)                           | function | Send a signal to a process.                                                      |
+| [`installSignalHandlers()`](/packages/cli-kernel/api/functions#installsignalhandlers)       | function | Install signal handlers for graceful shutdown.                                   |
+| [`createPidManager()`](/packages/cli-kernel/api/functions#createpidmanager)                 | function | Create a PID manager backed by the given file path.                              |
+| [`createShutdownController()`](/packages/cli-kernel/api/functions#createshutdowncontroller) | function | Create a LIFO shutdown controller with a forced-exit timeout.                    |
+| [`resolveDependencyOrder()`](/packages/cli-kernel/api/functions#resolvedependencyorder)     | function | Resolve service start order using Kahn's algorithm (topological sort).           |
+| [`createServiceRegistry()`](/packages/cli-kernel/api/functions#createserviceregistry)       | function | Create a service registry that manages service lifecycle and command routing.    |
+| [`encodeMessage()`](/packages/cli-kernel/api/functions#encodemessage)                       | function | Encode a typed payload into a length-prefixed binary frame.                      |
+| [`decodeMessage()`](/packages/cli-kernel/api/functions#decodemessage)                       | function | Decode a single frame from a buffer into its type and payload.                   |
+| [`createFrameReader()`](/packages/cli-kernel/api/functions#createframereader)               | function | Create a stateful frame reader that accumulates TCP chunks and yields complet... |
+| [`createTcpServer()`](/packages/cli-kernel/api/functions#createtcpserver)                   | function | Create a TCP server that handles length-prefixed JSON IPC requests.              |
+| [`createDaemon()`](/packages/cli-kernel/api/functions#createdaemon)                         | function | Create a daemon instance with PID management, signal handling, and service or... |
+| [`sendCommand()`](/packages/cli-kernel/api/functions#sendcommand)                           | function | Send a command to the daemon via TCP and wait for the response.                  |
+| [`createOutput()`](/packages/cli-kernel/api/functions#createoutput)                         | function | Create a dual-mode output handler.                                               |
+| [`zodToCittyArgs()`](/packages/cli-kernel/api/functions#zodtocittyargs)                     | function | Convert a Zod object schema into Citty argument definitions.                     |
+| [`zodToCommand()`](/packages/cli-kernel/api/functions#zodtocommand)                         | function | Build a complete Citty command from a Zod schema.                                |
+| [`createCliApp()`](/packages/cli-kernel/api/functions#createcliapp)                         | function | Assemble a full CLI application with built-in daemon/service subcommands plus... |
+
+## Types & Interfaces
+
+| Symbol                                                                    | Kind      | Description                                                                     |
+| ------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------- |
+| [`AppPaths`](/packages/cli-kernel/api/types#apppaths)                     | interface | XDG-compliant application filesystem paths.                                     |
+| [`ShutdownHandler`](/packages/cli-kernel/api/types#shutdownhandler)       | type      | Async callback invoked when a termination signal is received.                   |
+| [`PidManager`](/packages/cli-kernel/api/types#pidmanager)                 | interface | Manages a PID file to ensure single-instance daemon execution.                  |
+| [`ShutdownStep`](/packages/cli-kernel/api/types#shutdownstep)             | type      | A named cleanup step executed during graceful shutdown.                         |
+| [`ShutdownController`](/packages/cli-kernel/api/types#shutdowncontroller) | interface | Orchestrates an ordered sequence of shutdown steps.                             |
+| [`ServiceContext`](/packages/cli-kernel/api/types#servicecontext)         | interface | Runtime context provided to each service during initialization.                 |
+| [`ServiceCommand`](/packages/cli-kernel/api/types#servicecommand)         | interface | A command exposed by a service for remote invocation via the transport layer.   |
+| [`Service`](/packages/cli-kernel/api/types#service)                       | interface | Lifecycle interface for a managed daemon service.                               |
+| [`ServiceRegistry`](/packages/cli-kernel/api/types#serviceregistry)       | interface | Central registry for managing service lifecycle, routing, and health reporting. |
+| [`FrameType`](/packages/cli-kernel/api/types#frametype)                   | type      | Union of valid frame type byte values.                                          |
+| [`TcpServer`](/packages/cli-kernel/api/types#tcpserver)                   | interface | Handle for a running TCP server with listen and close controls.                 |
+| [`TcpServerOptions`](/packages/cli-kernel/api/types#tcpserveroptions)     | interface | Configuration for creating a TCP-based IPC server.                              |
+| [`DaemonState`](/packages/cli-kernel/api/types#daemonstate)               | type      | Union of lifecycle states a daemon can be in.                                   |
+| [`Daemon`](/packages/cli-kernel/api/types#daemon)                         | interface | Public interface for controlling a background daemon process.                   |
+| [`DaemonOptions`](/packages/cli-kernel/api/types#daemonoptions)           | interface | Configuration options for creating a daemon instance.                           |
+| [`ExitCode`](/packages/cli-kernel/api/types#exitcode)                     | type      | Union type of all valid process exit code values.                               |
+| [`OutputHandler`](/packages/cli-kernel/api/types#outputhandler)           | interface | Dual-mode output handler for CLI commands.                                      |
+| [`ZodCommandOptions`](/packages/cli-kernel/api/types#zodcommandoptions)   | interface | Options for building a Citty command backed by a Zod schema.                    |
+| [`CliAppOptions`](/packages/cli-kernel/api/types#cliappoptions)           | interface | Configuration options for assembling a CLI application.                         |
+
+## Other Exports
+
+| Symbol                                                                 | Kind     | Description                                                                      |
+| ---------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------- |
+| [`tsup.config.ts`](/packages/cli-kernel/api/functions#tsupconfigts)    | file     |                                                                                  |
+| [`paths.ts`](/packages/cli-kernel/api/functions#pathsts)               | file     |                                                                                  |
+| [`process.ts`](/packages/cli-kernel/api/functions#processts)           | file     |                                                                                  |
+| [`signals.ts`](/packages/cli-kernel/api/functions#signalsts)           | file     |                                                                                  |
+| [`pid.ts`](/packages/cli-kernel/api/functions#pidts)                   | file     |                                                                                  |
+| [`shutdown.ts`](/packages/cli-kernel/api/functions#shutdownts)         | file     |                                                                                  |
+| [`types.ts`](/packages/cli-kernel/api/functions#typests)               | file     |                                                                                  |
+| [`dependencies.ts`](/packages/cli-kernel/api/functions#dependenciests) | file     |                                                                                  |
+| [`registry.ts`](/packages/cli-kernel/api/functions#registryts)         | file     |                                                                                  |
+| [`MSG_REQUEST`](/packages/cli-kernel/api/functions#msgrequest)         | variable | Frame type byte indicating a request message (`0x01`).                           |
+| [`MSG_RESPONSE`](/packages/cli-kernel/api/functions#msgresponse)       | variable | Frame type byte indicating a response message (`0x02`).                          |
+| [`MSG_EVENT`](/packages/cli-kernel/api/functions#msgevent)             | variable | Frame type byte indicating an event message (`0x03`).                            |
+| [`framing.ts`](/packages/cli-kernel/api/functions#framingts)           | file     |                                                                                  |
+| [`server.ts`](/packages/cli-kernel/api/functions#serverts)             | file     |                                                                                  |
+| [`daemon.ts`](/packages/cli-kernel/api/functions#daemonts)             | file     |                                                                                  |
+| [`client.ts`](/packages/cli-kernel/api/functions#clientts)             | file     |                                                                                  |
+| [`EXIT_CODES`](/packages/cli-kernel/api/functions#exitcodes)           | variable | Standard process exit codes used across CLI commands.                            |
+| [`exit-codes.ts`](/packages/cli-kernel/api/functions#exit-codests)     | file     |                                                                                  |
+| [`output.ts`](/packages/cli-kernel/api/functions#outputts)             | file     |                                                                                  |
+| [`citty.ts`](/packages/cli-kernel/api/functions#cittyts)               | file     |                                                                                  |
+| [`app.ts`](/packages/cli-kernel/api/functions#appts)                   | file     |                                                                                  |
+| [`index.ts`](/packages/cli-kernel/api/functions#indexts)               | file     | CLI kernel package providing daemon lifecycle, service management, transport,... |

@@ -1,4 +1,4 @@
-import type { ZodTypeAny } from 'zod';
+import type { ZodType } from 'zod';
 import { __schemas as cliCommandSchemas } from './cli/command.schema.js';
 import { __schemas as cliConfigSchemas } from './cli/config.schema.js';
 import { __schemas as cliHealthSchemas } from './cli/health.schema.js';
@@ -11,9 +11,9 @@ import { __schemas as coreResultSchemas } from './core/result.schema.js';
 
 function prefixKeys(
 	prefix: string,
-	schemas: Record<string, ZodTypeAny>,
-): Record<string, ZodTypeAny> {
-	const result: Record<string, ZodTypeAny> = {};
+	schemas: Record<string, ZodType>,
+): Record<string, ZodType> {
+	const result: Record<string, ZodType> = {};
 	for (const [key, value] of Object.entries(schemas)) {
 		result[`${prefix}.${key}`] = value;
 	}
@@ -27,7 +27,7 @@ function prefixKeys(
  * Keys follow the pattern: `{domain}.{SchemaName}`
  * Example: `core.ErrorCode`, `core.Result`
  */
-export const schemaRegistry: Record<string, ZodTypeAny> = {
+export const schemaRegistry: Record<string, ZodType> = {
 	...prefixKeys('core', coreResultSchemas),
 	...prefixKeys('core', coreErrorSchemas),
 	...prefixKeys('core', coreMetadataSchemas),

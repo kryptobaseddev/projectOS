@@ -1,7 +1,16 @@
+/**
+ * @packageDocumentation
+ *
+ * Internal root config scaffold generator used by `pos init`.
+ *
+ * @internal
+ */
+
 import type { FileWriter } from './files.js';
 
 /**
  * Generate all root config files (tsconfig, turbo, biome, gitignore, etc).
+ * @internal
  */
 export function generateRootConfigs(
 	w: FileWriter,

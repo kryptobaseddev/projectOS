@@ -1,0 +1,38 @@
+---
+title: Getting Started
+description: Key entry-point functions to get started with the library.
+---
+
+Key entry-point functions to get started with the library.
+
+> TODO: Add your own content to this guide. The sections below are auto-generated from code.
+
+{/* FORGE:AUTO-START guide-getting-started */}
+
+## Key Functions
+
+### getSchema(qualifiedName)
+
+Look up a Zod schema by its domain-qualified name.
+
+```typescript
+(qualifiedName: string) => ZodType | undefined
+```
+
+### listSchemas()
+
+List every domain-qualified schema name in the registry.
+
+```typescript
+() => string[]
+```
+
+### validate(qualifiedName, data)
+
+Validate arbitrary data against a registered schema.
+
+```typescript
+<T>(qualifiedName: string, data: unknown) => { ok: true; value: T; } | { ok: false; errors: Array<{ path: string; message: string; }>; }
+```
+
+{/* FORGE:AUTO-END guide-getting-started */}

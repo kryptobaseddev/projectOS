@@ -1,0 +1,673 @@
+---
+title: io — Functions
+description: Functions and classes for the io package
+---
+
+Functions and classes exported by this package.
+
+## IOError
+
+Structured error class that carries a machine-readable code and optional context.
+
+**Signature**
+
+```typescript
+typeof IOError
+```
+
+**Example**
+
+```typescript
+const error = new IOError('NOT_FOUND', 'User not found', {
+  context: { userId: '123' },
+});
+console.log(error.code);    // 'NOT_FOUND'
+console.log(error.context); // { userId: '123' }
+```
+
+**Methods**
+
+### toJSON()
+
+Serializes this error to a plain object suitable for JSON output.
+
+```typescript
+() => Record<string, unknown>
+```
+
+## normalizeError(err)
+
+Normalizes any thrown value into an IOError.
+
+**Signature**
+
+```typescript
+(err: unknown) => IOError
+```
+
+**Parameters**
+
+| Name  | Type      | Description                    |
+| ----- | --------- | ------------------------------ |
+| `err` | `unknown` | The unknown value to normalize |
+
+**Returns** — An IOError instance representing the original error
+
+**Example**
+
+```typescript
+try {
+  throw 'something went wrong';
+} catch (e) {
+  const ioErr = normalizeError(e);
+  console.log(ioErr.code); // 'UNKNOWN'
+}
+```
+
+## isErrorCode(err, code)
+
+Checks whether an unknown value is an IOError with a specific code.
+
+**Signature**
+
+```typescript
+(err: unknown, code: ErrorCodeValue) => boolean
+```
+
+**Parameters**
+
+| Name   | Type             | Description                       |
+| ------ | ---------------- | --------------------------------- |
+| `err`  | `unknown`        | The value to check                |
+| `code` | `ErrorCodeValue` | The error code to compare against |
+
+**Returns** — `true` if `err` is an IOError whose code matches
+
+**Example**
+
+```typescript
+try {
+  await loadUser(id);
+} catch (e) {
+  if (isErrorCode(e, 'NOT_FOUND')) {
+    return null;
+  }
+  throw e;
+}
+```
+
+## notFound(message, context)
+
+Creates an IOError with code `'NOT_FOUND'`.
+
+**Signature**
+
+```typescript
+(message: string, context?: Record<string, unknown>) => IOError
+```
+
+**Parameters**
+
+| Name      | Type              | Description                                        |
+| --------- | ----------------- | -------------------------------------------------- |
+| `message` | `string`          | A human-readable description of what was not found |
+| `context` | `: Record<string` | Optional diagnostic metadata                       |
+
+**Returns** — An IOError with code `'NOT_FOUND'`
+
+**Example**
+
+```typescript
+throw notFound('User not found', { userId: '123' });
+```
+
+## validation(message, context)
+
+Creates an IOError with code `'VALIDATION'`.
+
+**Signature**
+
+```typescript
+(message: string, context?: Record<string, unknown>) => IOError
+```
+
+**Parameters**
+
+| Name      | Type              | Description                                            |
+| --------- | ----------------- | ------------------------------------------------------ |
+| `message` | `string`          | A human-readable description of the validation failure |
+| `context` | `: Record<string` | Optional diagnostic metadata                           |
+
+**Returns** — An IOError with code `'VALIDATION'`
+
+**Example**
+
+```typescript
+throw validation('Email is required', { field: 'email' });
+```
+
+## unauthorized(message, context)
+
+Creates an IOError with code `'UNAUTHORIZED'`.
+
+**Signature**
+
+```typescript
+(message: string, context?: Record<string, unknown>) => IOError
+```
+
+**Parameters**
+
+| Name      | Type              | Description                                               |
+| --------- | ----------------- | --------------------------------------------------------- |
+| `message` | `string`          | A human-readable description of the authorization failure |
+| `context` | `: Record<string` | Optional diagnostic metadata                              |
+
+**Returns** — An IOError with code `'UNAUTHORIZED'`
+
+**Example**
+
+```typescript
+throw unauthorized('Invalid token', { endpoint: '/api/admin' });
+```
+
+## conflict(message, context)
+
+Creates an IOError with code `'CONFLICT'`.
+
+**Signature**
+
+```typescript
+(message: string, context?: Record<string, unknown>) => IOError
+```
+
+**Parameters**
+
+| Name      | Type              | Description                                  |
+| --------- | ----------------- | -------------------------------------------- |
+| `message` | `string`          | A human-readable description of the conflict |
+| `context` | `: Record<string` | Optional diagnostic metadata                 |
+
+**Returns** — An IOError with code `'CONFLICT'`
+
+**Example**
+
+```typescript
+throw conflict('Username already taken', { username: 'alice' });
+```
+
+## ok(value)
+
+Creates a successful Result containing the given value.
+
+**Signature**
+
+```typescript
+<T>(value: T) => Result<T, never>
+```
+
+**Parameters**
+
+| Name    | Type | Description               |
+| ------- | ---- | ------------------------- |
+| `value` | `T`  | The success value to wrap |
+
+**Returns** — A Result in the success state containing the value
+
+**Example**
+
+```typescript
+const result = ok(42);
+// => { ok: true, value: 42 }
+```
+
+## err(error)
+
+Creates a failed Result containing the given error.
+
+**Signature**
+
+```typescript
+<E>(error: E) => Result<never, E>
+```
+
+**Parameters**
+
+| Name    | Type | Description             |
+| ------- | ---- | ----------------------- |
+| `error` | `E`  | The error value to wrap |
+
+**Returns** — A Result in the error state containing the error
+
+**Example**
+
+```typescript
+const result = err(new Error('not found'));
+// => { ok: false, error: Error('not found') }
+```
+
+## isOk(result)
+
+Type guard that checks whether a Result is in the success state.
+
+**Signature**
+
+```typescript
+<T, E>(result: Result<T, E>) => result is { ok: true; value: T; }
+```
+
+**Parameters**
+
+| Name     | Type       | Description         |
+| -------- | ---------- | ------------------- |
+| `result` | `Result<T` | The Result to check |
+
+**Returns** — `true` if the Result is a success, narrowing the type accordingly
+
+**Example**
+
+```typescript
+const result = ok(42);
+if (isOk(result)) {
+  console.log(result.value); // 42
+}
+```
+
+## isErr(result)
+
+Type guard that checks whether a Result is in the error state.
+
+**Signature**
+
+```typescript
+<T, E>(result: Result<T, E>) => result is { ok: false; error: E; }
+```
+
+**Parameters**
+
+| Name     | Type       | Description         |
+| -------- | ---------- | ------------------- |
+| `result` | `Result<T` | The Result to check |
+
+**Returns** — `true` if the Result is an error, narrowing the type accordingly
+
+**Example**
+
+```typescript
+const result = err(new Error('fail'));
+if (isErr(result)) {
+  console.log(result.error.message); // 'fail'
+}
+```
+
+## unwrap(result)
+
+Extracts the success value from a Result, throwing if it is an error.
+
+**Signature**
+
+```typescript
+<T, E>(result: Result<T, E>) => T
+```
+
+**Parameters**
+
+| Name     | Type       | Description          |
+| -------- | ---------- | -------------------- |
+| `result` | `Result<T` | The Result to unwrap |
+
+**Returns** — The success value
+
+**Example**
+
+```typescript
+const value = unwrap(ok(42)); // 42
+unwrap(err(new Error('boom'))); // throws Error('boom')
+```
+
+## unwrapOr(result, fallback)
+
+Extracts the success value from a Result, returning a fallback if it is an error.
+
+**Signature**
+
+```typescript
+<T, E>(result: Result<T, E>, fallback: T) => T
+```
+
+**Parameters**
+
+| Name       | Type       | Description                                   |
+| ---------- | ---------- | --------------------------------------------- |
+| `result`   | `Result<T` | The Result to unwrap                          |
+| `fallback` | `T`        | The value to return if the Result is an error |
+
+**Returns** — The success value or the fallback
+
+**Example**
+
+```typescript
+unwrapOr(ok(42), 0);  // 42
+unwrapOr(err(new Error('fail')), 0);  // 0
+```
+
+## mapResult(result, fn)
+
+Transforms the success value of a Result using the provided function.
+
+**Signature**
+
+```typescript
+<T, U, E>(result: Result<T, E>, fn: (value: T) => U) => Result<U, E>
+```
+
+**Parameters**
+
+| Name     | Type        | Description                                |
+| -------- | ----------- | ------------------------------------------ |
+| `result` | `Result<T`  | The Result to transform                    |
+| `fn`     | `(value: T` | The function to apply to the success value |
+
+**Returns** — A new Result with the transformed value, or the original error
+
+**Example**
+
+```typescript
+const doubled = mapResult(ok(21), (v) => v * 2);
+// => { ok: true, value: 42 }
+```
+
+## mapErr(result, fn)
+
+Transforms the error value of a Result using the provided function.
+
+**Signature**
+
+```typescript
+<T, E, F>(result: Result<T, E>, fn: (error: E) => F) => Result<T, F>
+```
+
+**Parameters**
+
+| Name     | Type        | Description                              |
+| -------- | ----------- | ---------------------------------------- |
+| `result` | `Result<T`  | The Result to transform                  |
+| `fn`     | `(error: E` | The function to apply to the error value |
+
+**Returns** — A new Result with the transformed error, or the original success
+
+**Example**
+
+```typescript
+const mapped = mapErr(err('not found'), (msg) => new Error(msg));
+// => { ok: false, error: Error('not found') }
+```
+
+## flatMap(result, fn)
+
+Chains a Result-producing function onto a successful Result.
+
+**Signature**
+
+```typescript
+<T, U, E>(result: Result<T, E>, fn: (value: T) => Result<U, E>) => Result<U, E>
+```
+
+**Parameters**
+
+| Name     | Type        | Description                                |
+| -------- | ----------- | ------------------------------------------ |
+| `result` | `Result<T`  | The Result to chain from                   |
+| `fn`     | `(value: T` | The function that produces the next Result |
+
+**Returns** — The Result produced by `fn`, or the original error
+
+**Example**
+
+```typescript
+const parsed = flatMap(ok('42'), (s) => {
+  const n = Number(s);
+  return isNaN(n) ? err(new Error('NaN')) : ok(n);
+});
+// => { ok: true, value: 42 }
+```
+
+## fromPromise(promise)
+
+Converts a Promise into a Result, catching any rejection as an error.
+
+**Signature**
+
+```typescript
+<T>(promise: Promise<T>) => Promise<Result<T, Error>>
+```
+
+**Parameters**
+
+| Name      | Type         | Description            |
+| --------- | ------------ | ---------------------- |
+| `promise` | `Promise<T>` | The promise to convert |
+
+**Returns** — A promise that resolves to a Result wrapping the outcome
+
+**Example**
+
+```typescript
+const result = await fromPromise(fetch('/api/data'));
+if (isOk(result)) {
+  console.log(result.value);
+}
+```
+
+## loadConfig(options)
+
+Loads and validates configuration from environment variables against a Zod schema.
+
+**Signature**
+
+```typescript
+<T extends ZodType>(options: ConfigOptions<T>) => Result<z.infer<T>, IOError>
+```
+
+**Parameters**
+
+| Name      | Type               | Description                                                 |
+| --------- | ------------------ | ----------------------------------------------------------- |
+| `options` | `ConfigOptions<T>` | Configuration loading options including schema and defaults |
+
+**Returns** — A Result containing the validated config or a validation IOError
+
+**Example**
+
+```typescript
+import { z } from 'zod';
+import { loadConfig, isOk } from '@projectos/io';
+
+const schema = z.object({ port: z.coerce.number(), host: z.string() });
+const result = loadConfig({ name: 'server', schema, defaults: { port: 3000 } });
+if (isOk(result)) {
+  console.log(result.value.port);
+}
+```
+
+## createContext(name, id)
+
+Creates a new Context with a unique ID, timestamp, and empty metadata map.
+
+**Signature**
+
+```typescript
+(name: string, id?: string) => Context
+```
+
+**Parameters**
+
+| Name   | Type       | Description                                        |
+| ------ | ---------- | -------------------------------------------------- |
+| `name` | `string`   | A human-readable name for the context              |
+| `id`   | `: string` | An optional explicit ID; defaults to a random UUID |
+
+**Returns** — A new Context instance
+
+**Example**
+
+```typescript
+const ctx = createContext('user-request', 'req-001');
+ctx.set('userId', '123');
+console.log(ctx.elapsed()); // ms since creation
+```
+
+## detectEnv(envVars)
+
+Detects the current runtime environment from `NODE_ENV`.
+
+**Signature**
+
+```typescript
+(envVars?: Record<string, string | undefined>) => Environment
+```
+
+**Parameters**
+
+| Name      | Type              | Description                                                             |
+| --------- | ----------------- | ----------------------------------------------------------------------- |
+| `envVars` | `: Record<string` | Optional environment variable map to read from instead of `process.env` |
+
+**Returns** — The detected Environment value
+
+**Example**
+
+```typescript
+const env = detectEnv(process.env);
+const env2 = detectEnv({ NODE_ENV: 'prod' }); // 'production'
+```
+
+## isDev(env)
+
+Checks whether the given (or detected) environment is `'development'`.
+
+**Signature**
+
+```typescript
+(env?: Environment) => boolean
+```
+
+**Parameters**
+
+| Name  | Type            | Description                                                     |
+| ----- | --------------- | --------------------------------------------------------------- |
+| `env` | `: Environment` | An explicit Environment to check, or `undefined` to auto-detect |
+
+**Returns** — `true` if the environment is `'development'`
+
+**Example**
+
+```typescript
+if (isDev('development')) {
+  enableDevTools();
+}
+```
+
+## isProd(env)
+
+Checks whether the given (or detected) environment is `'production'`.
+
+**Signature**
+
+```typescript
+(env?: Environment) => boolean
+```
+
+**Parameters**
+
+| Name  | Type            | Description                                                     |
+| ----- | --------------- | --------------------------------------------------------------- |
+| `env` | `: Environment` | An explicit Environment to check, or `undefined` to auto-detect |
+
+**Returns** — `true` if the environment is `'production'`
+
+**Example**
+
+```typescript
+if (isProd('production')) {
+  enableStrictSecurity();
+}
+```
+
+## isTest(env)
+
+Checks whether the given (or detected) environment is `'test'`.
+
+**Signature**
+
+```typescript
+(env?: Environment) => boolean
+```
+
+**Parameters**
+
+| Name  | Type            | Description                                                     |
+| ----- | --------------- | --------------------------------------------------------------- |
+| `env` | `: Environment` | An explicit Environment to check, or `undefined` to auto-detect |
+
+**Returns** — `true` if the environment is `'test'`
+
+**Example**
+
+```typescript
+if (isTest('test')) {
+  useMockDatabase();
+}
+```
+
+## createLogger(options)
+
+Creates a structured Logger backed by pino.
+
+**Signature**
+
+```typescript
+(options?: LoggerOptions) => Logger
+```
+
+**Parameters**
+
+| Name      | Type              | Description                          |
+| --------- | ----------------- | ------------------------------------ |
+| `options` | `: LoggerOptions` | Configuration options for the logger |
+
+**Returns** — A Logger instance ready for use
+
+**Example**
+
+```typescript
+const opts: LoggerOptions = { name: 'app', level: 'debug', pretty: true };
+const logger = createLogger(opts);
+logger.info('Server started', { port: 3000 });
+```
+
+## createIO(options)
+
+Creates a fully configured IO instance with logging, environment, and context support.
+
+**Signature**
+
+```typescript
+(options?: IOOptions) => IO
+```
+
+**Parameters**
+
+| Name      | Type          | Description                               |
+| --------- | ------------- | ----------------------------------------- |
+| `options` | `: IOOptions` | Configuration options for the IO instance |
+
+**Returns** — A fully configured IO instance
+
+**Example**
+
+```typescript
+const io = createIO({ name: 'my-service' });
+io.logger.info('Started', { env: io.env });
+const ctx = io.createContext('request');
+```

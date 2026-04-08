@@ -1,0 +1,222 @@
+# projectos-monorepo
+> Contract-first, LLM-optimized monorepo scaffold
+> Version: 2026.4.0
+
+## Install
+
+```bash
+npm install -D projectos-monorepo
+```
+
+## Documentation
+
+- [API Reference](./api-reference.md): Full API documentation with signatures and examples
+- [Full Context](./llms-full.txt): Complete symbol documentation for deep LLM consumption
+
+## Packages
+
+### cli
+14 functions, 1 types, 5 variables
+
+- createFileWriter() — Create a `FileWriter` rooted at `rootDir`.
+- capitalize() — 
+- entityName() — Derive singular entity name from a domain name (e.g., "thoughts" - "Thought").
+- schemaFileName() — Derive schema filename from domain (e.g., "thoughts" - "thought").
+- generateDomainSchema() — Generate a Zod schema file + barrel for a domain. Produces: domain/entity.schema.ts and domain/index.ts
+- generateContractsIndex() — Generate the contracts barrel index that re-exports all domains.
+- generatePackage() — Generate a workspace package (package.json + tsconfig.json).
+- generateRouteFile() — Generate a Hono CRUD route file backed by Drizzle.
+- generateApiEntry() — Generate the Hono API entry point.
+- generateRootConfigs() — Generate all root config files (tsconfig, turbo, biome, gitignore, etc).
+- generateAgentsMd() — Generate AGENTS.md with full project documentation.
+- generateManifest() — Generate the LLM-readable project manifest.
+- generateDatabasePackage() — Generate the full database package with Drizzle ORM + SQLite.
+- generateFrontendPackage() — Generate a full SvelteKit 5 + DaisyUI frontend package.
+
+- FileWriter — Tracked file writer that creates parent dirs and records all written paths.
+
+- codegenCommand — CLI command that runs the codegen pipeline to convert Zod schemas to JSON Schema and SDK barrel exports.
+- devCommand — CLI command that starts the projectOS development daemon in the foreground.
+- initCommand — CLI command that scaffolds a new projectOS project.
+- manifestCommand — CLI command that regenerates the `projectos.manifest.json` file from discovered packages.
+- validateCommand — CLI command that runs TypeScript type-checking on the project for compile errors.
+
+### cli-kernel
+19 functions, 19 types, 4 variables
+
+- resolveAppPaths() — Resolve platform-specific application paths for the given app name.
+- daemonize() — Fork the current script as a detached background daemon.
+- isProcessRunning() — Check if a process is running via signal-0.
+- killProcess() — Send a signal to a process.
+- installSignalHandlers() — Install signal handlers for graceful shutdown.
+- createPidManager() — Create a PID manager backed by the given file path.
+- createShutdownController() — Create a LIFO shutdown controller with a forced-exit timeout.
+- resolveDependencyOrder() — Resolve service start order using Kahn's algorithm (topological sort).
+- createServiceRegistry() — Create a service registry that manages service lifecycle and command routing.
+- encodeMessage() — Encode a typed payload into a length-prefixed binary frame.
+- decodeMessage() — Decode a single frame from a buffer into its type and payload.
+- createFrameReader() — Create a stateful frame reader that accumulates TCP chunks and yields complete frames.
+- createTcpServer() — Create a TCP server that handles length-prefixed JSON IPC requests.
+- createDaemon() — Create a daemon instance with PID management, signal handling, and service orchestration.
+- sendCommand() — Send a command to the daemon via TCP and wait for the response.
+- createOutput() — Create a dual-mode output handler.
+- zodToCittyArgs() — Convert a Zod object schema into Citty argument definitions.
+- zodToCommand() — Build a complete Citty command from a Zod schema.
+- createCliApp() — Assemble a full CLI application with built-in daemon/service subcommands plus user-provided domain commands.
+
+- AppPaths — XDG-compliant application filesystem paths.
+- ShutdownHandler — Async callback invoked when a termination signal is received.
+- PidManager — Manages a PID file to ensure single-instance daemon execution.
+- ShutdownStep — A named cleanup step executed during graceful shutdown.
+- ShutdownController — Orchestrates an ordered sequence of shutdown steps.
+- ServiceContext — Runtime context provided to each service during initialization.
+- ServiceCommand — A command exposed by a service for remote invocation via the transport layer.
+- Service — Lifecycle interface for a managed daemon service.
+- ServiceRegistry — Central registry for managing service lifecycle, routing, and health reporting.
+- FrameType — Union of valid frame type byte values.
+- TcpServer — Handle for a running TCP server with listen and close controls.
+- TcpServerOptions — Configuration for creating a TCP-based IPC server.
+- DaemonState — Union of lifecycle states a daemon can be in.
+- Daemon — Public interface for controlling a background daemon process.
+- DaemonOptions — Configuration options for creating a daemon instance.
+- ExitCode — Union type of all valid process exit code values.
+- OutputHandler — Dual-mode output handler for CLI commands.
+- ZodCommandOptions — Options for building a Citty command backed by a Zod schema.
+- CliAppOptions — Configuration options for assembling a CLI application.
+
+- MSG_REQUEST — Frame type byte indicating a request message (`0x01`).
+- MSG_RESPONSE — Frame type byte indicating a response message (`0x02`).
+- MSG_EVENT — Frame type byte indicating an event message (`0x03`).
+- EXIT_CODES — Standard process exit codes used across CLI commands.
+
+### codegen
+4 functions, 4 types
+
+- discover() — Discover all schema files in the contracts package.
+- generateJsonSchemas() — Convert each discovered Zod schema to JSON Schema and write output files.
+- generateSdkBarrel() — Generate SDK barrel exports with validator functions.
+- runPipeline() — Run the codegen pipeline.
+
+- DiscoveredSchema — A schema discovered from the contracts package.
+- GeneratedJsonSchema — A JSON Schema generated from a discovered Zod schema.
+- PipelineResult — Result of a completed codegen pipeline run.
+- PipelineOptions — Options that control the codegen pipeline execution.
+
+### contracts
+28 types, 38 variables
+
+- MessageType — Inferred TypeScript type for the MessageType schema.
+- IpcRequest — Inferred TypeScript type for the IpcRequest schema.
+- IpcResponse — Inferred TypeScript type for the IpcResponse schema.
+- IpcEvent — Inferred TypeScript type for the IpcEvent schema.
+- DaemonConfig — Inferred TypeScript type for the DaemonConfig schema.
+- CliConfig — Inferred TypeScript type for the CliConfig schema.
+- ServiceStatus — Inferred TypeScript type for the ServiceStatus schema.
+- ServiceHealth — Inferred TypeScript type for the ServiceHealth schema.
+- DaemonHealth — Inferred TypeScript type for the DaemonHealth schema.
+- ServiceInfo — Inferred TypeScript type for the ServiceInfo schema.
+- ServiceCommand — Inferred TypeScript type for the ServiceCommand schema.
+- TransportType — Inferred TypeScript type for the TransportType schema.
+- ServerCapabilities — Inferred TypeScript type for the ServerCapabilities schema.
+- ErrorCode — Inferred TypeScript type for the ErrorCode schema.
+- ErrorEnvelope — Inferred TypeScript type for the ErrorEnvelope schema.
+- ValidationError — Inferred TypeScript type for the ValidationError schema.
+- ValidationResult — Inferred TypeScript type for the ValidationResult schema.
+- Id — Inferred TypeScript type for the Id schema.
+- Timestamps — Inferred TypeScript type for the Timestamps schema.
+- SoftDeletable — Inferred TypeScript type for the SoftDeletable schema.
+- AuditMeta — Inferred TypeScript type for the AuditMeta schema.
+- Versioned — Inferred TypeScript type for the Versioned schema.
+- OffsetPagination — Inferred TypeScript type for the OffsetPagination schema.
+- CursorPagination — Inferred TypeScript type for the CursorPagination schema.
+- PageInfo — Inferred TypeScript type for the PageInfo schema.
+- ResultOk — Inferred TypeScript type for the ResultOk schema.
+- ResultErr — Inferred TypeScript type for the ResultErr schema.
+- Result — Inferred TypeScript type for the Result schema.
+
+- MessageType — IPC message type enum schema.
+- IpcRequest — IPC request envelope sent from CLI to daemon.
+- IpcResponse — IPC response envelope sent from daemon to CLI.
+- IpcEvent — Push event from daemon to connected clients.
+- __schemas — Internal schema map for the command module.
+- DaemonConfig — Daemon configuration schema.
+- CliConfig — CLI runtime configuration from global flags.
+- __schemas — Internal schema map for the config module.
+- ServiceStatus — Current state of a service enum schema.
+- ServiceHealth — Health report for a single service.
+- DaemonHealth — Full daemon health report schema.
+- __schemas — Internal schema map for the health module.
+- ServiceInfo — Metadata about a registered service.
+- ServiceCommand — A command registered by a service.
+- __schemas — Internal schema map for the service module.
+- TransportType — IPC transport type enum schema.
+- ServerCapabilities — Daemon capability advertisement schema.
+- __schemas — Internal schema map for the transport module.
+- ErrorCode — Enumeration of standard error codes used across projectOS.
+- ErrorEnvelope — Standardized error envelope used across all projectOS packages.
+- ValidationError — Field-level validation error schema.
+- ValidationResult — Result of validating input against a schema.
+- __schemas — Internal schema map for the error module.
+- Id — UUID v4 identifier schema.
+- Timestamps — Standard creation and modification timestamps schema.
+- SoftDeletable — Soft-delete marker schema.
+- AuditMeta — Audit trail with actor information schema.
+- Versioned — Optimistic concurrency version field schema.
+- __schemas — Internal schema map for the metadata module.
+- OffsetPagination — Offset-based pagination parameters schema.
+- CursorPagination — Cursor-based pagination parameters schema.
+- PageInfo — Pagination metadata returned with paginated results.
+- __schemas — Internal schema map for the pagination module.
+- ResultOk — Successful result envelope schema.
+- ResultErr — Error result envelope schema.
+- Result — Discriminated union result type schema.
+- __schemas — Internal schema map for the result module.
+- schemaRegistry — Schema registry — maps domain-qualified names to Zod schemas. Used by the codegen pipeline to discover and process all schemas.  Keys follow the pattern: `{domain}.{SchemaName}` Example: `core.ErrorCode`, `core.Result`
+
+### io
+24 functions, 10 types, 1 classes
+
+- normalizeError() — Normalizes any thrown value into an IOError.
+- isErrorCode() — Checks whether an unknown value is an IOError with a specific code.
+- notFound() — Creates an IOError with code `'NOT_FOUND'`.
+- validation() — Creates an IOError with code `'VALIDATION'`.
+- unauthorized() — Creates an IOError with code `'UNAUTHORIZED'`.
+- conflict() — Creates an IOError with code `'CONFLICT'`.
+- ok() — Creates a successful Result containing the given value.
+- err() — Creates a failed Result containing the given error.
+- isOk() — Type guard that checks whether a Result is in the success state.
+- isErr() — Type guard that checks whether a Result is in the error state.
+- unwrap() — Extracts the success value from a Result, throwing if it is an error.
+- unwrapOr() — Extracts the success value from a Result, returning a fallback if it is an error.
+- mapResult() — Transforms the success value of a Result using the provided function.
+- mapErr() — Transforms the error value of a Result using the provided function.
+- flatMap() — Chains a Result-producing function onto a successful Result.
+- fromPromise() — Converts a Promise into a Result, catching any rejection as an error.
+- loadConfig() — Loads and validates configuration from environment variables against a Zod schema.
+- createContext() — Creates a new Context with a unique ID, timestamp, and empty metadata map.
+- detectEnv() — Detects the current runtime environment from `NODE_ENV`.
+- isDev() — Checks whether the given (or detected) environment is `'development'`.
+- isProd() — Checks whether the given (or detected) environment is `'production'`.
+- isTest() — Checks whether the given (or detected) environment is `'test'`.
+- createLogger() — Creates a structured Logger backed by pino.
+- createIO() — Creates a fully configured IO instance with logging, environment, and context support.
+
+- IOError — Structured error class that carries a machine-readable code and optional context.
+
+- ErrorCodeValue — Structured error codes for categorizing IO operation failures.
+- Result — A discriminated union representing either a successful value or an error.
+- ConfigOptions — Options for loading and validating configuration from environment variables.
+- Context — A request-scoped context carrying an identifier, timing, and arbitrary metadata.
+- Environment — The set of recognized runtime environments.
+- LogLevel — Severity levels for log messages, ordered from most to least verbose.
+- Logger — Structured logging interface with level methods and child logger support.
+- LoggerOptions — Configuration options for creating a Logger instance.
+- IO — The top-level IO facade providing logging, environment detection, and context creation.
+- IOOptions — Configuration options for creating an IO instance.
+
+### sdk
+3 functions
+
+- getSchema() — Look up a Zod schema by its domain-qualified name.
+- listSchemas() — List every domain-qualified schema name in the registry.
+- validate() — Validate arbitrary data against a registered schema.

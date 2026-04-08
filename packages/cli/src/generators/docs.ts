@@ -1,8 +1,17 @@
+/**
+ * @packageDocumentation
+ *
+ * Internal documentation scaffold generators used by `pos init`.
+ *
+ * @internal
+ */
+
 import { capitalize, entityName } from './names.js';
 import type { FileWriter } from './files.js';
 
 /**
  * Generate AGENTS.md with full project documentation.
+ * @internal
  */
 export function generateAgentsMd(
 	w: FileWriter,
@@ -47,6 +56,7 @@ export function generateAgentsMd(
 
 /**
  * Generate the LLM-readable project manifest.
+ * @internal
  */
 export function generateManifest(
 	w: FileWriter,

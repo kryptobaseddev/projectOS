@@ -1,0 +1,42 @@
+# projectos
+> The pos CLI — scaffold, codegen, validate, and manage type-safe projectOS projects
+> Version: 2026.4.1
+
+## Install
+
+```bash
+npm install -D projectos
+```
+
+## Documentation
+
+- [API Reference](./api-reference.md): Full API documentation with signatures and examples
+- [Full Context](./llms-full.txt): Complete symbol documentation for deep LLM consumption
+
+## Packages
+
+### main
+14 functions, 1 types, 5 variables
+
+- createFileWriter() — Create a `FileWriter` rooted at `rootDir`.
+- capitalize() — 
+- entityName() — Derive singular entity name from a domain name (e.g., "thoughts" - "Thought").
+- schemaFileName() — Derive schema filename from domain (e.g., "thoughts" - "thought").
+- generateDomainSchema() — Generate a Zod schema file + barrel for a domain. Produces: domain/entity.schema.ts and domain/index.ts
+- generateContractsIndex() — Generate the contracts barrel index that re-exports all domains.
+- generatePackage() — Generate a workspace package (package.json + tsconfig.json).
+- generateRouteFile() — Generate a Hono CRUD route file backed by Drizzle.
+- generateApiEntry() — Generate the Hono API entry point.
+- generateRootConfigs() — Generate all root config files (tsconfig, turbo, biome, gitignore, etc).
+- generateAgentsMd() — Generate AGENTS.md with full project documentation.
+- generateManifest() — Generate the LLM-readable project manifest.
+- generateDatabasePackage() — Generate the full database package with Drizzle ORM + SQLite.
+- generateFrontendPackage() — Generate a full SvelteKit 5 + DaisyUI frontend package.
+
+- FileWriter — Tracked file writer that creates parent dirs and records all written paths.
+
+- codegenCommand — CLI command that runs the codegen pipeline to convert Zod schemas to JSON Schema and SDK barrel exports.
+- devCommand — CLI command that starts the projectOS development daemon in the foreground.
+- initCommand — CLI command that scaffolds a new projectOS project.
+- manifestCommand — CLI command that regenerates the `projectos.manifest.json` file from discovered packages.
+- validateCommand — CLI command that runs TypeScript type-checking on the project for compile errors.

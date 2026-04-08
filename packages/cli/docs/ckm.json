@@ -1,0 +1,145 @@
+{
+  "$schema": "https://ckm.dev/schemas/v2.json",
+  "version": "2.0.0",
+  "meta": {
+    "project": "projectos",
+    "language": "typescript",
+    "generator": "forge-ts@2026.4.1",
+    "generated": "2026-04-08T21:03:34.382Z"
+  },
+  "concepts": [],
+  "operations": [
+    {
+      "id": "op-codegenCommand",
+      "name": "codegenCommand",
+      "what": "CLI command that runs the codegen pipeline to convert Zod schemas to JSON Schema and SDK barrel exports.",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-devCommand",
+      "name": "devCommand",
+      "what": "CLI command that starts the projectOS development daemon in the foreground.",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-createFileWriter",
+      "name": "createFileWriter",
+      "what": "Create a `FileWriter` rooted at `rootDir`.",
+      "tags": [],
+      "inputs": [
+        {
+          "name": "rootDir",
+          "type": {
+            "canonical": "any",
+            "original": "unknown"
+          },
+          "required": true,
+          "description": "Directory that all written paths are resolved against."
+        }
+      ],
+      "outputs": {
+        "type": {
+          "canonical": "object",
+          "original": "A writer that records every path it writes."
+        },
+        "description": "A writer that records every path it writes."
+      }
+    },
+    {
+      "id": "op-generateDomainSchema",
+      "name": "generateDomainSchema",
+      "what": "Generate a Zod schema file + barrel for a domain. Produces: domain/entity.schema.ts and domain/index.ts",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-generateContractsIndex",
+      "name": "generateContractsIndex",
+      "what": "Generate the contracts barrel index that re-exports all domains.",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-generatePackage",
+      "name": "generatePackage",
+      "what": "Generate a workspace package (package.json + tsconfig.json).",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-generateRouteFile",
+      "name": "generateRouteFile",
+      "what": "Generate a Hono CRUD route file backed by Drizzle.",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-generateApiEntry",
+      "name": "generateApiEntry",
+      "what": "Generate the Hono API entry point.",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-generateRootConfigs",
+      "name": "generateRootConfigs",
+      "what": "Generate all root config files (tsconfig, turbo, biome, gitignore, etc).",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-generateAgentsMd",
+      "name": "generateAgentsMd",
+      "what": "Generate AGENTS.md with full project documentation.",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-generateManifest",
+      "name": "generateManifest",
+      "what": "Generate the LLM-readable project manifest.",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-generateDatabasePackage",
+      "name": "generateDatabasePackage",
+      "what": "Generate the full database package with Drizzle ORM + SQLite.",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-generateFrontendPackage",
+      "name": "generateFrontendPackage",
+      "what": "Generate a full SvelteKit 5 + DaisyUI frontend package.",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-initCommand",
+      "name": "initCommand",
+      "what": "CLI command that scaffolds a new projectOS project.",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-manifestCommand",
+      "name": "manifestCommand",
+      "what": "CLI command that regenerates the `projectos.manifest.json` file from discovered packages.",
+      "tags": [],
+      "inputs": []
+    },
+    {
+      "id": "op-validateCommand",
+      "name": "validateCommand",
+      "what": "CLI command that runs TypeScript type-checking on the project for compile errors.",
+      "tags": [],
+      "inputs": []
+    }
+  ],
+  "constraints": [],
+  "workflows": [],
+  "configSchema": []
+}

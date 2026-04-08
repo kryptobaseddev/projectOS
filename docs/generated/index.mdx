@@ -1,0 +1,42 @@
+---
+title: projectos-monorepo
+---
+
+**projectos-monorepo** is a TypeScript documentation toolkit that performs a single AST traversal of your project and produces API docs, OpenAPI specs, executable doctests, and AI context files in one pass.
+
+## Features
+
+- 6 packages with full TypeScript support
+- Auto-generated API reference from source code
+- Executable `@example` blocks as doctests
+- AI-ready context files from a single build pass
+
+## Installation
+
+```bash
+npm install -D projectos-monorepo
+```
+
+## Quick Example
+
+```typescript
+const paths = resolveAppPaths('myapp');
+console.log(paths.data); // ~/.local/share/myapp
+```
+
+## Packages
+
+| Package                                    | Description                                                                        |
+| ------------------------------------------ | ---------------------------------------------------------------------------------- |
+| [`cli`](/packages/cli/index)               | Internal scaffold generators for the \`pos init\` command.                         |
+| [`cli-kernel`](/packages/cli-kernel/index) | CLI kernel package providing daemon lifecycle, service management, transport,...   |
+| [`codegen`](/packages/codegen/index)       | The \`@projectos/codegen\` package provides a multi-stage code generation pipel... |
+| [`contracts`](/packages/contracts/index)   | Core domain contracts for projectOS.                                               |
+| [`io`](/packages/io/index)                 | Core IO primitives for the projectOS platform.                                     |
+| [`sdk`](/packages/sdk/index)               | Unified public API for projectOS providing contracts, IO utilities, and gener...   |
+
+## Next Steps
+
+- [Getting Started](/getting-started) — Step-by-step guide
+- [API Reference](/packages) — Full API documentation
+- [Concepts](/concepts) — How it works

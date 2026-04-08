@@ -1,9 +1,18 @@
-import { entityName, schemaFileName } from './names.js';
+/**
+ * @packageDocumentation
+ *
+ * Internal database-package scaffold generator used by `pos init`.
+ *
+ * @internal
+ */
+
+import { entityName } from './names.js';
 import type { FileWriter } from './files.js';
 import { generatePackage } from './packages.js';
 
 /**
  * Generate the full database package with Drizzle ORM + SQLite.
+ * @internal
  */
 export function generateDatabasePackage(
 	w: FileWriter,

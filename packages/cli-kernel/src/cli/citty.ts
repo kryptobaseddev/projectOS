@@ -1,6 +1,6 @@
 import type { IOError, Result } from '@projectos/io';
 import { type ArgsDef, type CommandDef, defineCommand } from 'citty';
-import type { ZodDefault, ZodEnum, ZodObject, ZodOptional, ZodRawShape, ZodTypeAny } from 'zod';
+import { z, type ZodObject, type ZodType } from 'zod';
 import { EXIT_CODES, createOutput } from './output.js';
 
 /**
@@ -22,39 +22,38 @@ import { EXIT_CODES, createOutput } from './output.js';
  * @param schema - Zod object schema to convert
  * @returns Citty argument definitions derived from the schema
  */
-export function zodToCittyArgs(schema: ZodObject<ZodRawShape>): ArgsDef {
+export function zodToCittyArgs(schema: ZodObject): ArgsDef {
 	const shape = schema.shape;
 	const args: ArgsDef = {};
 
-	for (const [key, zodType] of Object.entries(shape) as Array<[string, ZodTypeAny]>) {
-		let innerType = zodType;
+	for (const [key, zodType] of Object.entries(shape) as Array<[string, ZodType]>) {
+		let innerType: ZodType = zodType;
 		let defaultValue: unknown = undefined;
 		let isRequired = true;
 
 		// Unwrap ZodDefault
-		if (innerType._def.typeName === 'ZodDefault') {
-			defaultValue = (innerType as ZodDefault<any>)._def.defaultValue();
-			innerType = (innerType as ZodDefault<any>)._def.innerType;
+		if (innerType instanceof z.ZodDefault) {
+			defaultValue = innerType.def.defaultValue;
+			innerType = innerType.def.innerType as ZodType;
 			isRequired = false;
 		}
 
 		// Unwrap ZodOptional
-		if (innerType._def.typeName === 'ZodOptional') {
-			innerType = (innerType as ZodOptional<any>)._def.innerType;
+		if (innerType instanceof z.ZodOptional) {
+			innerType = innerType.def.innerType as ZodType;
 			isRequired = false;
 		}
 
 		const description = zodType.description ?? '';
-		const typeName = innerType._def.typeName;
 
-		if (typeName === 'ZodBoolean') {
+		if (innerType instanceof z.ZodBoolean) {
 			args[key] = {
 				type: 'boolean',
 				description,
 				default: defaultValue as boolean | undefined,
 			};
-		} else if (typeName === 'ZodEnum') {
-			const values = (innerType as ZodEnum<any>)._def.values as string[];
+		} else if (innerType instanceof z.ZodEnum) {
+			const values = innerType.options as string[];
 			args[key] = {
 				type: 'string',
 				description: `${description} (${values.join(' | ')})`,
@@ -88,7 +87,7 @@ export interface ZodCommandOptions {
 	/** Human-readable description of what the command does. */
 	description: string;
 	/** Zod object schema used to validate and parse CLI arguments. */
-	inputSchema: ZodObject<ZodRawShape>;
+	inputSchema: ZodObject;
 	/** Async handler invoked with the Zod-validated input, returning a Result. */
 	handler: (parsed: unknown) => Promise<Result<unknown, IOError>>;
 }

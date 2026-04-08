@@ -1,0 +1,108 @@
+---
+title: codegen — Functions
+description: Functions and classes for the codegen package
+---
+
+Functions and classes exported by this package.
+
+## discover(contractsDir)
+
+Discover all schema files in the contracts package.
+
+**Signature**
+
+```typescript
+(contractsDir: string) => Promise<DiscoveredSchema[]>
+```
+
+**Parameters**
+
+| Name           | Type     | Description                                  |
+| -------------- | -------- | -------------------------------------------- |
+| `contractsDir` | `string` | The path to the compiled contracts directory |
+
+**Returns** — An array of discovered schemas with domain qualification
+
+**Example**
+
+```typescript
+const schemas = await discover('packages/contracts/dist');
+console.log(schemas.map(s => s.qualifiedName));
+```
+
+## generateJsonSchemas(schemas, outputDir)
+
+Convert each discovered Zod schema to JSON Schema and write output files.
+
+**Signature**
+
+```typescript
+(schemas: DiscoveredSchema[], outputDir: string) => Promise<GeneratedJsonSchema[]>
+```
+
+**Parameters**
+
+| Name        | Type                 | Description                                 |
+| ----------- | -------------------- | ------------------------------------------- |
+| `schemas`   | `DiscoveredSchema[]` | The discovered Zod schemas to convert       |
+| `outputDir` | `string`             | The directory to write JSON Schema files to |
+
+**Returns** — An array of generated JSON Schema descriptors
+
+**Example**
+
+```typescript
+const jsonSchemas = await generateJsonSchemas(schemas, 'generated/json-schema');
+console.log(jsonSchemas.length);
+```
+
+## generateSdkBarrel(schemas, outputDir)
+
+Generate SDK barrel exports with validator functions.
+
+**Signature**
+
+```typescript
+(schemas: DiscoveredSchema[], outputDir: string) => Promise<string>
+```
+
+**Parameters**
+
+| Name        | Type                 | Description                                                   |
+| ----------- | -------------------- | ------------------------------------------------------------- |
+| `schemas`   | `DiscoveredSchema[]` | The discovered schemas to generate barrel exports for         |
+| `outputDir` | `string`             | The directory where the generated barrel file will be written |
+
+**Returns** — The absolute file path of the generated barrel module
+
+**Example**
+
+```typescript
+const barrelPath = await generateSdkBarrel(schemas, 'packages/sdk/src/generated');
+console.log(`Generated barrel at ${barrelPath}`);
+```
+
+## runPipeline(options)
+
+Run the codegen pipeline.
+
+**Signature**
+
+```typescript
+(options: PipelineOptions) => Promise<PipelineResult>
+```
+
+**Parameters**
+
+| Name      | Type              | Description                                                           |
+| --------- | ----------------- | --------------------------------------------------------------------- |
+| `options` | `PipelineOptions` | Configuration for the pipeline run including root directory and stage |
+
+**Returns** — The pipeline result containing discovered schemas, JSON schemas, and barrel path
+
+**Example**
+
+```typescript
+const result = await runPipeline({ rootDir: '/path/to/repo' });
+console.log(result.schemas.length);
+```

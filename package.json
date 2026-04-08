@@ -1,6 +1,6 @@
 {
-  "name": "projectos",
-  "version": "0.1.0",
+  "name": "projectos-monorepo",
+  "version": "2026.4.1",
   "private": true,
   "type": "module",
   "description": "Contract-first, LLM-optimized monorepo scaffold",

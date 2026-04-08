@@ -1,0 +1,123 @@
+{
+  "name": "projectos-monorepo",
+  "theme": "mint",
+  "colors": {
+    "primary": "#0ea5e9",
+    "light": "#38bdf8",
+    "dark": "#0284c7"
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "index",
+              "getting-started"
+            ]
+          },
+          {
+            "group": "Learn",
+            "pages": [
+              "concepts",
+              "guides/index"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "configuration",
+              "changelog"
+            ]
+          },
+          {
+            "group": "Community",
+            "pages": [
+              "faq",
+              "contributing"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "@forge-ts/cli",
+            "pages": [
+              "packages/cli/index",
+              "packages/cli/api/index",
+              "packages/cli/api/functions",
+              "packages/cli/api/types",
+              "packages/cli/api/examples"
+            ]
+          },
+          {
+            "group": "@forge-ts/cli-kernel",
+            "pages": [
+              "packages/cli-kernel/index",
+              "packages/cli-kernel/api/index",
+              "packages/cli-kernel/api/functions",
+              "packages/cli-kernel/api/types",
+              "packages/cli-kernel/api/examples"
+            ]
+          },
+          {
+            "group": "@forge-ts/codegen",
+            "pages": [
+              "packages/codegen/index",
+              "packages/codegen/api/index",
+              "packages/codegen/api/functions",
+              "packages/codegen/api/types",
+              "packages/codegen/api/examples"
+            ]
+          },
+          {
+            "group": "@forge-ts/contracts",
+            "pages": [
+              "packages/contracts/index",
+              "packages/contracts/api/index",
+              "packages/contracts/api/functions",
+              "packages/contracts/api/types",
+              "packages/contracts/api/examples"
+            ]
+          },
+          {
+            "group": "@forge-ts/io",
+            "pages": [
+              "packages/io/index",
+              "packages/io/api/index",
+              "packages/io/api/functions",
+              "packages/io/api/types",
+              "packages/io/api/examples"
+            ]
+          },
+          {
+            "group": "@forge-ts/sdk",
+            "pages": [
+              "packages/sdk/index",
+              "packages/sdk/api/index",
+              "packages/sdk/api/functions",
+              "packages/sdk/api/types",
+              "packages/sdk/api/examples"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "socials": {}
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity"
+    ]
+  }
+}

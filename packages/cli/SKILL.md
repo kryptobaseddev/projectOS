@@ -1,7 +1,7 @@
 ---
 name: "pos"
 description: "ProjectOS CLI — scaffold, codegen, validate type-safe monorepo projects"
-version: "0.1.0"
+version: "2026.4.1"
 triggers:
   - "create a new project"
   - "scaffold project"

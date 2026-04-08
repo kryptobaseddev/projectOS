@@ -1,0 +1,14 @@
+---
+title: ''
+---
+
+Type contracts exported by this package: interfaces, type aliases, and enums.
+
+## FileWriter
+
+Tracked file writer that creates parent dirs and records all written paths.
+
+| Property | Type                                              | Required | Description |
+| -------- | ------------------------------------------------- | -------- | ----------- |
+| `write`  | `(relativePath: string, content: string) => void` | Yes      | write       |
+| `files`  | `string[]`                                        | Yes      | files       |

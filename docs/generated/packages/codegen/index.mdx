@@ -1,0 +1,33 @@
+---
+title: codegen
+description: codegen package overview
+---
+
+## Functions & Classes
+
+| Symbol                                                                     | Kind     | Description                                                               |
+| -------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------- |
+| [`discover()`](/packages/codegen/api/index#discover)                       | function | Discover all schema files in the contracts package.                       |
+| [`generateJsonSchemas()`](/packages/codegen/api/index#generatejsonschemas) | function | Convert each discovered Zod schema to JSON Schema and write output files. |
+| [`generateSdkBarrel()`](/packages/codegen/api/index#generatesdkbarrel)     | function | Generate SDK barrel exports with validator functions.                     |
+| [`runPipeline()`](/packages/codegen/api/index#runpipeline)                 | function | Run the codegen pipeline.                                                 |
+
+## Types & Interfaces
+
+| Symbol                                                                   | Kind      | Description                                           |
+| ------------------------------------------------------------------------ | --------- | ----------------------------------------------------- |
+| [`DiscoveredSchema`](/packages/codegen/api/index#discoveredschema)       | interface | A schema discovered from the contracts package.       |
+| [`GeneratedJsonSchema`](/packages/codegen/api/index#generatedjsonschema) | interface | A JSON Schema generated from a discovered Zod schema. |
+| [`PipelineResult`](/packages/codegen/api/index#pipelineresult)           | interface | Result of a completed codegen pipeline run.           |
+| [`PipelineOptions`](/packages/codegen/api/index#pipelineoptions)         | interface | Options that control the codegen pipeline execution.  |
+
+## Other Exports
+
+| Symbol                                                        | Kind | Description                                                                      |
+| ------------------------------------------------------------- | ---- | -------------------------------------------------------------------------------- |
+| [`tsup.config.ts`](/packages/codegen/api/index#tsupconfigts)  | file |                                                                                  |
+| [`discover.ts`](/packages/codegen/api/index#discoverts)       | file |                                                                                  |
+| [`json-schema.ts`](/packages/codegen/api/index#json-schemats) | file |                                                                                  |
+| [`sdk-barrel.ts`](/packages/codegen/api/index#sdk-barrelts)   | file |                                                                                  |
+| [`pipeline.ts`](/packages/codegen/api/index#pipelinets)       | file |                                                                                  |
+| [`index.ts`](/packages/codegen/api/index#indexts)             | file | The `@projectos/codegen` package provides a multi-stage code generation pipel... |

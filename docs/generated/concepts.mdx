@@ -1,0 +1,87 @@
+---
+title: Concepts
+description: Core concepts behind projectos-monorepo
+---
+
+This page explains the core concepts behind **projectos-monorepo**.
+
+> This is a stub page. Edit this file to add your project's conceptual documentation.
+>
+> Auto-generated sections below (inside FORGE:AUTO markers) update on every build.
+
+{/* FORGE:AUTO-START how-it-works */}
+
+## How It Works
+
+projectos-monorepo processes your TypeScript source with a single AST traversal, extracting TSDoc comments and type information to generate documentation.
+
+{/* FORGE:AUTO-END how-it-works */}
+
+{/* FORGE:AUTO-START key-abstractions */}
+
+## Key Abstractions
+
+- **`FileWriter`** — Tracked file writer that creates parent dirs and records all written paths.
+- **`AppPaths`** — XDG-compliant application filesystem paths.
+- **`ShutdownHandler`** — Async callback invoked when a termination signal is received.
+- **`PidManager`** — Manages a PID file to ensure single-instance daemon execution.
+- **`ShutdownStep`** — A named cleanup step executed during graceful shutdown.
+- **`ShutdownController`** — Orchestrates an ordered sequence of shutdown steps.
+- **`ServiceContext`** — Runtime context provided to each service during initialization.
+- **`ServiceCommand`** — A command exposed by a service for remote invocation via the transport layer.
+- **`Service`** — Lifecycle interface for a managed daemon service.
+- **`ServiceRegistry`** — Central registry for managing service lifecycle, routing, and health reporting.
+- **`FrameType`** — Union of valid frame type byte values.
+- **`TcpServer`** — Handle for a running TCP server with listen and close controls.
+- **`TcpServerOptions`** — Configuration for creating a TCP-based IPC server.
+- **`DaemonState`** — Union of lifecycle states a daemon can be in.
+- **`Daemon`** — Public interface for controlling a background daemon process.
+- **`DaemonOptions`** — Configuration options for creating a daemon instance.
+- **`ExitCode`** — Union type of all valid process exit code values.
+- **`OutputHandler`** — Dual-mode output handler for CLI commands.
+- **`ZodCommandOptions`** — Options for building a Citty command backed by a Zod schema.
+- **`CliAppOptions`** — Configuration options for assembling a CLI application.
+- **`DiscoveredSchema`** — A schema discovered from the contracts package.
+- **`GeneratedJsonSchema`** — A JSON Schema generated from a discovered Zod schema.
+- **`PipelineResult`** — Result of a completed codegen pipeline run.
+- **`PipelineOptions`** — Options that control the codegen pipeline execution.
+- **`MessageType`** — Inferred TypeScript type for the MessageType schema.
+- **`IpcRequest`** — Inferred TypeScript type for the IpcRequest schema.
+- **`IpcResponse`** — Inferred TypeScript type for the IpcResponse schema.
+- **`IpcEvent`** — Inferred TypeScript type for the IpcEvent schema.
+- **`DaemonConfig`** — Inferred TypeScript type for the DaemonConfig schema.
+- **`CliConfig`** — Inferred TypeScript type for the CliConfig schema.
+- **`ServiceStatus`** — Inferred TypeScript type for the ServiceStatus schema.
+- **`ServiceHealth`** — Inferred TypeScript type for the ServiceHealth schema.
+- **`DaemonHealth`** — Inferred TypeScript type for the DaemonHealth schema.
+- **`ServiceInfo`** — Inferred TypeScript type for the ServiceInfo schema.
+- **`ServiceCommand`** — Inferred TypeScript type for the ServiceCommand schema.
+- **`TransportType`** — Inferred TypeScript type for the TransportType schema.
+- **`ServerCapabilities`** — Inferred TypeScript type for the ServerCapabilities schema.
+- **`ErrorCode`** — Inferred TypeScript type for the ErrorCode schema.
+- **`ErrorEnvelope`** — Inferred TypeScript type for the ErrorEnvelope schema.
+- **`ValidationError`** — Inferred TypeScript type for the ValidationError schema.
+- **`ValidationResult`** — Inferred TypeScript type for the ValidationResult schema.
+- **`Id`** — Inferred TypeScript type for the Id schema.
+- **`Timestamps`** — Inferred TypeScript type for the Timestamps schema.
+- **`SoftDeletable`** — Inferred TypeScript type for the SoftDeletable schema.
+- **`AuditMeta`** — Inferred TypeScript type for the AuditMeta schema.
+- **`Versioned`** — Inferred TypeScript type for the Versioned schema.
+- **`OffsetPagination`** — Inferred TypeScript type for the OffsetPagination schema.
+- **`CursorPagination`** — Inferred TypeScript type for the CursorPagination schema.
+- **`PageInfo`** — Inferred TypeScript type for the PageInfo schema.
+- **`ResultOk`** — Inferred TypeScript type for the ResultOk schema.
+- **`ResultErr`** — Inferred TypeScript type for the ResultErr schema.
+- **`Result`** — Inferred TypeScript type for the Result schema.
+- **`ErrorCodeValue`** — Structured error codes for categorizing IO operation failures.
+- **`Result`** — A discriminated union representing either a successful value or an error.
+- **`ConfigOptions`** — Options for loading and validating configuration from environment variables.
+- **`Context`** — A request-scoped context carrying an identifier, timing, and arbitrary metadata.
+- **`Environment`** — The set of recognized runtime environments.
+- **`LogLevel`** — Severity levels for log messages, ordered from most to least verbose.
+- **`Logger`** — Structured logging interface with level methods and child logger support.
+- **`LoggerOptions`** — Configuration options for creating a Logger instance.
+- **`IO`** — The top-level IO facade providing logging, environment detection, and context creation.
+- **`IOOptions`** — Configuration options for creating an IO instance.
+
+{/* FORGE:AUTO-END key-abstractions */}

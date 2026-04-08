@@ -1,4 +1,4 @@
-import type { ZodTypeAny, z } from 'zod';
+import type { ZodType, z } from 'zod';
 import type { IOError } from './errors.js';
 import { validation } from './errors.js';
 import type { Result } from './result.js';
@@ -15,7 +15,7 @@ import { err, ok } from './result.js';
  *
  * @typeParam T - The Zod schema type used for validation
  */
-export interface ConfigOptions<T extends ZodTypeAny> {
+export interface ConfigOptions<T extends ZodType> {
 	/** The configuration namespace name, used to derive the default env prefix. */
 	name: string;
 	/** The Zod schema used to validate the merged configuration. */
@@ -65,7 +65,7 @@ export interface ConfigOptions<T extends ZodTypeAny> {
  * @param options - Configuration loading options including schema and defaults
  * @returns A Result containing the validated config or a validation IOError
  */
-export function loadConfig<T extends ZodTypeAny>(
+export function loadConfig<T extends ZodType>(
 	options: ConfigOptions<T>,
 ): Result<z.infer<T>, IOError> {
 	const prefix = options.envPrefix ?? options.name.toUpperCase().replace(/[^A-Z0-9]/g, '_');

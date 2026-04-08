@@ -1,8 +1,17 @@
+/**
+ * @packageDocumentation
+ *
+ * Internal SvelteKit + DaisyUI frontend scaffold generator used by `pos init`.
+ *
+ * @internal
+ */
+
 import { entityName } from './names.js';
 import type { FileWriter } from './files.js';
 
 /**
  * Generate a full SvelteKit 5 + DaisyUI frontend package.
+ * @internal
  */
 export function generateFrontendPackage(
 	w: FileWriter,

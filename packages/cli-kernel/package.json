@@ -1,6 +1,7 @@
 {
   "name": "@projectos/cli-kernel",
-  "version": "0.1.0",
+  "version": "2026.4.1",
+  "private": true,
   "type": "module",
   "description": "Reusable CLI kernel runtime — daemon, services, IPC, Citty integration",
   "main": "./dist/index.js",
@@ -22,7 +23,7 @@
     "citty": "^0.1.6",
     "env-paths": "^3.0.0",
     "tree-kill": "^1.2.2",
-    "zod": "^3.24.0"
+    "zod": "^4.3.6"
   },
   "devDependencies": {
     "@forge-ts/cli": "^0.23.0",

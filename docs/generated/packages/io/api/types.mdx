@@ -1,0 +1,108 @@
+---
+title: io — Types
+description: Type contracts for the io package
+---
+
+Type contracts exported by this package: interfaces, type aliases, and enums.
+
+## ErrorCodeValue
+
+Structured error codes for categorizing IO operation failures.
+
+```typescript
+ErrorCodeValue
+```
+
+## Result
+
+A discriminated union representing either a successful value or an error.
+
+```typescript
+Result<T, E>
+```
+
+## ConfigOptions
+
+Options for loading and validating configuration from environment variables.
+
+| Property    | Type                                               | Required | Description                                                                              |
+| ----------- | -------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------- |
+| `name`      | `string`                                           | Yes      | The configuration namespace name, used to derive the default env prefix.                 |
+| `schema`    | `T`                                                | Yes      | The Zod schema used to validate the merged configuration.                                |
+| `defaults`  | `Partial<z.core.output<T>> \| undefined`           | No       | Default values to use when environment variables are not set.                            |
+| `envPrefix` | `string \| undefined`                              | No       | The prefix for environment variable names (e.g. `'APP'` maps `dbHost` to `APP_DB_HOST`). |
+| `env`       | `Record<string, string \| undefined> \| undefined` | No       | A custom environment variable source to read from instead of `process.env`.              |
+
+## Context
+
+A request-scoped context carrying an identifier, timing, and arbitrary metadata.
+
+| Property    | Type                                           | Required | Description                                                               |
+| ----------- | ---------------------------------------------- | -------- | ------------------------------------------------------------------------- |
+| `id`        | `string`                                       | Yes      | The unique identifier for this context instance.                          |
+| `name`      | `string`                                       | Yes      | A human-readable name describing the operation or scope.                  |
+| `startedAt` | `Date`                                         | Yes      | The timestamp when this context was created.                              |
+| `metadata`  | `Map<string, unknown>`                         | Yes      | A key-value store for arbitrary metadata carried through the context.     |
+| `set`       | `(key: string, value: unknown) => void`        | Yes      | Stores a value in the metadata map under the given key.                   |
+| `get`       | `<T = unknown>(key: string) => T \| undefined` | No       | Retrieves a value from the metadata map by key.                           |
+| `elapsed`   | `() => number`                                 | Yes      | Returns the number of milliseconds elapsed since the context was created. |
+
+## Environment
+
+The set of recognized runtime environments.
+
+```typescript
+Environment
+```
+
+## LogLevel
+
+Severity levels for log messages, ordered from most to least verbose.
+
+```typescript
+LogLevel
+```
+
+## Logger
+
+Structured logging interface with level methods and child logger support.
+
+| Property | Type                                                       | Required | Description                                                  |
+| -------- | ---------------------------------------------------------- | -------- | ------------------------------------------------------------ |
+| `trace`  | `(msg: string, context?: Record<string, unknown>) => void` | No       | Logs a message at the `trace` level.                         |
+| `debug`  | `(msg: string, context?: Record<string, unknown>) => void` | No       | Logs a message at the `debug` level.                         |
+| `info`   | `(msg: string, context?: Record<string, unknown>) => void` | No       | Logs a message at the `info` level.                          |
+| `warn`   | `(msg: string, context?: Record<string, unknown>) => void` | No       | Logs a message at the `warn` level.                          |
+| `error`  | `(msg: string, context?: Record<string, unknown>) => void` | No       | Logs a message at the `error` level.                         |
+| `fatal`  | `(msg: string, context?: Record<string, unknown>) => void` | No       | Logs a message at the `fatal` level.                         |
+| `child`  | `(bindings: Record<string, unknown>) => Logger`            | Yes      | Creates a child logger with additional bound context fields. |
+
+## LoggerOptions
+
+Configuration options for creating a Logger instance.
+
+| Property | Type                    | Required | Description                                                         |
+| -------- | ----------------------- | -------- | ------------------------------------------------------------------- |
+| `level`  | `LogLevel \| undefined` | No       | The minimum log level to emit.                                      |
+| `name`   | `string \| undefined`   | No       | A name to include in each log entry for identification.             |
+| `pretty` | `boolean \| undefined`  | No       | Whether to enable pretty-printed, colorized output for development. |
+
+## IO
+
+The top-level IO facade providing logging, environment detection, and context creation.
+
+| Property        | Type                        | Required | Description                                                            |
+| --------------- | --------------------------- | -------- | ---------------------------------------------------------------------- |
+| `logger`        | `Logger`                    | Yes      | The structured logger instance configured for the current environment. |
+| `env`           | `Environment`               | Yes      | The detected or explicitly set runtime environment.                    |
+| `createContext` | `(name: string) => Context` | Yes      | Creates a new request-scoped Context with the given name.              |
+
+## IOOptions
+
+Configuration options for creating an IO instance.
+
+| Property | Type                         | Required | Description                                                               |
+| -------- | ---------------------------- | -------- | ------------------------------------------------------------------------- |
+| `name`   | `string \| undefined`        | No       | A name to identify this IO instance in log output.                        |
+| `logger` | `LoggerOptions \| undefined` | No       | Logger configuration overrides.                                           |
+| `env`    | `Environment \| undefined`   | No       | An explicit environment to use instead of auto-detecting from `NODE_ENV`. |

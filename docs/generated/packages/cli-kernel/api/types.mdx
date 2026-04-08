@@ -1,0 +1,208 @@
+---
+title: cli-kernel — Types
+description: Type contracts for the cli-kernel package
+---
+
+Type contracts exported by this package: interfaces, type aliases, and enums.
+
+## AppPaths
+
+XDG-compliant application filesystem paths.
+
+| Property | Type     | Required | Description                         |
+| -------- | -------- | -------- | ----------------------------------- |
+| `data`   | `string` | Yes      | PID file, daemon state, socket info |
+| `config` | `string` | Yes      | Config files                        |
+| `cache`  | `string` | Yes      | Cached codegen output               |
+| `log`    | `string` | Yes      | Daemon logs                         |
+| `temp`   | `string` | Yes      | Temporary files during codegen      |
+
+## ShutdownHandler
+
+Async callback invoked when a termination signal is received.
+
+```typescript
+ShutdownHandler
+```
+
+## PidManager
+
+Manages a PID file to ensure single-instance daemon execution.
+
+| Property   | Type                          | Required | Description                                                                  |
+| ---------- | ----------------------------- | -------- | ---------------------------------------------------------------------------- |
+| `acquire`  | `() => Result<void, IOError>` | Yes      | Acquire the PID lock, writing the current process ID to the PID file.        |
+| `release`  | `() => void`                  | Yes      | Release the PID lock by deleting the PID file.                               |
+| `read`     | `() => number \| null`        | Yes      | Read the PID from the PID file, or return `null` if absent or unparseable.   |
+| `isLocked` | `() => boolean`               | Yes      | Check whether the PID file exists and the recorded process is still running. |
+
+## ShutdownStep
+
+A named cleanup step executed during graceful shutdown.
+
+```typescript
+ShutdownStep
+```
+
+## ShutdownController
+
+Orchestrates an ordered sequence of shutdown steps.
+
+| Property   | Type                                | Required | Description                                                               |
+| ---------- | ----------------------------------- | -------- | ------------------------------------------------------------------------- |
+| `register` | `(step: ShutdownStep) => void`      | Yes      | Register a shutdown step to be executed during graceful shutdown.         |
+| `execute`  | `(logger: Logger) => Promise<void>` | Yes      | Execute all registered steps in reverse order with a forced-exit timeout. |
+
+## ServiceContext
+
+Runtime context provided to each service during initialization.
+
+| Property | Type                      | Required | Description                                                             |
+| -------- | ------------------------- | -------- | ----------------------------------------------------------------------- |
+| `logger` | `Logger`                  | Yes      | Logger instance scoped to the daemon for structured log output.         |
+| `config` | `Record<string, unknown>` | Yes      | Key-value configuration map passed through from the daemon.             |
+| `paths`  | `AppPaths`                | Yes      | Resolved application filesystem paths (data, config, cache, log, temp). |
+
+## ServiceCommand
+
+A command exposed by a service for remote invocation via the transport layer.
+
+| Property      | Type                                                    | Required | Description                                                              |
+| ------------- | ------------------------------------------------------- | -------- | ------------------------------------------------------------------------ |
+| `path`        | `string`                                                | Yes      | Dot-delimited command path used for routing (e.g. `"myservice.status"`). |
+| `description` | `string`                                                | Yes      | Human-readable description of what this command does.                    |
+| `handler`     | `(params: Record<string, unknown>) => Promise<unknown>` | Yes      | Async handler invoked when the command is routed to.                     |
+
+## Service
+
+Lifecycle interface for a managed daemon service.
+
+| Property       | Type                                         | Required | Description                                                             |
+| -------------- | -------------------------------------------- | -------- | ----------------------------------------------------------------------- |
+| `name`         | `string`                                     | Yes      | Unique name identifying this service within the registry.               |
+| `description`  | `string`                                     | Yes      | Human-readable description of the service's purpose.                    |
+| `dependencies` | `string[]`                                   | Yes      | Names of other services this service depends on (started first).        |
+| `init`         | `(context: ServiceContext) => Promise<void>` | Yes      | Initialize the service with the daemon-provided context.                |
+| `start`        | `() => Promise<void>`                        | Yes      | Start the service after initialization is complete.                     |
+| `stop`         | `() => Promise<void>`                        | Yes      | Stop the service, releasing runtime resources.                          |
+| `destroy`      | `() => Promise<void>`                        | Yes      | Destroy the service, performing final cleanup after stop.               |
+| `health`       | `() => ServiceHealthType`                    | Yes      | Return the current health status of this service.                       |
+| `commands`     | `() => ServiceCommand[]`                     | Yes      | Return the list of commands this service exposes for remote invocation. |
+
+## ServiceRegistry
+
+Central registry for managing service lifecycle, routing, and health reporting.
+
+| Property       | Type                                                                                   | Required | Description                                                               |
+| -------------- | -------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------- |
+| `register`     | `(service: Service) => void`                                                           | Yes      | Register a service and index its commands for routing.                    |
+| `get`          | `(name: string) => Service \| undefined`                                               | No       | Look up a service by name, returning `undefined` if not found.            |
+| `list`         | `() => Array<{ name: string; description: string; dependencies: string[]; }>`          | Yes      | Return a summary list of all registered services with their dependencies. |
+| `startAll`     | `(context: ServiceContext) => Promise<Result<void, IOError>>`                          | Yes      | Initialize and start all services in topological dependency order.        |
+| `stopAll`      | `() => Promise<Result<void, IOError>>`                                                 | Yes      | Stop and destroy all services in reverse dependency order.                |
+| `healthAll`    | `() => ServiceHealthType[]`                                                            | Yes      | Collect health status from every registered service.                      |
+| `routeCommand` | `(path: string, params: Record<string, unknown>) => Promise<Result<unknown, IOError>>` | Yes      | Route a command path to its registered handler and return the result.     |
+| `allCommands`  | `() => ServiceCommand[]`                                                               | Yes      | Return every registered command across all services.                      |
+
+## FrameType
+
+Union of valid frame type byte values.
+
+```typescript
+FrameType
+```
+
+## TcpServer
+
+Handle for a running TCP server with listen and close controls.
+
+| Property | Type                                   | Required | Description                                          |
+| -------- | -------------------------------------- | -------- | ---------------------------------------------------- |
+| `listen` | `() => Promise<Result<void, IOError>>` | Yes      | Begin listening for incoming connections.            |
+| `close`  | `() => Promise<void>`                  | Yes      | Close the server and stop accepting new connections. |
+
+## TcpServerOptions
+
+Configuration for creating a TCP-based IPC server.
+
+| Property    | Type                                                                                      | Required | Description                                                                      |
+| ----------- | ----------------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------- |
+| `host`      | `string`                                                                                  | Yes      | Hostname or IP address to bind the server to.                                    |
+| `port`      | `number`                                                                                  | Yes      | TCP port number to listen on.                                                    |
+| `onCommand` | `(command: string, params: Record<string, unknown>) => Promise<Result<unknown, IOError>>` | Yes      | Callback invoked for each incoming IPC request with command name and parameters. |
+| `logger`    | `Logger`                                                                                  | Yes      | Logger instance for connection-level error and debug messages.                   |
+
+## DaemonState
+
+Union of lifecycle states a daemon can be in.
+
+```typescript
+DaemonState
+```
+
+## Daemon
+
+Public interface for controlling a background daemon process.
+
+| Property   | Type                                   | Required | Description                                                              |
+| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------ |
+| `state`    | `DaemonState`                          | Yes      | Current lifecycle state of the daemon.                                   |
+| `paths`    | `AppPaths`                             | Yes      | Resolved filesystem paths for daemon data, config, logs, etc.            |
+| `registry` | `ServiceRegistry`                      | Yes      | Service registry managing all registered services.                       |
+| `start`    | `() => Promise<Result<void, IOError>>` | Yes      | Start the daemon: acquire PID lock, start services, and begin listening. |
+| `stop`     | `() => Promise<Result<void, IOError>>` | Yes      | Stop the daemon gracefully, executing all registered shutdown steps.     |
+| `health`   | `() => DaemonHealthType`               | Yes      | Return a health snapshot of the daemon and all its services.             |
+
+## DaemonOptions
+
+Configuration options for creating a daemon instance.
+
+| Property   | Type                                                                                                                           | Required | Description                                                                |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------ | -------- | -------------------------------------------------------------------------- |
+| `name`     | `string`                                                                                                                       | Yes      | Unique name identifying this daemon, used for path resolution and logging. |
+| `config`   | `{ host: string; port: number; logLevel: "error" \| "trace" \| "debug" \| "info" \| "warn" \| "fatal"; gracePeriod: number; }` | Yes      | Daemon configuration including host, port, log level, and grace period.    |
+| `services` | `Service[]`                                                                                                                    | Yes      | Services to register and manage within the daemon lifecycle.               |
+| `logger`   | `Logger \| undefined`                                                                                                          | No       | Optional logger override.                                                  |
+
+## ExitCode
+
+Union type of all valid process exit code values.
+
+```typescript
+ExitCode
+```
+
+## OutputHandler
+
+Dual-mode output handler for CLI commands.
+
+| Property  | Type                                                                         | Required | Description                                                               |
+| --------- | ---------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------- |
+| `success` | `(data: unknown) => void`                                                    | Yes      | Write a success result to stdout (JSON or formatted text).                |
+| `error`   | `(code: string, message: string, context?: Record<string, unknown>) => void` | No       | Write an error with code, message, and optional context to stdout/stderr. |
+| `info`    | `(message: string) => void`                                                  | Yes      | Write an informational message to stderr (suppressed in JSON mode).       |
+| `exit`    | `(code: ExitCode) => never`                                                  | Yes      | Terminate the process with the given exit code.                           |
+
+## ZodCommandOptions
+
+Options for building a Citty command backed by a Zod schema.
+
+| Property      | Type                                                     | Required | Description                                                             |
+| ------------- | -------------------------------------------------------- | -------- | ----------------------------------------------------------------------- |
+| `name`        | `string`                                                 | Yes      | Command name shown in CLI help output.                                  |
+| `description` | `string`                                                 | Yes      | Human-readable description of what the command does.                    |
+| `inputSchema` | `z.ZodObject<z.core.$ZodLooseShape, z.core.$strip>`      | Yes      | Zod object schema used to validate and parse CLI arguments.             |
+| `handler`     | `(parsed: unknown) => Promise<Result<unknown, IOError>>` | Yes      | Async handler invoked with the Zod-validated input, returning a Result. |
+
+## CliAppOptions
+
+Configuration options for assembling a CLI application.
+
+| Property        | Type                                                                                                                                                 | Required | Description                                                            |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------- |
+| `name`          | `string`                                                                                                                                             | Yes      | Application name used in help text and daemon path resolution.         |
+| `version`       | `string`                                                                                                                                             | Yes      | Semantic version string displayed by the `version` subcommand.         |
+| `description`   | `string`                                                                                                                                             | Yes      | Human-readable description shown in CLI help output.                   |
+| `commands`      | `Record<string, any> \| undefined`                                                                                                                   | No       | Additional subcommands to register alongside built-in daemon commands. |
+| `services`      | `Service[] \| undefined`                                                                                                                             | No       | Services to register with the daemon for lifecycle management.         |
+| `defaultConfig` | `Partial<{ host: string; port: number; logLevel: "error" \| "trace" \| "debug" \| "info" \| "warn" \| "fatal"; gracePeriod: number; }> \| undefined` | No       | Partial daemon config overrides merged with schema defaults.           |

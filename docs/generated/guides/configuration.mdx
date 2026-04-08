@@ -1,0 +1,109 @@
+---
+title: Configuration Guide
+description: How to configure the project using its exported configuration interfaces.
+---
+
+How to configure the project using its exported configuration interfaces.
+
+> TODO: Add your own content to this guide. The sections below are auto-generated from code.
+
+{/* FORGE:AUTO-START guide-configuration */}
+
+## Configuration Interfaces
+
+### `TcpServerOptions`
+
+Configuration for creating a TCP-based IPC server.
+
+| Property    | Type                                                                                      | Description                                                                      |
+| ----------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `host`      | `string`                                                                                  | Hostname or IP address to bind the server to.                                    |
+| `port`      | `number`                                                                                  | TCP port number to listen on.                                                    |
+| `onCommand` | `(command: string, params: Record<string, unknown>) => Promise<Result<unknown, IOError>>` | Callback invoked for each incoming IPC request with command name and parameters. |
+| `logger`    | `Logger`                                                                                  | Logger instance for connection-level error and debug messages.                   |
+
+### `DaemonOptions`
+
+Configuration options for creating a daemon instance.
+
+| Property   | Type                                                                                                                           | Description                                                                |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| `name`     | `string`                                                                                                                       | Unique name identifying this daemon, used for path resolution and logging. |
+| `config`   | `{ host: string; port: number; logLevel: "error" \| "trace" \| "debug" \| "info" \| "warn" \| "fatal"; gracePeriod: number; }` | Daemon configuration including host, port, log level, and grace period.    |
+| `services` | `Service[]`                                                                                                                    | Services to register and manage within the daemon lifecycle.               |
+| `logger`   | `Logger \| undefined`                                                                                                          | Optional logger override.                                                  |
+
+### `ZodCommandOptions`
+
+Options for building a Citty command backed by a Zod schema.
+
+| Property      | Type                                                     | Description                                                             |
+| ------------- | -------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `name`        | `string`                                                 | Command name shown in CLI help output.                                  |
+| `description` | `string`                                                 | Human-readable description of what the command does.                    |
+| `inputSchema` | `z.ZodObject<z.core.$ZodLooseShape, z.core.$strip>`      | Zod object schema used to validate and parse CLI arguments.             |
+| `handler`     | `(parsed: unknown) => Promise<Result<unknown, IOError>>` | Async handler invoked with the Zod-validated input, returning a Result. |
+
+### `CliAppOptions`
+
+Configuration options for assembling a CLI application.
+
+| Property        | Type                                                                                                                                                 | Description                                                            |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `name`          | `string`                                                                                                                                             | Application name used in help text and daemon path resolution.         |
+| `version`       | `string`                                                                                                                                             | Semantic version string displayed by the `version` subcommand.         |
+| `description`   | `string`                                                                                                                                             | Human-readable description shown in CLI help output.                   |
+| `commands`      | `Record<string, any> \| undefined`                                                                                                                   | Additional subcommands to register alongside built-in daemon commands. |
+| `services`      | `Service[] \| undefined`                                                                                                                             | Services to register with the daemon for lifecycle management.         |
+| `defaultConfig` | `Partial<{ host: string; port: number; logLevel: "error" \| "trace" \| "debug" \| "info" \| "warn" \| "fatal"; gracePeriod: number; }> \| undefined` | Partial daemon config overrides merged with schema defaults.           |
+
+### `PipelineOptions`
+
+Options that control the codegen pipeline execution.
+
+| Property  | Type                                                                | Description                                   |
+| --------- | ------------------------------------------------------------------- | --------------------------------------------- |
+| `rootDir` | `string`                                                            | The root directory of the projectOS monorepo. |
+| `stage`   | `"all" \| "discover" \| "json-schema" \| "sdk-barrel" \| undefined` | Which pipeline stage to run.                  |
+
+### `DaemonConfig`
+
+Inferred TypeScript type for the DaemonConfig schema.
+
+### `CliConfig`
+
+Inferred TypeScript type for the CliConfig schema.
+
+### `ConfigOptions`
+
+Options for loading and validating configuration from environment variables.
+
+| Property    | Type                                               | Description                                                                              |
+| ----------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `name`      | `string`                                           | The configuration namespace name, used to derive the default env prefix.                 |
+| `schema`    | `T`                                                | The Zod schema used to validate the merged configuration.                                |
+| `defaults`  | `Partial<z.core.output<T>> \| undefined`           | Default values to use when environment variables are not set.                            |
+| `envPrefix` | `string \| undefined`                              | The prefix for environment variable names (e.g. `'APP'` maps `dbHost` to `APP_DB_HOST`). |
+| `env`       | `Record<string, string \| undefined> \| undefined` | A custom environment variable source to read from instead of `process.env`.              |
+
+### `LoggerOptions`
+
+Configuration options for creating a Logger instance.
+
+| Property | Type                    | Description                                                         |
+| -------- | ----------------------- | ------------------------------------------------------------------- |
+| `level`  | `LogLevel \| undefined` | The minimum log level to emit.                                      |
+| `name`   | `string \| undefined`   | A name to include in each log entry for identification.             |
+| `pretty` | `boolean \| undefined`  | Whether to enable pretty-printed, colorized output for development. |
+
+### `IOOptions`
+
+Configuration options for creating an IO instance.
+
+| Property | Type                         | Description                                                               |
+| -------- | ---------------------------- | ------------------------------------------------------------------------- |
+| `name`   | `string \| undefined`        | A name to identify this IO instance in log output.                        |
+| `logger` | `LoggerOptions \| undefined` | Logger configuration overrides.                                           |
+| `env`    | `Environment \| undefined`   | An explicit environment to use instead of auto-detecting from `NODE_ENV`. |
+
+{/* FORGE:AUTO-END guide-configuration */}

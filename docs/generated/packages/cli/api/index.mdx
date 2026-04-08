@@ -1,0 +1,58 @@
+---
+title: cli — API Reference
+description: Full API reference for the cli package
+---
+
+API reference for the `cli` package.
+
+## Functions & Classes
+
+| Symbol                                                                             | Kind     | Description                                                                      |
+| ---------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------- |
+| [`createFileWriter()`](/packages/cli/api/functions#createfilewriter)               | function | Create a `FileWriter` rooted at `rootDir`.                                       |
+| [`capitalize()`](/packages/cli/api/functions#capitalize)                           | function |                                                                                  |
+| [`entityName()`](/packages/cli/api/functions#entityname)                           | function | Derive singular entity name from a domain name (e.g., "thoughts" - "Thought").   |
+| [`schemaFileName()`](/packages/cli/api/functions#schemafilename)                   | function | Derive schema filename from domain (e.g., "thoughts" - "thought").               |
+| [`generateDomainSchema()`](/packages/cli/api/functions#generatedomainschema)       | function | Generate a Zod schema file + barrel for a domain. Produces: domain/entity.sch... |
+| [`generateContractsIndex()`](/packages/cli/api/functions#generatecontractsindex)   | function | Generate the contracts barrel index that re-exports all domains.                 |
+| [`generatePackage()`](/packages/cli/api/functions#generatepackage)                 | function | Generate a workspace package (package.json + tsconfig.json).                     |
+| [`generateRouteFile()`](/packages/cli/api/functions#generateroutefile)             | function | Generate a Hono CRUD route file backed by Drizzle.                               |
+| [`generateApiEntry()`](/packages/cli/api/functions#generateapientry)               | function | Generate the Hono API entry point.                                               |
+| [`generateRootConfigs()`](/packages/cli/api/functions#generaterootconfigs)         | function | Generate all root config files (tsconfig, turbo, biome, gitignore, etc).         |
+| [`generateAgentsMd()`](/packages/cli/api/functions#generateagentsmd)               | function | Generate AGENTS.md with full project documentation.                              |
+| [`generateManifest()`](/packages/cli/api/functions#generatemanifest)               | function | Generate the LLM-readable project manifest.                                      |
+| [`generateDatabasePackage()`](/packages/cli/api/functions#generatedatabasepackage) | function | Generate the full database package with Drizzle ORM + SQLite.                    |
+| [`generateFrontendPackage()`](/packages/cli/api/functions#generatefrontendpackage) | function | Generate a full SvelteKit 5 + DaisyUI frontend package.                          |
+
+## Types & Interfaces
+
+| Symbol                                             | Kind      | Description                                                                 |
+| -------------------------------------------------- | --------- | --------------------------------------------------------------------------- |
+| [`FileWriter`](/packages/cli/api/types#filewriter) | interface | Tracked file writer that creates parent dirs and records all written paths. |
+
+## Other Exports
+
+| Symbol                                                           | Kind     | Description                                                                      |
+| ---------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------- |
+| [`tsup.config.ts`](/packages/cli/api/functions#tsupconfigts)     | file     |                                                                                  |
+| [`codegenCommand`](/packages/cli/api/functions#codegencommand)   | variable | CLI command that runs the codegen pipeline to convert Zod schemas to JSON Sch... |
+| [`codegen.ts`](/packages/cli/api/functions#codegents)            | file     |                                                                                  |
+| [`devCommand`](/packages/cli/api/functions#devcommand)           | variable | CLI command that starts the projectOS development daemon in the foreground.      |
+| [`dev.ts`](/packages/cli/api/functions#devts)                    | file     |                                                                                  |
+| [`files.ts`](/packages/cli/api/functions#filests)                | file     | Internal file-writer helper used by scaffold generators.                         |
+| [`names.ts`](/packages/cli/api/functions#namests)                | file     |                                                                                  |
+| [`schema.ts`](/packages/cli/api/functions#schemats)              | file     | Internal Zod schema file generators used by `pos init`.                          |
+| [`packages.ts`](/packages/cli/api/functions#packagests)          | file     | Internal package.json/tsconfig.json scaffolding used by `pos init`.              |
+| [`api-routes.ts`](/packages/cli/api/functions#api-routests)      | file     | Internal Hono + Drizzle route scaffold generator used by `pos init`.             |
+| [`root-config.ts`](/packages/cli/api/functions#root-configts)    | file     | Internal root config scaffold generator used by `pos init`.                      |
+| [`docs.ts`](/packages/cli/api/functions#docsts)                  | file     | Internal documentation scaffold generators used by `pos init`.                   |
+| [`database.ts`](/packages/cli/api/functions#databasets)          | file     | Internal database-package scaffold generator used by `pos init`.                 |
+| [`frontend.ts`](/packages/cli/api/functions#frontendts)          | file     | Internal SvelteKit + DaisyUI frontend scaffold generator used by `pos init`.     |
+| [`index.ts`](/packages/cli/api/functions#indexts)                | file     | Internal scaffold generators for the `pos init` command.                         |
+| [`initCommand`](/packages/cli/api/functions#initcommand)         | variable | CLI command that scaffolds a new projectOS project.                              |
+| [`init.ts`](/packages/cli/api/functions#initts)                  | file     |                                                                                  |
+| [`manifestCommand`](/packages/cli/api/functions#manifestcommand) | variable | CLI command that regenerates the `projectos.manifest.json` file from discover... |
+| [`manifest.ts`](/packages/cli/api/functions#manifestts)          | file     |                                                                                  |
+| [`validateCommand`](/packages/cli/api/functions#validatecommand) | variable | CLI command that runs TypeScript type-checking on the project for compile err... |
+| [`validate.ts`](/packages/cli/api/functions#validatets)          | file     |                                                                                  |
+| [`index.ts`](/packages/cli/api/functions#indexts)                | file     | The `@projectos/cli` package provides the `pos` command-line interface for sc... |

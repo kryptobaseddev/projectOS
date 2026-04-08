@@ -1,0 +1,2642 @@
+# projectos-monorepo — Full Context
+
+> Contract-first, LLM-optimized monorepo scaffold
+
+Version: 2026.4.0
+Generated: 2026-04-08T20:57:32.447Z
+
+## Package: cli
+
+### Functions
+
+#### createFileWriter()
+
+(rootDir: string) => FileWriter
+
+Create a `FileWriter` rooted at `rootDir`.
+
+Parameters:
+- rootDir: Directory that all written paths are resolved against.
+
+Returns: A writer that records every path it writes.
+
+#### capitalize()
+
+(s: string) => string
+
+#### entityName()
+
+(domain: string) => string
+
+Derive singular entity name from a domain name (e.g., "thoughts" - "Thought").
+
+#### schemaFileName()
+
+(domain: string) => string
+
+Derive schema filename from domain (e.g., "thoughts" - "thought").
+
+#### generateDomainSchema()
+
+(w: FileWriter, basePath: string, domain: string) => void
+
+Generate a Zod schema file + barrel for a domain. Produces: domain/entity.schema.ts and domain/index.ts
+
+#### generateContractsIndex()
+
+(w: FileWriter, basePath: string, domains: string[]) => void
+
+Generate the contracts barrel index that re-exports all domains.
+
+#### generatePackage()
+
+(w: FileWriter, pkgPath: string, opts: PkgOptions, tsRefs?: string[], tsOpts?: Record<string, unknown>) => void
+
+Generate a workspace package (package.json + tsconfig.json).
+
+#### generateRouteFile()
+
+(w: FileWriter, routesPath: string, domain: string, scope: string) => void
+
+Generate a Hono CRUD route file backed by Drizzle.
+
+#### generateApiEntry()
+
+(w: FileWriter, apiSrcPath: string, domains: string[], name: string) => void
+
+Generate the Hono API entry point.
+
+#### generateRootConfigs()
+
+(w: FileWriter, name: string, description: string, isApiServer: boolean) => void
+
+Generate all root config files (tsconfig, turbo, biome, gitignore, etc).
+
+#### generateAgentsMd()
+
+(w: FileWriter, name: string, description: string, type: string, framework: string, domains: string[], isApiServer: boolean) => void
+
+Generate AGENTS.md with full project documentation.
+
+#### generateManifest()
+
+(w: FileWriter, name: string, description: string, type: string, framework: string, domains: string[], isApiServer: boolean) => void
+
+Generate the LLM-readable project manifest.
+
+#### generateDatabasePackage()
+
+(w: FileWriter, scope: string, domains: string[]) => void
+
+Generate the full database package with Drizzle ORM + SQLite.
+
+#### generateFrontendPackage()
+
+(w: FileWriter, name: string, scope: string, description: string, domains: string[]) => void
+
+Generate a full SvelteKit 5 + DaisyUI frontend package.
+
+### Interfaces
+
+#### FileWriter
+
+FileWriter
+
+Tracked file writer that creates parent dirs and records all written paths.
+
+Members:
+
+##### write()
+
+(relativePath: string, content: string) => void
+
+##### files
+
+string[]
+
+### Variables
+
+#### codegenCommand
+
+import("citty").CommandDef<{ stage: { type: "string"; description: string; default: string; }; json: { type: "boolean"; description: string; default: false; }; }>
+
+CLI command that runs the codegen pipeline to convert Zod schemas to JSON Schema and SDK barrel exports.
+
+#### devCommand
+
+import("citty").CommandDef<{ port: { type: "string"; description: string; }; json: { type: "boolean"; description: string; default: false; }; }>
+
+CLI command that starts the projectOS development daemon in the foreground.
+
+#### initCommand
+
+import("citty").CommandDef<{ name: { type: "positional"; description: string; required: true; }; type: { type: "string"; description: string; default: string; }; description: { type: "string"; description: string; default: string; }; domains: { type: "string"; description: string; default: string; }; framework: { type: "string"; description: string; default: string; }; path: { type: "string"; description: string; }; json: { type: "boolean"; description: string; default: false; }; }>
+
+CLI command that scaffolds a new projectOS project.
+
+#### manifestCommand
+
+import("citty").CommandDef<{ json: { type: "boolean"; description: string; default: false; }; }>
+
+CLI command that regenerates the `projectos.manifest.json` file from discovered packages.
+
+#### validateCommand
+
+import("citty").CommandDef<{ json: { type: "boolean"; description: string; default: false; }; }>
+
+CLI command that runs TypeScript type-checking on the project for compile errors.
+
+## Package: cli-kernel
+
+### Functions
+
+#### resolveAppPaths()
+
+(appName: string) => AppPaths
+
+Resolve platform-specific application paths for the given app name.
+
+Delegates to the `env-paths` package to produce XDG-compliant directories without a suffix (e.g. `~/.local/share/myapp` instead of `~/.local/share/myapp-nodejs`).
+
+Parameters:
+- appName: Application name used to derive directory paths
+
+Returns: Resolved filesystem paths for data, config, cache, log, and temp directories
+
+Example:
+  const paths = resolveAppPaths('myapp');
+  console.log(paths.data); // ~/.local/share/myapp
+
+#### daemonize()
+
+(scriptPath: string, args: string[], logPath?: string) => Result<number, IOError>
+
+Fork the current script as a detached background daemon.
+
+Spawns a child process via `node:child_process.fork` in detached mode so it survives the parent exiting. The child's stdout/stderr are redirected to a log file when provided, or discarded otherwise.
+
+Parameters:
+- scriptPath: Absolute path to the Node.js script to fork
+- args: CLI arguments forwarded to the child process
+- logPath: Optional file path for stdout/stderr redirection
+
+Returns: The child process PID on success, or an IOError on failure
+
+Example:
+  const result = daemonize('./server.js', ['--port', '3000']);
+  if (result.ok) {
+    console.log(`Daemon started with PID ${result.value}`);
+  }
+
+#### isProcessRunning()
+
+(pid: number) => boolean
+
+Check if a process is running via signal-0.
+
+Sends signal 0 to the given PID which checks for process existence without actually delivering a signal. Returns false if the process does not exist or the caller lacks permission.
+
+Parameters:
+- pid: Process ID to check
+
+Returns: `true` if the process exists and is reachable, `false` otherwise
+
+Example:
+  if (isProcessRunning(1234)) {
+    console.log('Process is alive');
+  }
+
+#### killProcess()
+
+(pid: number, signal?: NodeJS.Signals) => Result<void, IOError>
+
+Send a signal to a process.
+
+Wraps `process.kill` in a Result type so callers can handle failures without try/catch. Defaults to SIGTERM when no signal is specified.
+
+Parameters:
+- pid: Process ID to signal
+- signal: POSIX signal name to send
+
+Returns: Void on success, or an IOError if the signal could not be delivered
+
+Example:
+  const result = killProcess(1234, 'SIGINT');
+  if (!result.ok) {
+    console.error(result.error.message);
+  }
+
+#### installSignalHandlers()
+
+(handler: ShutdownHandler) => () => void
+
+Install signal handlers for graceful shutdown.
+
+Registers listeners for SIGTERM and SIGINT that delegate to the provided handler. A guard flag ensures the handler runs only once even if multiple signals arrive. On non-Windows platforms a SIGHUP listener is also installed as a placeholder for future config-reload support.
+
+Parameters:
+- handler: Async function called once when SIGTERM or SIGINT is received
+
+Example:
+  const remove = installSignalHandlers(async (signal) => {
+    console.log(`Received ${signal}, cleaning up...`);
+    await cleanup();
+    process.exit(0);
+  });
+  // Later, to remove the handlers:
+  remove();
+
+#### createPidManager()
+
+(pidFilePath: string) => PidManager
+
+Create a PID manager backed by the given file path.
+
+The manager writes `process.pid` to the file on acquire and removes it on release. If a stale PID file exists from a previous crash, acquire will clean it up before writing the new PID.
+
+Parameters:
+- pidFilePath: Absolute path to the PID lock file
+
+Returns: A new PidManager instance
+
+Example:
+  const pid = createPidManager('/tmp/myapp/daemon.pid');
+  const result = pid.acquire();
+  if (result.ok) {
+    // PID lock held
+    pid.release();
+  }
+
+#### createShutdownController()
+
+(forceTimeoutMs: number) => ShutdownController
+
+Create a LIFO shutdown controller with a forced-exit timeout.
+
+Steps execute in reverse registration order (last registered = first to run). If the total shutdown time exceeds `forceTimeoutMs`, the process is forcibly terminated via `process.exit(1)`.
+
+Parameters:
+- forceTimeoutMs: Maximum milliseconds allowed for the entire shutdown sequence
+
+Returns: A new ShutdownController instance
+
+Example:
+  const shutdown = createShutdownController(5000);
+  shutdown.register({ name: 'close DB', fn: async () => db.close() });
+  shutdown.register({ name: 'flush logs', fn: async () => logger.flush() });
+  await shutdown.execute(logger); // flush logs runs first, then close DB
+
+#### resolveDependencyOrder()
+
+(services: Service[]) => Result<string[], IOError>
+
+Resolve service start order using Kahn's algorithm (topological sort).
+
+Builds a directed acyclic graph from service dependency declarations, then performs a topological sort via Kahn's algorithm. Returns an error if any service references an unknown dependency or if a circular dependency is detected.
+
+Parameters:
+- services: Array of services whose dependency graph should be resolved
+
+Returns: Ordered service names on success, or an IOError describing the cycle or missing dependency
+
+Example:
+  const services = [dbService, apiService];
+  const order = resolveDependencyOrder(services);
+  if (order.ok) {
+    console.log('Start order:', order.value);
+  }
+
+#### createServiceRegistry()
+
+(logger: Logger) => ServiceRegistry
+
+Create a service registry that manages service lifecycle and command routing.
+
+Services are started in topological dependency order (via Kahn's algorithm) and stopped in reverse order. Commands from all services are indexed by path for O(1) routing lookup.
+
+Parameters:
+- logger: Logger instance for service lifecycle messages
+
+Returns: A new ServiceRegistry instance
+
+Example:
+  const registry = createServiceRegistry(logger);
+  registry.register(myService);
+  await registry.startAll({ logger, config: {}, paths });
+  const result = await registry.routeCommand('myservice.status', {});
+
+#### encodeMessage()
+
+(type: FrameType, payload: unknown) => Buffer
+
+Encode a typed payload into a length-prefixed binary frame.
+
+Serializes the payload as JSON, then wraps it in the wire format: 4-byte big-endian length prefix, 1-byte type indicator, followed by the UTF-8 JSON body.
+
+Parameters:
+- type: Frame type byte (request, response, or event)
+- payload: Arbitrary data to serialize as JSON
+
+Returns: A Buffer containing the complete wire-format frame
+
+Example:
+  const frame = encodeMessage(MSG_REQUEST, { command: 'ping' });
+  socket.write(frame);
+
+#### decodeMessage()
+
+(buffer: Buffer) => { type: FrameType; payload: unknown; } | null
+
+Decode a single frame from a buffer into its type and payload.
+
+Returns `null` if the buffer does not contain a complete frame (i.e. the buffer is shorter than the header or the declared payload length). Callers should accumulate chunks and retry until a complete frame is available.
+
+Parameters:
+- buffer: Buffer containing a potential wire-format frame
+
+Returns: The decoded frame type and payload, or `null` if the buffer is incomplete
+
+Example:
+  const result = decodeMessage(buffer);
+  if (result) {
+    console.log(result.type, result.payload);
+  }
+
+#### createFrameReader()
+
+() => { push(chunk: Buffer): Array<{ type: FrameType; payload: unknown; }>; }
+
+Create a stateful frame reader that accumulates TCP chunks and yields complete frames.
+
+TCP does not guarantee message boundaries, so data may arrive in arbitrary chunks. This reader maintains an internal buffer and extracts complete frames each time `push` is called, returning zero or more decoded frames per call.
+
+Returns: An object with a `push` method that accepts chunks and returns decoded frames
+
+Example:
+  const reader = createFrameReader();
+  socket.on('data', (chunk) => {
+    const frames = reader.push(chunk);
+    for (const frame of frames) {
+      console.log(frame.type, frame.payload);
+    }
+  });
+
+#### createTcpServer()
+
+(options: TcpServerOptions) => TcpServer
+
+Create a TCP server that handles length-prefixed JSON IPC requests.
+
+Incoming connections are framed using the wire protocol from `framing.ts`. Each request frame is decoded, dispatched to `onCommand`, and the result is sent back as a response frame on the same socket.
+
+Parameters:
+- options: Server configuration including host, port, command handler, and logger
+
+Returns: A TcpServer instance that can be started and stopped
+
+Example:
+  const opts: TcpServerOptions = {
+    host: '127.0.0.1',
+    port: 9000,
+    onCommand: async (cmd, params) => ok({ pong: true }),
+    logger,
+  };
+  const server = createTcpServer(opts);
+  await server.listen();
+
+#### createDaemon()
+
+(options: DaemonOptions) => Daemon
+
+Create a daemon instance with PID management, signal handling, and service orchestration.
+
+Assembles a complete daemon by wiring together a PID manager, shutdown controller, service registry, signal handlers, and a TCP server. Services are started in dependency order and stopped in reverse order during shutdown.
+
+Parameters:
+- options: Daemon configuration and services
+
+Returns: A fully wired Daemon instance ready to be started
+
+Example:
+  const opts: DaemonOptions = {
+    name: 'myapp',
+    config: { host: '127.0.0.1', port: 9000, logLevel: 'info', gracePeriod: 5000 },
+    services: [myService],
+  };
+  const daemon = createDaemon(opts);
+  await daemon.start();
+
+#### sendCommand()
+
+(host: string, port: number, command: string, params?: Record<string, unknown>, timeout?: number) => Promise<Result<unknown, IOError>>
+
+Send a command to the daemon via TCP and wait for the response.
+
+Opens a TCP connection to the daemon, sends a framed request, and waits for the matching response (correlated by request ID). The connection is closed automatically after receiving the response or hitting the timeout.
+
+Parameters:
+- host: Hostname or IP address of the daemon
+- port: TCP port the daemon is listening on
+- command: Dot-delimited command path to invoke
+- params: Key-value parameters to pass with the command
+- timeout: Maximum milliseconds to wait for a response
+
+Returns: The command result on success, or an IOError on failure or timeout
+
+Example:
+  const result = await sendCommand('127.0.0.1', 9000, 'daemon.health', {}, 5000);
+  if (result.ok) {
+    console.log(result.value);
+  }
+
+#### createOutput()
+
+(jsonMode: boolean) => OutputHandler
+
+Create a dual-mode output handler.
+
+When `jsonMode` is true, all output is emitted as single-line JSON objects to stdout. When false, success data is printed as formatted text to stdout and errors/info go to stderr.
+
+Parameters:
+- jsonMode: When `true`, emit structured JSON; when `false`, emit human-readable text
+
+Returns: An OutputHandler configured for the specified mode
+
+Example:
+  const output = createOutput(false);
+  output.success({ status: 'ok' });
+  output.info('Operation complete');
+
+#### zodToCittyArgs()
+
+(schema: ZodObject) => ArgsDef
+
+Convert a Zod object schema into Citty argument definitions.
+
+Iterates over the Zod shape, unwrapping `ZodDefault` and `ZodOptional` wrappers to extract type names, default values, and descriptions. Boolean fields map to Citty boolean args; enums map to string args with value hints; all other types map to plain string args.
+
+Parameters:
+- schema: Zod object schema to convert
+
+Returns: Citty argument definitions derived from the schema
+
+Example:
+  import { z } from 'zod';
+  const schema = z.object({ port: z.number().default(3000).describe('Server port') });
+  const args = zodToCittyArgs(schema);
+
+#### zodToCommand()
+
+(options: ZodCommandOptions) => CommandDef<{ json: { type: "boolean"; description: string; default: false; }; quiet: { type: "boolean"; description: string; default: false; }; verbose: { type: "boolean"; description: string; default: false; }; }>
+
+Build a complete Citty command from a Zod schema.
+
+Converts the Zod schema to Citty args via `zodToCittyArgs`, adds built-in `--json`, `--quiet`, and `--verbose` flags, validates input with Zod at runtime, and delegates to the handler. Errors are surfaced through the output handler in either JSON or human-readable format.
+
+Parameters:
+- options: Command name, description, Zod schema, and handler
+
+Returns: A Citty CommandDef ready to be registered with a CLI application
+
+Example:
+  const opts: ZodCommandOptions = {
+    name: 'greet',
+    description: 'Say hello',
+    inputSchema: z.object({ name: z.string() }),
+    handler: async (input) => ok(`Hello, ${input.name}!`),
+  };
+  const cmd = zodToCommand(opts);
+
+#### createCliApp()
+
+(options: CliAppOptions) => import("citty").CommandDef<import("citty").ArgsDef>
+
+Assemble a full CLI application with built-in daemon/service subcommands plus user-provided domain commands.
+
+Creates a Citty root command with `daemon start|stop|status` and `version` subcommands built in. Additional user-defined commands are merged into the top-level subcommand map. The daemon config is parsed from the provided defaults merged with the `DaemonConfig` Zod schema.
+
+Parameters:
+- options: Application identity, commands, services, and config
+
+Returns: A Citty root CommandDef ready for `runMain`
+
+Example:
+  const opts: CliAppOptions = { name: 'myapp', version: pkg.version, description: 'My CLI tool' };
+  const app = createCliApp(opts);
+  runMain(app);
+
+### Interfaces
+
+#### AppPaths
+
+AppPaths
+
+XDG-compliant application filesystem paths.
+
+Provides platform-specific directory paths following the XDG Base Directory Specification on Linux and equivalent conventions on macOS/Windows.
+
+Members:
+
+##### data
+
+string
+
+PID file, daemon state, socket info
+
+##### config
+
+string
+
+Config files
+
+##### cache
+
+string
+
+Cached codegen output
+
+##### log
+
+string
+
+Daemon logs
+
+##### temp
+
+string
+
+Temporary files during codegen
+
+#### PidManager
+
+PidManager
+
+Manages a PID file to ensure single-instance daemon execution.
+
+The PID manager uses a filesystem lock file containing the daemon's process ID. It detects stale PID files from previous crashes and cleans them up automatically.
+
+Members:
+
+##### acquire()
+
+() => Result<void, IOError>
+
+Acquire the PID lock, writing the current process ID to the PID file.
+
+##### release()
+
+() => void
+
+Release the PID lock by deleting the PID file.
+
+##### read()
+
+() => number | null
+
+Read the PID from the PID file, or return `null` if absent or unparseable.
+
+##### isLocked()
+
+() => boolean
+
+Check whether the PID file exists and the recorded process is still running.
+
+#### ShutdownController
+
+ShutdownController
+
+Orchestrates an ordered sequence of shutdown steps.
+
+Steps execute in LIFO order (last registered runs first) to mirror typical resource-acquisition patterns. A forced-exit timeout acts as a safety net to prevent the process from hanging indefinitely.
+
+Members:
+
+##### register()
+
+(step: ShutdownStep) => void
+
+Register a shutdown step to be executed during graceful shutdown.
+
+##### execute()
+
+(logger: Logger) => Promise<void>
+
+Execute all registered steps in reverse order with a forced-exit timeout.
+
+#### ServiceContext
+
+ServiceContext
+
+Runtime context provided to each service during initialization.
+
+Contains the logger, configuration map, and resolved application paths that services need to set up their internal state.
+
+Members:
+
+##### logger
+
+Logger
+
+Logger instance scoped to the daemon for structured log output.
+
+##### config
+
+Record<string, unknown>
+
+Key-value configuration map passed through from the daemon.
+
+##### paths
+
+AppPaths
+
+Resolved application filesystem paths (data, config, cache, log, temp).
+
+#### ServiceCommand
+
+ServiceCommand
+
+A command exposed by a service for remote invocation via the transport layer.
+
+Commands are registered in the service registry and can be routed to by their dot-delimited path (e.g. `"myservice.status"`).
+
+Members:
+
+##### path
+
+string
+
+Dot-delimited command path used for routing (e.g. `"myservice.status"`).
+
+##### description
+
+string
+
+Human-readable description of what this command does.
+
+##### handler
+
+(params: Record<string, unknown>) => Promise<unknown>
+
+Async handler invoked when the command is routed to.
+
+#### Service
+
+Service
+
+Lifecycle interface for a managed daemon service.
+
+Services follow a four-phase lifecycle: init, start, stop, destroy. They declare dependencies on other services by name, which determines start/stop ordering. Each service also exposes health status and a set of remotely invocable commands.
+
+Members:
+
+##### name
+
+string
+
+Unique name identifying this service within the registry.
+
+##### description
+
+string
+
+Human-readable description of the service's purpose.
+
+##### dependencies
+
+string[]
+
+Names of other services this service depends on (started first).
+
+##### init()
+
+(context: ServiceContext) => Promise<void>
+
+Initialize the service with the daemon-provided context.
+
+##### start()
+
+() => Promise<void>
+
+Start the service after initialization is complete.
+
+##### stop()
+
+() => Promise<void>
+
+Stop the service, releasing runtime resources.
+
+##### destroy()
+
+() => Promise<void>
+
+Destroy the service, performing final cleanup after stop.
+
+##### health()
+
+() => ServiceHealthType
+
+Return the current health status of this service.
+
+##### commands()
+
+() => ServiceCommand[]
+
+Return the list of commands this service exposes for remote invocation.
+
+#### ServiceRegistry
+
+ServiceRegistry
+
+Central registry for managing service lifecycle, routing, and health reporting.
+
+Holds all registered services, resolves their dependency order for startup, and provides command routing to dispatch incoming requests to the correct service handler.
+
+Members:
+
+##### register()
+
+(service: Service) => void
+
+Register a service and index its commands for routing.
+
+##### get()
+
+(name: string) => Service | undefined
+
+Look up a service by name, returning `undefined` if not found.
+
+##### list()
+
+() => Array<{ name: string; description: string; dependencies: string[]; }>
+
+Return a summary list of all registered services with their dependencies.
+
+##### startAll()
+
+(context: ServiceContext) => Promise<Result<void, IOError>>
+
+Initialize and start all services in topological dependency order.
+
+##### stopAll()
+
+() => Promise<Result<void, IOError>>
+
+Stop and destroy all services in reverse dependency order.
+
+##### healthAll()
+
+() => ServiceHealthType[]
+
+Collect health status from every registered service.
+
+##### routeCommand()
+
+(path: string, params: Record<string, unknown>) => Promise<Result<unknown, IOError>>
+
+Route a command path to its registered handler and return the result.
+
+##### allCommands()
+
+() => ServiceCommand[]
+
+Return every registered command across all services.
+
+#### TcpServer
+
+TcpServer
+
+Handle for a running TCP server with listen and close controls.
+
+Provides a minimal interface to start listening for framed IPC connections and to shut the server down gracefully.
+
+Members:
+
+##### listen()
+
+() => Promise<Result<void, IOError>>
+
+Begin listening for incoming connections.
+
+##### close()
+
+() => Promise<void>
+
+Close the server and stop accepting new connections.
+
+#### TcpServerOptions
+
+TcpServerOptions
+
+Configuration for creating a TCP-based IPC server.
+
+Specifies the network binding, a command handler for incoming requests, and a logger for connection-level diagnostics.
+
+Members:
+
+##### host
+
+string
+
+Hostname or IP address to bind the server to.
+
+##### port
+
+number
+
+TCP port number to listen on.
+
+##### onCommand
+
+(command: string, params: Record<string, unknown>) => Promise<Result<unknown, IOError>>
+
+Callback invoked for each incoming IPC request with command name and parameters.
+
+##### logger
+
+Logger
+
+Logger instance for connection-level error and debug messages.
+
+#### Daemon
+
+Daemon
+
+Public interface for controlling a background daemon process.
+
+Provides start/stop lifecycle control, health reporting, and access to the underlying service registry and filesystem paths.
+
+Members:
+
+##### state
+
+DaemonState
+
+Current lifecycle state of the daemon.
+
+##### paths
+
+AppPaths
+
+Resolved filesystem paths for daemon data, config, logs, etc.
+
+##### registry
+
+ServiceRegistry
+
+Service registry managing all registered services.
+
+##### start()
+
+() => Promise<Result<void, IOError>>
+
+Start the daemon: acquire PID lock, start services, and begin listening.
+
+##### stop()
+
+() => Promise<Result<void, IOError>>
+
+Stop the daemon gracefully, executing all registered shutdown steps.
+
+##### health()
+
+() => DaemonHealthType
+
+Return a health snapshot of the daemon and all its services.
+
+#### DaemonOptions
+
+DaemonOptions
+
+Configuration options for creating a daemon instance.
+
+At minimum, a name, daemon config, and list of services are required. An optional logger can be provided to override the default IO-created logger.
+
+Members:
+
+##### name
+
+string
+
+Unique name identifying this daemon, used for path resolution and logging.
+
+##### config
+
+{ host: string; port: number; logLevel: "error" | "trace" | "debug" | "info" | "warn" | "fatal"; gracePeriod: number; }
+
+Daemon configuration including host, port, log level, and grace period.
+
+##### services
+
+Service[]
+
+Services to register and manage within the daemon lifecycle.
+
+##### logger
+
+Logger | undefined
+
+Optional logger override.
+
+#### OutputHandler
+
+OutputHandler
+
+Dual-mode output handler for CLI commands.
+
+Provides methods that emit either structured JSON (for `--json` mode) or human-readable text to stdout/stderr depending on the active output mode.
+
+Members:
+
+##### success()
+
+(data: unknown) => void
+
+Write a success result to stdout (JSON or formatted text).
+
+##### error()
+
+(code: string, message: string, context?: Record<string, unknown>) => void
+
+Write an error with code, message, and optional context to stdout/stderr.
+
+##### info()
+
+(message: string) => void
+
+Write an informational message to stderr (suppressed in JSON mode).
+
+##### exit()
+
+(code: ExitCode) => never
+
+Terminate the process with the given exit code.
+
+#### ZodCommandOptions
+
+ZodCommandOptions
+
+Options for building a Citty command backed by a Zod schema.
+
+Bundles together the command metadata, a Zod input schema for validation, and an async handler that receives the validated input.
+
+Members:
+
+##### name
+
+string
+
+Command name shown in CLI help output.
+
+##### description
+
+string
+
+Human-readable description of what the command does.
+
+##### inputSchema
+
+z.ZodObject<z.core.$ZodLooseShape, z.core.$strip>
+
+Zod object schema used to validate and parse CLI arguments.
+
+##### handler
+
+(parsed: unknown) => Promise<Result<unknown, IOError>>
+
+Async handler invoked with the Zod-validated input, returning a Result.
+
+#### CliAppOptions
+
+CliAppOptions
+
+Configuration options for assembling a CLI application.
+
+Provides the application identity (name, version, description), optional extra subcommands, services to manage, and default daemon configuration overrides.
+
+Members:
+
+##### name
+
+string
+
+Application name used in help text and daemon path resolution.
+
+##### version
+
+string
+
+Semantic version string displayed by the `version` subcommand.
+
+##### description
+
+string
+
+Human-readable description shown in CLI help output.
+
+##### commands
+
+Record<string, any> | undefined
+
+Additional subcommands to register alongside built-in daemon commands.
+
+##### services
+
+Service[] | undefined
+
+Services to register with the daemon for lifecycle management.
+
+##### defaultConfig
+
+Partial<{ host: string; port: number; logLevel: "error" | "trace" | "debug" | "info" | "warn" | "fatal"; gracePeriod: number; }> | undefined
+
+Partial daemon config overrides merged with schema defaults.
+
+### Types
+
+#### ShutdownHandler
+
+ShutdownHandler
+
+Async callback invoked when a termination signal is received.
+
+The handler receives the signal name (e.g. `"SIGTERM"`) and should perform cleanup before the process exits. It is guaranteed to run at most once even if multiple signals arrive concurrently.
+
+#### ShutdownStep
+
+ShutdownStep
+
+A named cleanup step executed during graceful shutdown.
+
+Each step has a human-readable name (used in log output) and an async function that performs the actual cleanup work.
+
+#### FrameType
+
+FrameType
+
+Union of valid frame type byte values.
+
+Corresponds to the single type byte in the wire format: request (`0x01`), response (`0x02`), or event (`0x03`).
+
+#### DaemonState
+
+DaemonState
+
+Union of lifecycle states a daemon can be in.
+
+Transitions follow the sequence: stopped, starting, running, stopping, stopped.
+
+#### ExitCode
+
+ExitCode
+
+Union type of all valid process exit code values.
+
+Derived from the `EXIT_CODES` constant to ensure type safety when passing exit codes to `process.exit` or `OutputHandler.exit`.
+
+### Variables
+
+#### MSG_REQUEST
+
+1
+
+Frame type byte indicating a request message (`0x01`).
+
+#### MSG_RESPONSE
+
+2
+
+Frame type byte indicating a response message (`0x02`).
+
+#### MSG_EVENT
+
+3
+
+Frame type byte indicating an event message (`0x03`).
+
+#### EXIT_CODES
+
+{ readonly SUCCESS: 0; readonly ERROR: 1; readonly VALIDATION: 2; readonly DAEMON_NOT_RUNNING: 3; readonly CONNECTION_TIMEOUT: 4; readonly SERVICE_ERROR: 5; readonly COMMAND_NOT_FOUND: 127; }
+
+Standard process exit codes used across CLI commands.
+
+Maps semantic exit reasons to numeric codes for consistent error reporting. Exit code 0 indicates success; non-zero codes indicate specific failure modes.
+
+## Package: codegen
+
+### Functions
+
+#### discover()
+
+(contractsDir: string) => Promise<DiscoveredSchema[]>
+
+Discover all schema files in the contracts package.
+
+Stage 1 of the codegen pipeline. Scans the compiled contracts directory for `*.schema.js` files, imports their `__schemas` exports, and builds a flat registry of domain-qualified schemas.
+
+Parameters:
+- contractsDir: The path to the compiled contracts directory
+
+Returns: An array of discovered schemas with domain qualification
+
+Example:
+  const schemas = await discover('packages/contracts/dist');
+  console.log(schemas.map(s => s.qualifiedName));
+
+#### generateJsonSchemas()
+
+(schemas: DiscoveredSchema[], outputDir: string) => Promise<GeneratedJsonSchema[]>
+
+Convert each discovered Zod schema to JSON Schema and write output files.
+
+Stage 2 of the codegen pipeline. Converts each discovered Zod schema to a JSON Schema file and writes it to `outputDir/\{domain\}/\{name\}.json`. Each generated schema is enriched with projectOS metadata including `$id`, `x-projectos-domain`, and `x-projectos-qualified-name`.
+
+Parameters:
+- schemas: The discovered Zod schemas to convert
+- outputDir: The directory to write JSON Schema files to
+
+Returns: An array of generated JSON Schema descriptors
+
+Example:
+  const jsonSchemas = await generateJsonSchemas(schemas, 'generated/json-schema');
+  console.log(jsonSchemas.length);
+
+#### generateSdkBarrel()
+
+(schemas: DiscoveredSchema[], outputDir: string) => Promise<string>
+
+Generate SDK barrel exports with validator functions.
+
+Stage 3 of the codegen pipeline. Produces an auto-generated barrel file that re-exports validators for each discovered schema and provides runtime lookup and validation utilities.
+
+Parameters:
+- schemas: The discovered schemas to generate barrel exports for
+- outputDir: The directory where the generated barrel file will be written
+
+Returns: The absolute file path of the generated barrel module
+
+Example:
+  const barrelPath = await generateSdkBarrel(schemas, 'packages/sdk/src/generated');
+  console.log(`Generated barrel at ${barrelPath}`);
+
+#### runPipeline()
+
+(options: PipelineOptions) => Promise<PipelineResult>
+
+Run the codegen pipeline.
+
+Executes the codegen pipeline in up to three sequential stages:   1. Discover — find all `.schema.ts` files and extract `__schemas`   2. JSON Schema — convert Zod schemas to JSON Schema files   3. SDK Barrel — generate SDK barrel with validators  You can run individual stages by setting the `stage` option.
+
+Parameters:
+- options: Configuration for the pipeline run including root directory and stage
+
+Returns: The pipeline result containing discovered schemas, JSON schemas, and barrel path
+
+Example:
+  const result = await runPipeline({ rootDir: '/path/to/repo' });
+  console.log(result.schemas.length);
+
+### Interfaces
+
+#### DiscoveredSchema
+
+DiscoveredSchema
+
+A schema discovered from the contracts package.
+
+Members:
+
+##### domain
+
+string
+
+The domain the schema belongs to (e.g. `"core"`).
+
+##### name
+
+string
+
+The short name of the schema (e.g. `"Error"`).
+
+##### qualifiedName
+
+string
+
+The fully qualified name in `domain.name` format.
+
+##### schema
+
+ZodType<unknown, unknown, import("zod/v4/core").$ZodTypeInternals<unknown, unknown>>
+
+The Zod schema instance.
+
+##### filePath
+
+string
+
+The relative file path where the schema was discovered.
+
+#### GeneratedJsonSchema
+
+GeneratedJsonSchema
+
+A JSON Schema generated from a discovered Zod schema.
+
+Members:
+
+##### qualifiedName
+
+string
+
+The fully qualified name in `domain.name` format.
+
+##### domain
+
+string
+
+The domain this schema belongs to.
+
+##### name
+
+string
+
+The short name of the schema.
+
+##### filePath
+
+string
+
+The relative file path of the generated JSON Schema file.
+
+##### schema
+
+Record<string, unknown>
+
+The JSON Schema object with projectOS metadata.
+
+#### PipelineResult
+
+PipelineResult
+
+Result of a completed codegen pipeline run.
+
+Members:
+
+##### schemas
+
+DiscoveredSchema[]
+
+The discovered Zod schemas from the contracts package.
+
+##### jsonSchemas
+
+GeneratedJsonSchema[]
+
+The generated JSON Schema files produced from the discovered schemas.
+
+##### sdkBarrelPath
+
+string
+
+The file path of the generated SDK barrel module.
+
+#### PipelineOptions
+
+PipelineOptions
+
+Options that control the codegen pipeline execution.
+
+Members:
+
+##### rootDir
+
+string
+
+The root directory of the projectOS monorepo.
+
+##### stage
+
+"all" | "discover" | "json-schema" | "sdk-barrel" | undefined
+
+Which pipeline stage to run.
+
+## Package: contracts
+
+### Types
+
+#### MessageType
+
+"request" | "response" | "event"
+
+Inferred TypeScript type for the MessageType schema.
+
+#### IpcRequest
+
+{ id: string; command: string; params: Record<string, unknown>; timestamp: string; }
+
+Inferred TypeScript type for the IpcRequest schema.
+
+#### IpcResponse
+
+{ id: string; ok: boolean; duration: number; result?: unknown; error?: { code: string; message: string; suggestion?: string | undefined; context?: Record<string, unknown> | undefined; } | undefined; }
+
+Inferred TypeScript type for the IpcResponse schema.
+
+#### IpcEvent
+
+{ type: string; data: unknown; timestamp: string; }
+
+Inferred TypeScript type for the IpcEvent schema.
+
+#### DaemonConfig
+
+{ host: string; port: number; logLevel: "error" | "trace" | "debug" | "info" | "warn" | "fatal"; gracePeriod: number; }
+
+Inferred TypeScript type for the DaemonConfig schema.
+
+#### CliConfig
+
+{ json: boolean; quiet: boolean; verbose: boolean; timeout: number; socket?: string | undefined; }
+
+Inferred TypeScript type for the CliConfig schema.
+
+#### ServiceStatus
+
+"error" | "initializing" | "running" | "stopped"
+
+Inferred TypeScript type for the ServiceStatus schema.
+
+#### ServiceHealth
+
+{ name: string; status: "error" | "initializing" | "running" | "stopped"; lastCheck?: string | undefined; message?: string | undefined; metadata?: Record<string, unknown> | undefined; }
+
+Inferred TypeScript type for the ServiceHealth schema.
+
+#### DaemonHealth
+
+{ status: "healthy" | "degraded" | "unhealthy"; pid: number; uptime: number; services: { name: string; status: "error" | "initializing" | "running" | "stopped"; lastCheck?: string | undefined; message?: string | undefined; metadata?: Record<string, unknown> | undefined; }[]; memory: { heapUsed: number; heapTotal: number; rss: number; }; }
+
+Inferred TypeScript type for the DaemonHealth schema.
+
+#### ServiceInfo
+
+{ name: string; description: string; dependencies: string[]; enabled: boolean; }
+
+Inferred TypeScript type for the ServiceInfo schema.
+
+#### ServiceCommand
+
+{ path: string; description: string; service: string; requiresDaemon: boolean; }
+
+Inferred TypeScript type for the ServiceCommand schema.
+
+#### TransportType
+
+"tcp" | "unix-socket" | "named-pipe"
+
+Inferred TypeScript type for the TransportType schema.
+
+#### ServerCapabilities
+
+{ version: string; commands: string[]; services: string[]; transport: "tcp" | "unix-socket" | "named-pipe"; host: string; port: number; }
+
+Inferred TypeScript type for the ServerCapabilities schema.
+
+#### ErrorCode
+
+"VALIDATION" | "UNKNOWN" | "NOT_FOUND" | "UNAUTHORIZED" | "FORBIDDEN" | "CONFLICT" | "TIMEOUT" | "IO_ERROR" | "CONFIG_ERROR" | "RATE_LIMITED"
+
+Inferred TypeScript type for the ErrorCode schema.
+
+#### ErrorEnvelope
+
+{ code: "VALIDATION" | "UNKNOWN" | "NOT_FOUND" | "UNAUTHORIZED" | "FORBIDDEN" | "CONFLICT" | "TIMEOUT" | "IO_ERROR" | "CONFIG_ERROR" | "RATE_LIMITED"; message: string; context?: Record<string, unknown> | undefined; cause?: string | undefined; timestamp?: string | undefined; }
+
+Inferred TypeScript type for the ErrorEnvelope schema.
+
+#### ValidationError
+
+{ code: "VALIDATION"; message: string; field: string; expected?: string | undefined; received?: string | undefined; }
+
+Inferred TypeScript type for the ValidationError schema.
+
+#### ValidationResult
+
+{ valid: boolean; errors: { code: "VALIDATION"; message: string; field: string; expected?: string | undefined; received?: string | undefined; }[]; }
+
+Inferred TypeScript type for the ValidationResult schema.
+
+#### Id
+
+string
+
+Inferred TypeScript type for the Id schema.
+
+#### Timestamps
+
+{ createdAt: string; updatedAt: string; }
+
+Inferred TypeScript type for the Timestamps schema.
+
+#### SoftDeletable
+
+{ deletedAt: string | null; }
+
+Inferred TypeScript type for the SoftDeletable schema.
+
+#### AuditMeta
+
+{ createdAt: string; updatedAt: string; createdBy: string; updatedBy: string; }
+
+Inferred TypeScript type for the AuditMeta schema.
+
+#### Versioned
+
+{ version: number; }
+
+Inferred TypeScript type for the Versioned schema.
+
+#### OffsetPagination
+
+{ offset: number; limit: number; }
+
+Inferred TypeScript type for the OffsetPagination schema.
+
+#### CursorPagination
+
+{ limit: number; direction: "forward" | "backward"; cursor?: string | undefined; }
+
+Inferred TypeScript type for the CursorPagination schema.
+
+#### PageInfo
+
+{ hasNextPage: boolean; hasPreviousPage: boolean; startCursor?: string | undefined; endCursor?: string | undefined; totalCount?: number | undefined; }
+
+Inferred TypeScript type for the PageInfo schema.
+
+#### ResultOk
+
+{ ok: true; value: unknown; }
+
+Inferred TypeScript type for the ResultOk schema.
+
+#### ResultErr
+
+{ ok: false; error: { code: string; message: string; context?: Record<string, unknown> | undefined; }; }
+
+Inferred TypeScript type for the ResultErr schema.
+
+#### Result
+
+{ ok: true; value: unknown; } | { ok: false; error: { code: string; message: string; context?: Record<string, unknown> | undefined; }; }
+
+Inferred TypeScript type for the Result schema.
+
+### Variables
+
+#### MessageType
+
+z.ZodEnum<{ request: "request"; response: "response"; event: "event"; }>
+
+IPC message type enum schema.
+
+Zod enum of `request`, `response`, and `event` — the three IPC message categories. Part of the cli domain (v1.0.0).
+
+#### IpcRequest
+
+z.ZodObject<{ id: z.ZodString; command: z.ZodString; params: z.ZodDefault<z.ZodRecord<z.ZodString, z.ZodUnknown>>; timestamp: z.ZodString; }, z.core.$strip>
+
+IPC request envelope sent from CLI to daemon.
+
+Zod object schema containing a UUID `id`, dot-namespaced `command` path, optional `params` record, and ISO 8601 `timestamp`. Part of the cli domain (v1.0.0).
+
+#### IpcResponse
+
+z.ZodObject<{ id: z.ZodString; ok: z.ZodBoolean; result: z.ZodOptional<z.ZodUnknown>; error: z.ZodOptional<z.ZodObject<{ code: z.ZodString; message: z.ZodString; suggestion: z.ZodOptional<z.ZodString>; context: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>; }, z.core.$strip>>; duration: z.ZodNumber; }, z.core.$strip>
+
+IPC response envelope sent from daemon to CLI.
+
+Zod object schema containing a UUID `id` matching the request, boolean `ok` discriminator, optional `result` payload, optional `error` details (code, message, suggestion, context), and `duration` in milliseconds. Part of the cli domain (v1.0.0).
+
+#### IpcEvent
+
+z.ZodObject<{ type: z.ZodString; data: z.ZodUnknown; timestamp: z.ZodString; }, z.core.$strip>
+
+Push event from daemon to connected clients.
+
+Zod object schema containing a `type` string (e.g., "task.progress"), unknown `data` payload, and ISO 8601 `timestamp`. Part of the cli domain (v1.0.0).
+
+#### __schemas
+
+{ readonly MessageType: z.ZodEnum<{ request: "request"; response: "response"; event: "event"; }>; readonly IpcRequest: z.ZodObject<{ id: z.ZodString; command: z.ZodString; params: z.ZodDefault<z.ZodRecord<z.ZodString, z.ZodUnknown>>; timestamp: z.ZodString; }, z.core.$strip>; readonly IpcResponse: z.ZodObject<{ id: z.ZodString; ok: z.ZodBoolean; result: z.ZodOptional<z.ZodUnknown>; error: z.ZodOptional<z.ZodObject<{ code: z.ZodString; message: z.ZodString; suggestion: z.ZodOptional<z.ZodString>; context: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>; }, z.core.$strip>>; duration: z.ZodNumber; }, z.core.$strip>; readonly IpcEvent: z.ZodObject<{ type: z.ZodString; data: z.ZodUnknown; timestamp: z.ZodString; }, z.core.$strip>; }
+
+Internal schema map for the command module.
+
+Used by the schema registry to discover and register all command schemas.
+
+#### DaemonConfig
+
+z.ZodObject<{ host: z.ZodDefault<z.ZodString>; port: z.ZodDefault<z.ZodNumber>; logLevel: z.ZodDefault<z.ZodEnum<{ error: "error"; trace: "trace"; debug: "debug"; info: "info"; warn: "warn"; fatal: "fatal"; }>>; gracePeriod: z.ZodDefault<z.ZodNumber>; }, z.core.$strip>
+
+Daemon configuration schema.
+
+Zod object schema for daemon settings: `host` (default 127.0.0.1), `port` (default 9123), `logLevel` (default info), and `gracePeriod` shutdown timeout in milliseconds (default 5000). Part of the cli domain (v1.0.0).
+
+#### CliConfig
+
+z.ZodObject<{ json: z.ZodDefault<z.ZodBoolean>; quiet: z.ZodDefault<z.ZodBoolean>; verbose: z.ZodDefault<z.ZodBoolean>; timeout: z.ZodDefault<z.ZodNumber>; socket: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+
+CLI runtime configuration from global flags.
+
+Zod object schema for CLI settings: `json` output mode, `quiet` suppression, `verbose` debug output, `timeout` in milliseconds, and optional `socket` path. Part of the cli domain (v1.0.0).
+
+#### __schemas
+
+{ readonly DaemonConfig: z.ZodObject<{ host: z.ZodDefault<z.ZodString>; port: z.ZodDefault<z.ZodNumber>; logLevel: z.ZodDefault<z.ZodEnum<{ error: "error"; trace: "trace"; debug: "debug"; info: "info"; warn: "warn"; fatal: "fatal"; }>>; gracePeriod: z.ZodDefault<z.ZodNumber>; }, z.core.$strip>; readonly CliConfig: z.ZodObject<{ json: z.ZodDefault<z.ZodBoolean>; quiet: z.ZodDefault<z.ZodBoolean>; verbose: z.ZodDefault<z.ZodBoolean>; timeout: z.ZodDefault<z.ZodNumber>; socket: z.ZodOptional<z.ZodString>; }, z.core.$strip>; }
+
+Internal schema map for the config module.
+
+Used by the schema registry to discover and register all config schemas.
+
+#### ServiceStatus
+
+z.ZodEnum<{ error: "error"; initializing: "initializing"; running: "running"; stopped: "stopped"; }>
+
+Current state of a service enum schema.
+
+Zod enum of `initializing`, `running`, `stopped`, and `error`. Part of the cli domain (v1.0.0).
+
+#### ServiceHealth
+
+z.ZodObject<{ name: z.ZodString; status: z.ZodEnum<{ error: "error"; initializing: "initializing"; running: "running"; stopped: "stopped"; }>; lastCheck: z.ZodOptional<z.ZodString>; message: z.ZodOptional<z.ZodString>; metadata: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>; }, z.core.$strip>
+
+Health report for a single service.
+
+Zod object schema with `name`, `status` (ServiceStatus), optional `lastCheck` datetime, optional `message`, and optional `metadata` record.
+
+#### DaemonHealth
+
+z.ZodObject<{ status: z.ZodEnum<{ healthy: "healthy"; degraded: "degraded"; unhealthy: "unhealthy"; }>; pid: z.ZodNumber; uptime: z.ZodNumber; services: z.ZodArray<z.ZodObject<{ name: z.ZodString; status: z.ZodEnum<{ error: "error"; initializing: "initializing"; running: "running"; stopped: "stopped"; }>; lastCheck: z.ZodOptional<z.ZodString>; message: z.ZodOptional<z.ZodString>; metadata: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>; }, z.core.$strip>>; memory: z.ZodObject<{ heapUsed: z.ZodNumber; heapTotal: z.ZodNumber; rss: z.ZodNumber; }, z.core.$strip>; }, z.core.$strip>
+
+Full daemon health report schema.
+
+Zod object schema with overall `status` (healthy/degraded/unhealthy), `pid`, `uptime` in seconds, per-service `services` array (ServiceHealth), and `memory` usage (heapUsed, heapTotal, rss in bytes).
+
+#### __schemas
+
+{ readonly ServiceStatus: z.ZodEnum<{ error: "error"; initializing: "initializing"; running: "running"; stopped: "stopped"; }>; readonly ServiceHealth: z.ZodObject<{ name: z.ZodString; status: z.ZodEnum<{ error: "error"; initializing: "initializing"; running: "running"; stopped: "stopped"; }>; lastCheck: z.ZodOptional<z.ZodString>; message: z.ZodOptional<z.ZodString>; metadata: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>; }, z.core.$strip>; readonly DaemonHealth: z.ZodObject<{ status: z.ZodEnum<{ healthy: "healthy"; degraded: "degraded"; unhealthy: "unhealthy"; }>; pid: z.ZodNumber; uptime: z.ZodNumber; services: z.ZodArray<z.ZodObject<{ name: z.ZodString; status: z.ZodEnum<{ error: "error"; initializing: "initializing"; running: "running"; stopped: "stopped"; }>; lastCheck: z.ZodOptional<z.ZodString>; message: z.ZodOptional<z.ZodString>; metadata: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>; }, z.core.$strip>>; memory: z.ZodObject<{ heapUsed: z.ZodNumber; heapTotal: z.ZodNumber; rss: z.ZodNumber; }, z.core.$strip>; }, z.core.$strip>; }
+
+Internal schema map for the health module.
+
+Used by the schema registry to discover and register all health schemas.
+
+#### ServiceInfo
+
+z.ZodObject<{ name: z.ZodString; description: z.ZodString; dependencies: z.ZodDefault<z.ZodArray<z.ZodString>>; enabled: z.ZodDefault<z.ZodBoolean>; }, z.core.$strip>
+
+Metadata about a registered service.
+
+Zod object schema with `name`, `description`, optional `dependencies` array (default empty), and `enabled` flag (default true). Part of the cli domain (v1.0.0).
+
+#### ServiceCommand
+
+z.ZodObject<{ path: z.ZodString; description: z.ZodString; service: z.ZodString; requiresDaemon: z.ZodDefault<z.ZodBoolean>; }, z.core.$strip>
+
+A command registered by a service.
+
+Zod object schema with dot-namespaced `path`, `description`, owning `service` name, and `requiresDaemon` flag (default true). Part of the cli domain (v1.0.0).
+
+#### __schemas
+
+{ readonly ServiceInfo: z.ZodObject<{ name: z.ZodString; description: z.ZodString; dependencies: z.ZodDefault<z.ZodArray<z.ZodString>>; enabled: z.ZodDefault<z.ZodBoolean>; }, z.core.$strip>; readonly ServiceCommand: z.ZodObject<{ path: z.ZodString; description: z.ZodString; service: z.ZodString; requiresDaemon: z.ZodDefault<z.ZodBoolean>; }, z.core.$strip>; }
+
+Internal schema map for the service module.
+
+Used by the schema registry to discover and register all service schemas.
+
+#### TransportType
+
+z.ZodEnum<{ tcp: "tcp"; "unix-socket": "unix-socket"; "named-pipe": "named-pipe"; }>
+
+IPC transport type enum schema.
+
+Zod enum of `tcp`, `unix-socket`, and `named-pipe`. Part of the cli domain (v1.0.0).
+
+#### ServerCapabilities
+
+z.ZodObject<{ version: z.ZodString; commands: z.ZodArray<z.ZodString>; services: z.ZodArray<z.ZodString>; transport: z.ZodEnum<{ tcp: "tcp"; "unix-socket": "unix-socket"; "named-pipe": "named-pipe"; }>; host: z.ZodString; port: z.ZodNumber; }, z.core.$strip>
+
+Daemon capability advertisement schema.
+
+Zod object schema with daemon `version`, available `commands` paths, registered `services` names, `transport` type, bound `host`, and `port`. Part of the cli domain (v1.0.0).
+
+#### __schemas
+
+{ readonly TransportType: z.ZodEnum<{ tcp: "tcp"; "unix-socket": "unix-socket"; "named-pipe": "named-pipe"; }>; readonly ServerCapabilities: z.ZodObject<{ version: z.ZodString; commands: z.ZodArray<z.ZodString>; services: z.ZodArray<z.ZodString>; transport: z.ZodEnum<{ tcp: "tcp"; "unix-socket": "unix-socket"; "named-pipe": "named-pipe"; }>; host: z.ZodString; port: z.ZodNumber; }, z.core.$strip>; }
+
+Internal schema map for the transport module.
+
+Used by the schema registry to discover and register all transport schemas.
+
+#### ErrorCode
+
+z.ZodEnum<{ VALIDATION: "VALIDATION"; UNKNOWN: "UNKNOWN"; NOT_FOUND: "NOT_FOUND"; UNAUTHORIZED: "UNAUTHORIZED"; FORBIDDEN: "FORBIDDEN"; CONFLICT: "CONFLICT"; TIMEOUT: "TIMEOUT"; IO_ERROR: "IO_ERROR"; CONFIG_ERROR: "CONFIG_ERROR"; RATE_LIMITED: "RATE_LIMITED"; }>
+
+Enumeration of standard error codes used across projectOS.
+
+Zod enum schema defining the canonical set of error codes: UNKNOWN, NOT_FOUND, VALIDATION, UNAUTHORIZED, FORBIDDEN, CONFLICT, TIMEOUT, IO_ERROR, CONFIG_ERROR, and RATE_LIMITED. Part of the core domain (v1.0.0).
+
+#### ErrorEnvelope
+
+z.ZodObject<{ code: z.ZodEnum<{ VALIDATION: "VALIDATION"; UNKNOWN: "UNKNOWN"; NOT_FOUND: "NOT_FOUND"; UNAUTHORIZED: "UNAUTHORIZED"; FORBIDDEN: "FORBIDDEN"; CONFLICT: "CONFLICT"; TIMEOUT: "TIMEOUT"; IO_ERROR: "IO_ERROR"; CONFIG_ERROR: "CONFIG_ERROR"; RATE_LIMITED: "RATE_LIMITED"; }>; message: z.ZodString; context: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>; cause: z.ZodOptional<z.ZodString>; timestamp: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+
+Standardized error envelope used across all projectOS packages.
+
+Zod object schema containing a machine-readable `code`, human-readable `message`, optional `context` map, optional `cause` string, and optional ISO 8601 `timestamp`. Part of the core domain (v1.0.0).
+
+#### ValidationError
+
+z.ZodObject<{ code: z.ZodLiteral<"VALIDATION">; message: z.ZodString; field: z.ZodString; expected: z.ZodOptional<z.ZodString>; received: z.ZodOptional<z.ZodString>; }, z.core.$strip>
+
+Field-level validation error schema.
+
+Zod object schema representing a single validation failure on a specific field, with optional `expected` and `received` values for diagnostics. Part of the core domain (v1.0.0).
+
+#### ValidationResult
+
+z.ZodObject<{ valid: z.ZodBoolean; errors: z.ZodArray<z.ZodObject<{ code: z.ZodLiteral<"VALIDATION">; message: z.ZodString; field: z.ZodString; expected: z.ZodOptional<z.ZodString>; received: z.ZodOptional<z.ZodString>; }, z.core.$strip>>; }, z.core.$strip>
+
+Result of validating input against a schema.
+
+Zod object schema with a boolean `valid` flag and an array of ValidationError items.
+
+#### __schemas
+
+{ readonly ErrorCode: z.ZodEnum<{ VALIDATION: "VALIDATION"; UNKNOWN: "UNKNOWN"; NOT_FOUND: "NOT_FOUND"; UNAUTHORIZED: "UNAUTHORIZED"; FORBIDDEN: "FORBIDDEN"; CONFLICT: "CONFLICT"; TIMEOUT: "TIMEOUT"; IO_ERROR: "IO_ERROR"; CONFIG_ERROR: "CONFIG_ERROR"; RATE_LIMITED: "RATE_LIMITED"; }>; readonly ErrorEnvelope: z.ZodObject<{ code: z.ZodEnum<{ VALIDATION: "VALIDATION"; UNKNOWN: "UNKNOWN"; NOT_FOUND: "NOT_FOUND"; UNAUTHORIZED: "UNAUTHORIZED"; FORBIDDEN: "FORBIDDEN"; CONFLICT: "CONFLICT"; TIMEOUT: "TIMEOUT"; IO_ERROR: "IO_ERROR"; CONFIG_ERROR: "CONFIG_ERROR"; RATE_LIMITED: "RATE_LIMITED"; }>; message: z.ZodString; context: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>; cause: z.ZodOptional<z.ZodString>; timestamp: z.ZodOptional<z.ZodString>; }, z.core.$strip>; readonly ValidationError: z.ZodObject<{ code: z.ZodLiteral<"VALIDATION">; message: z.ZodString; field: z.ZodString; expected: z.ZodOptional<z.ZodString>; received: z.ZodOptional<z.ZodString>; }, z.core.$strip>; readonly ValidationResult: z.ZodObject<{ valid: z.ZodBoolean; errors: z.ZodArray<z.ZodObject<{ code: z.ZodLiteral<"VALIDATION">; message: z.ZodString; field: z.ZodString; expected: z.ZodOptional<z.ZodString>; received: z.ZodOptional<z.ZodString>; }, z.core.$strip>>; }, z.core.$strip>; }
+
+Internal schema map for the error module.
+
+Used by the schema registry to discover and register all error schemas.
+
+#### Id
+
+z.ZodString
+
+UUID v4 identifier schema.
+
+Zod schema that validates strings as UUID v4 identifiers. Part of the core domain (v1.0.0).
+
+#### Timestamps
+
+z.ZodObject<{ createdAt: z.ZodString; updatedAt: z.ZodString; }, z.core.$strip>
+
+Standard creation and modification timestamps schema.
+
+Zod object schema containing `createdAt` and `updatedAt` ISO 8601 datetime fields. Part of the core domain (v1.0.0).
+
+#### SoftDeletable
+
+z.ZodObject<{ deletedAt: z.ZodNullable<z.ZodString>; }, z.core.$strip>
+
+Soft-delete marker schema.
+
+Zod object schema with a nullable `deletedAt` datetime field for soft-deletion tracking. Part of the core domain (v1.0.0).
+
+#### AuditMeta
+
+z.ZodObject<{ createdAt: z.ZodString; updatedAt: z.ZodString; createdBy: z.ZodString; updatedBy: z.ZodString; }, z.core.$strip>
+
+Audit trail with actor information schema.
+
+Extends the Timestamps schema with `createdBy` and `updatedBy` actor strings.
+
+#### Versioned
+
+z.ZodObject<{ version: z.ZodNumber; }, z.core.$strip>
+
+Optimistic concurrency version field schema.
+
+Zod object schema with a positive integer `version` field for optimistic locking. Part of the core domain (v1.0.0).
+
+#### __schemas
+
+{ readonly Id: z.ZodString; readonly Timestamps: z.ZodObject<{ createdAt: z.ZodString; updatedAt: z.ZodString; }, z.core.$strip>; readonly SoftDeletable: z.ZodObject<{ deletedAt: z.ZodNullable<z.ZodString>; }, z.core.$strip>; readonly AuditMeta: z.ZodObject<{ createdAt: z.ZodString; updatedAt: z.ZodString; createdBy: z.ZodString; updatedBy: z.ZodString; }, z.core.$strip>; readonly Versioned: z.ZodObject<{ version: z.ZodNumber; }, z.core.$strip>; }
+
+Internal schema map for the metadata module.
+
+Used by the schema registry to discover and register all metadata schemas.
+
+#### OffsetPagination
+
+z.ZodObject<{ offset: z.ZodDefault<z.ZodNumber>; limit: z.ZodDefault<z.ZodNumber>; }, z.core.$strip>
+
+Offset-based pagination parameters schema.
+
+Zod object schema with `offset` (default 0) and `limit` (default 20, max 100) fields. Part of the core domain (v1.0.0).
+
+#### CursorPagination
+
+z.ZodObject<{ cursor: z.ZodOptional<z.ZodString>; limit: z.ZodDefault<z.ZodNumber>; direction: z.ZodDefault<z.ZodEnum<{ forward: "forward"; backward: "backward"; }>>; }, z.core.$strip>
+
+Cursor-based pagination parameters schema.
+
+Zod object schema with optional `cursor`, `limit` (default 20, max 100), and `direction` (forward or backward, default forward). Part of the core domain (v1.0.0).
+
+#### PageInfo
+
+z.ZodObject<{ hasNextPage: z.ZodBoolean; hasPreviousPage: z.ZodBoolean; startCursor: z.ZodOptional<z.ZodString>; endCursor: z.ZodOptional<z.ZodString>; totalCount: z.ZodOptional<z.ZodNumber>; }, z.core.$strip>
+
+Pagination metadata returned with paginated results.
+
+Zod object schema with `hasNextPage`, `hasPreviousPage` booleans, optional cursor fields (`startCursor`, `endCursor`), and optional `totalCount`. Part of the core domain (v1.0.0).
+
+#### __schemas
+
+{ readonly OffsetPagination: z.ZodObject<{ offset: z.ZodDefault<z.ZodNumber>; limit: z.ZodDefault<z.ZodNumber>; }, z.core.$strip>; readonly CursorPagination: z.ZodObject<{ cursor: z.ZodOptional<z.ZodString>; limit: z.ZodDefault<z.ZodNumber>; direction: z.ZodDefault<z.ZodEnum<{ forward: "forward"; backward: "backward"; }>>; }, z.core.$strip>; readonly PageInfo: z.ZodObject<{ hasNextPage: z.ZodBoolean; hasPreviousPage: z.ZodBoolean; startCursor: z.ZodOptional<z.ZodString>; endCursor: z.ZodOptional<z.ZodString>; totalCount: z.ZodOptional<z.ZodNumber>; }, z.core.$strip>; }
+
+Internal schema map for the pagination module.
+
+Used by the schema registry to discover and register all pagination schemas.
+
+#### ResultOk
+
+z.ZodObject<{ ok: z.ZodLiteral<true>; value: z.ZodUnknown; }, z.core.$strip>
+
+Successful result envelope schema.
+
+Zod object schema with `ok: true` literal and an unknown `value` field. Part of the core domain (v1.0.0).
+
+#### ResultErr
+
+z.ZodObject<{ ok: z.ZodLiteral<false>; error: z.ZodObject<{ code: z.ZodString; message: z.ZodString; context: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>; }, z.core.$strip>; }, z.core.$strip>
+
+Error result envelope schema.
+
+Zod object schema with `ok: false` literal and an error object containing `code`, `message`, and optional `context`. Part of the core domain (v1.0.0).
+
+#### Result
+
+z.ZodDiscriminatedUnion<[z.ZodObject<{ ok: z.ZodLiteral<true>; value: z.ZodUnknown; }, z.core.$strip>, z.ZodObject<{ ok: z.ZodLiteral<false>; error: z.ZodObject<{ code: z.ZodString; message: z.ZodString; context: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>; }, z.core.$strip>; }, z.core.$strip>], "ok">
+
+Discriminated union result type schema.
+
+Zod discriminated union on the `ok` field: `ok: true` with a value (ResultOk), or `ok: false` with an error (ResultErr).
+
+#### __schemas
+
+{ readonly ResultOk: z.ZodObject<{ ok: z.ZodLiteral<true>; value: z.ZodUnknown; }, z.core.$strip>; readonly ResultErr: z.ZodObject<{ ok: z.ZodLiteral<false>; error: z.ZodObject<{ code: z.ZodString; message: z.ZodString; context: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>; }, z.core.$strip>; }, z.core.$strip>; readonly Result: z.ZodDiscriminatedUnion<[z.ZodObject<{ ok: z.ZodLiteral<true>; value: z.ZodUnknown; }, z.core.$strip>, z.ZodObject<{ ok: z.ZodLiteral<false>; error: z.ZodObject<{ code: z.ZodString; message: z.ZodString; context: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>; }, z.core.$strip>; }, z.core.$strip>], "ok">; }
+
+Internal schema map for the result module.
+
+Used by the schema registry to discover and register all result schemas.
+
+#### schemaRegistry
+
+Record<string, ZodType<unknown, unknown, import("zod/v4/core").$ZodTypeInternals<unknown, unknown>>>
+
+Schema registry — maps domain-qualified names to Zod schemas. Used by the codegen pipeline to discover and process all schemas.  Keys follow the pattern: `{domain}.{SchemaName}` Example: `core.ErrorCode`, `core.Result`
+
+## Package: io
+
+### Functions
+
+#### normalizeError()
+
+(err: unknown) => IOError
+
+Normalizes any thrown value into an IOError.
+
+If the value is already an IOError it is returned as-is. If it is a plain Error, it is wrapped with code `'UNKNOWN'` and the original set as `cause`. All other values are coerced to a string message.
+
+Parameters:
+- err: The unknown value to normalize
+
+Returns: An IOError instance representing the original error
+
+Example:
+  try {
+    throw 'something went wrong';
+  } catch (e) {
+    const ioErr = normalizeError(e);
+    console.log(ioErr.code); // 'UNKNOWN'
+  }
+
+#### isErrorCode()
+
+(err: unknown, code: ErrorCodeValue) => boolean
+
+Checks whether an unknown value is an IOError with a specific code.
+
+Combines an `instanceof` check with a code comparison in a single call. Useful in catch blocks to branch on error category without manual casting.
+
+Parameters:
+- err: The value to check
+- code: The error code to compare against
+
+Returns: `true` if `err` is an IOError whose code matches
+
+Example:
+  try {
+    await loadUser(id);
+  } catch (e) {
+    if (isErrorCode(e, 'NOT_FOUND')) {
+      return null;
+    }
+    throw e;
+  }
+
+#### notFound()
+
+(message: string, context?: Record<string, unknown>) => IOError
+
+Creates an IOError with code `'NOT_FOUND'`.
+
+Convenience factory for the common case of a missing resource. The optional context can carry identifiers or search criteria.
+
+Parameters:
+- message: A human-readable description of what was not found
+- context: Optional diagnostic metadata
+
+Returns: An IOError with code `'NOT_FOUND'`
+
+Example:
+  throw notFound('User not found', { userId: '123' });
+
+#### validation()
+
+(message: string, context?: Record<string, unknown>) => IOError
+
+Creates an IOError with code `'VALIDATION'`.
+
+Convenience factory for input validation failures. The optional context can carry the invalid fields or values.
+
+Parameters:
+- message: A human-readable description of the validation failure
+- context: Optional diagnostic metadata
+
+Returns: An IOError with code `'VALIDATION'`
+
+Example:
+  throw validation('Email is required', { field: 'email' });
+
+#### unauthorized()
+
+(message: string, context?: Record<string, unknown>) => IOError
+
+Creates an IOError with code `'UNAUTHORIZED'`.
+
+Convenience factory for authentication or authorization failures. The optional context can carry the attempted action or resource.
+
+Parameters:
+- message: A human-readable description of the authorization failure
+- context: Optional diagnostic metadata
+
+Returns: An IOError with code `'UNAUTHORIZED'`
+
+Example:
+  throw unauthorized('Invalid token', { endpoint: '/api/admin' });
+
+#### conflict()
+
+(message: string, context?: Record<string, unknown>) => IOError
+
+Creates an IOError with code `'CONFLICT'`.
+
+Convenience factory for state conflict errors such as duplicate keys or optimistic concurrency violations. The optional context can carry the conflicting identifiers.
+
+Parameters:
+- message: A human-readable description of the conflict
+- context: Optional diagnostic metadata
+
+Returns: An IOError with code `'CONFLICT'`
+
+Example:
+  throw conflict('Username already taken', { username: 'alice' });
+
+#### ok()
+
+<T>(value: T) => Result<T, never>
+
+Creates a successful Result containing the given value.
+
+This is the primary constructor for the success case of a Result. The returned Result has `ok: true` and carries the provided value.
+
+Parameters:
+- value: The success value to wrap
+
+Returns: A Result in the success state containing the value
+
+Example:
+  const result = ok(42);
+  // => { ok: true, value: 42 }
+
+#### err()
+
+<E>(error: E) => Result<never, E>
+
+Creates a failed Result containing the given error.
+
+This is the primary constructor for the error case of a Result. The returned Result has `ok: false` and carries the provided error.
+
+Parameters:
+- error: The error value to wrap
+
+Returns: A Result in the error state containing the error
+
+Example:
+  const result = err(new Error('not found'));
+  // => { ok: false, error: Error('not found') }
+
+#### isOk()
+
+<T, E>(result: Result<T, E>) => result is { ok: true; value: T; }
+
+Type guard that checks whether a Result is in the success state.
+
+Narrows the Result type to the success variant, allowing direct access to `result.value` within the guarded branch.
+
+Parameters:
+- result: The Result to check
+
+Returns: `true` if the Result is a success, narrowing the type accordingly
+
+Example:
+  const result = ok(42);
+  if (isOk(result)) {
+    console.log(result.value); // 42
+  }
+
+#### isErr()
+
+<T, E>(result: Result<T, E>) => result is { ok: false; error: E; }
+
+Type guard that checks whether a Result is in the error state.
+
+Narrows the Result type to the error variant, allowing direct access to `result.error` within the guarded branch.
+
+Parameters:
+- result: The Result to check
+
+Returns: `true` if the Result is an error, narrowing the type accordingly
+
+Example:
+  const result = err(new Error('fail'));
+  if (isErr(result)) {
+    console.log(result.error.message); // 'fail'
+  }
+
+#### unwrap()
+
+<T, E>(result: Result<T, E>) => T
+
+Extracts the success value from a Result, throwing if it is an error.
+
+This is an escape hatch for when you are certain a Result is successful. If the Result is an error, the error is thrown directly when it is an Error instance, or wrapped in a new Error otherwise. Prefer `unwrapOr` or pattern matching via `isOk`/`isErr` for safer handling.
+
+Parameters:
+- result: The Result to unwrap
+
+Returns: The success value
+
+Example:
+  const value = unwrap(ok(42)); // 42
+  unwrap(err(new Error('boom'))); // throws Error('boom')
+
+#### unwrapOr()
+
+<T, E>(result: Result<T, E>, fallback: T) => T
+
+Extracts the success value from a Result, returning a fallback if it is an error.
+
+Provides a safe way to extract a value without risk of throwing. If the Result is successful, the contained value is returned; otherwise the provided fallback value is returned.
+
+Parameters:
+- result: The Result to unwrap
+- fallback: The value to return if the Result is an error
+
+Returns: The success value or the fallback
+
+Example:
+  unwrapOr(ok(42), 0);  // 42
+  unwrapOr(err(new Error('fail')), 0);  // 0
+
+#### mapResult()
+
+<T, U, E>(result: Result<T, E>, fn: (value: T) => U) => Result<U, E>
+
+Transforms the success value of a Result using the provided function.
+
+If the Result is successful, applies `fn` to the contained value and wraps the output in a new success Result. If the Result is an error, it is returned unchanged. This is the functor `map` operation for Result.
+
+Parameters:
+- result: The Result to transform
+- fn: The function to apply to the success value
+
+Returns: A new Result with the transformed value, or the original error
+
+Example:
+  const doubled = mapResult(ok(21), (v) => v * 2);
+  // => { ok: true, value: 42 }
+
+#### mapErr()
+
+<T, E, F>(result: Result<T, E>, fn: (error: E) => F) => Result<T, F>
+
+Transforms the error value of a Result using the provided function.
+
+If the Result is an error, applies `fn` to the contained error and wraps the output in a new error Result. If the Result is successful, it is returned unchanged. Useful for converting between error types.
+
+Parameters:
+- result: The Result to transform
+- fn: The function to apply to the error value
+
+Returns: A new Result with the transformed error, or the original success
+
+Example:
+  const mapped = mapErr(err('not found'), (msg) => new Error(msg));
+  // => { ok: false, error: Error('not found') }
+
+#### flatMap()
+
+<T, U, E>(result: Result<T, E>, fn: (value: T) => Result<U, E>) => Result<U, E>
+
+Chains a Result-producing function onto a successful Result.
+
+If the Result is successful, applies `fn` to the contained value and returns the resulting Result directly (without double-wrapping). If the Result is an error, it is returned unchanged. This is the monadic `bind` / `flatMap` operation for Result.
+
+Parameters:
+- result: The Result to chain from
+- fn: The function that produces the next Result
+
+Returns: The Result produced by `fn`, or the original error
+
+Example:
+  const parsed = flatMap(ok('42'), (s) => {
+    const n = Number(s);
+    return isNaN(n) ? err(new Error('NaN')) : ok(n);
+  });
+  // => { ok: true, value: 42 }
+
+#### fromPromise()
+
+<T>(promise: Promise<T>) => Promise<Result<T, Error>>
+
+Converts a Promise into a Result, catching any rejection as an error.
+
+Awaits the given promise and wraps its resolved value in a success Result. If the promise rejects, the rejection reason is caught and wrapped in an error Result. Non-Error rejection reasons are coerced to Error via `String()`.
+
+Parameters:
+- promise: The promise to convert
+
+Returns: A promise that resolves to a Result wrapping the outcome
+
+Example:
+  const result = await fromPromise(fetch('/api/data'));
+  if (isOk(result)) {
+    console.log(result.value);
+  }
+
+#### loadConfig()
+
+<T extends ZodType>(options: ConfigOptions<T>) => Result<z.infer<T>, IOError>
+
+Loads and validates configuration from environment variables against a Zod schema.
+
+Merges default values with environment variables, then validates the result against the provided Zod schema. Environment variables are matched by upper-casing schema keys and prefixing with `envPrefix`. For example, schema key `dbHost` with prefix `APP` maps to env var `APP_DB_HOST`.
+
+Parameters:
+- options: Configuration loading options including schema and defaults
+
+Returns: A Result containing the validated config or a validation IOError
+
+Example:
+  import { z } from 'zod';
+  import { loadConfig, isOk } from '@projectos/io';
+  
+  const schema = z.object({ port: z.coerce.number(), host: z.string() });
+  const result = loadConfig({ name: 'server', schema, defaults: { port: 3000 } });
+  if (isOk(result)) {
+    console.log(result.value.port);
+  }
+
+#### createContext()
+
+(name: string, id?: string) => Context
+
+Creates a new Context with a unique ID, timestamp, and empty metadata map.
+
+If no `id` is provided, a random UUID is generated. The returned context records the creation time and provides helpers for metadata storage and elapsed-time measurement.
+
+Parameters:
+- name: A human-readable name for the context
+- id: An optional explicit ID; defaults to a random UUID
+
+Returns: A new Context instance
+
+Example:
+  const ctx = createContext('user-request', 'req-001');
+  ctx.set('userId', '123');
+  console.log(ctx.elapsed()); // ms since creation
+
+#### detectEnv()
+
+(envVars?: Record<string, string | undefined>) => Environment
+
+Detects the current runtime environment from `NODE_ENV`.
+
+Reads `NODE_ENV` from the provided env map (or `process.env` by default) and normalizes common aliases: `'prod'` maps to `'production'`, `'stage'` to `'staging'`, and `'testing'` to `'test'`. Any unrecognized or missing value defaults to `'development'`.
+
+Parameters:
+- envVars: Optional environment variable map to read from instead of `process.env`
+
+Returns: The detected Environment value
+
+Example:
+  const env = detectEnv(process.env);
+  const env2 = detectEnv({ NODE_ENV: 'prod' }); // 'production'
+
+#### isDev()
+
+(env?: Environment) => boolean
+
+Checks whether the given (or detected) environment is `'development'`.
+
+When called without arguments, detects the environment from `process.env`. Pass an explicit Environment value to avoid repeated detection.
+
+Parameters:
+- env: An explicit Environment to check, or `undefined` to auto-detect
+
+Returns: `true` if the environment is `'development'`
+
+Example:
+  if (isDev('development')) {
+    enableDevTools();
+  }
+
+#### isProd()
+
+(env?: Environment) => boolean
+
+Checks whether the given (or detected) environment is `'production'`.
+
+When called without arguments, detects the environment from `process.env`. Pass an explicit Environment value to avoid repeated detection.
+
+Parameters:
+- env: An explicit Environment to check, or `undefined` to auto-detect
+
+Returns: `true` if the environment is `'production'`
+
+Example:
+  if (isProd('production')) {
+    enableStrictSecurity();
+  }
+
+#### isTest()
+
+(env?: Environment) => boolean
+
+Checks whether the given (or detected) environment is `'test'`.
+
+When called without arguments, detects the environment from `process.env`. Pass an explicit Environment value to avoid repeated detection.
+
+Parameters:
+- env: An explicit Environment to check, or `undefined` to auto-detect
+
+Returns: `true` if the environment is `'test'`
+
+Example:
+  if (isTest('test')) {
+    useMockDatabase();
+  }
+
+#### createLogger()
+
+(options?: LoggerOptions) => Logger
+
+Creates a structured Logger backed by pino.
+
+Configures pino with the provided options and wraps it in the `Logger` interface. When `pretty` is enabled, output is formatted via `pino-pretty` with colorization for terminal readability.
+
+Parameters:
+- options: Configuration options for the logger
+
+Returns: A Logger instance ready for use
+
+Example:
+  const opts: LoggerOptions = { name: 'app', level: 'debug', pretty: true };
+  const logger = createLogger(opts);
+  logger.info('Server started', { port: 3000 });
+
+#### createIO()
+
+(options?: IOOptions) => IO
+
+Creates a fully configured IO instance with logging, environment, and context support.
+
+Auto-detects the environment when not explicitly provided, then configures the logger with environment-appropriate defaults: `'info'` level in production, `'debug'` with pretty-printing in development. Logger options can be overridden via `options.logger`.
+
+Parameters:
+- options: Configuration options for the IO instance
+
+Returns: A fully configured IO instance
+
+Example:
+  const io = createIO({ name: 'my-service' });
+  io.logger.info('Started', { env: io.env });
+  const ctx = io.createContext('request');
+
+### Classes
+
+#### IOError
+
+typeof IOError
+
+Structured error class that carries a machine-readable code and optional context.
+
+IOError extends the native Error with a categorized `code`, an arbitrary `context` map for diagnostic metadata, and optional `cause` chaining. Prefer the factory helpers (`notFound`, `validation`, etc.) for common error categories.
+
+Example:
+  const error = new IOError('NOT_FOUND', 'User not found', {
+    context: { userId: '123' },
+  });
+  console.log(error.code);    // 'NOT_FOUND'
+  console.log(error.context); // { userId: '123' }
+
+Members:
+
+##### code
+
+ErrorCodeValue
+
+The machine-readable error category code.
+
+##### context
+
+Record<string, unknown>
+
+Arbitrary diagnostic metadata attached to this error.
+
+##### cause
+
+Error | undefined
+
+The underlying error that caused this one, if any.
+
+##### toJSON()
+
+() => Record<string, unknown>
+
+Serializes this error to a plain object suitable for JSON output.
+
+Includes the code, message, context, cause message, and a timestamp. Useful for structured logging and API error responses.
+
+Returns: A plain object representation of this error
+
+### Interfaces
+
+#### ConfigOptions
+
+ConfigOptions<T>
+
+Options for loading and validating configuration from environment variables.
+
+Provides a declarative way to bind environment variables to a typed configuration object validated by a Zod schema. Environment variable names are derived by upper-casing and underscore-separating the schema keys, then prepending the configured prefix.
+
+Members:
+
+##### name
+
+string
+
+The configuration namespace name, used to derive the default env prefix.
+
+##### schema
+
+T
+
+The Zod schema used to validate the merged configuration.
+
+##### defaults
+
+Partial<z.core.output<T>> | undefined
+
+Default values to use when environment variables are not set.
+
+##### envPrefix
+
+string | undefined
+
+The prefix for environment variable names (e.g. `'APP'` maps `dbHost` to `APP_DB_HOST`).
+
+##### env
+
+Record<string, string | undefined> | undefined
+
+A custom environment variable source to read from instead of `process.env`.
+
+#### Context
+
+Context
+
+A request-scoped context carrying an identifier, timing, and arbitrary metadata.
+
+Use `createContext` to instantiate. The context tracks when it was created, provides an elapsed-time helper, and holds a metadata map for passing values through the call chain without parameter drilling.
+
+Members:
+
+##### id
+
+string
+
+The unique identifier for this context instance.
+
+##### name
+
+string
+
+A human-readable name describing the operation or scope.
+
+##### startedAt
+
+Date
+
+The timestamp when this context was created.
+
+##### metadata
+
+Map<string, unknown>
+
+A key-value store for arbitrary metadata carried through the context.
+
+##### set()
+
+(key: string, value: unknown) => void
+
+Stores a value in the metadata map under the given key.
+
+Parameters:
+- key: The metadata key
+- value: The value to store
+
+##### get()
+
+<T = unknown>(key: string) => T | undefined
+
+Retrieves a value from the metadata map by key.
+
+Parameters:
+- key: The metadata key to look up
+
+Returns: The stored value cast to `T`, or `undefined` if not found
+
+##### elapsed()
+
+() => number
+
+Returns the number of milliseconds elapsed since the context was created.
+
+Returns: Elapsed time in milliseconds
+
+#### Logger
+
+Logger
+
+Structured logging interface with level methods and child logger support.
+
+All methods accept an optional context map that is merged into the structured log entry. Use `createLogger` to obtain an instance backed by pino.
+
+Members:
+
+##### trace()
+
+(msg: string, context?: Record<string, unknown>) => void
+
+Logs a message at the `trace` level.
+
+Parameters:
+- msg: The log message
+- context: Optional structured metadata
+
+##### debug()
+
+(msg: string, context?: Record<string, unknown>) => void
+
+Logs a message at the `debug` level.
+
+Parameters:
+- msg: The log message
+- context: Optional structured metadata
+
+##### info()
+
+(msg: string, context?: Record<string, unknown>) => void
+
+Logs a message at the `info` level.
+
+Parameters:
+- msg: The log message
+- context: Optional structured metadata
+
+##### warn()
+
+(msg: string, context?: Record<string, unknown>) => void
+
+Logs a message at the `warn` level.
+
+Parameters:
+- msg: The log message
+- context: Optional structured metadata
+
+##### error()
+
+(msg: string, context?: Record<string, unknown>) => void
+
+Logs a message at the `error` level.
+
+Parameters:
+- msg: The log message
+- context: Optional structured metadata
+
+##### fatal()
+
+(msg: string, context?: Record<string, unknown>) => void
+
+Logs a message at the `fatal` level.
+
+Parameters:
+- msg: The log message
+- context: Optional structured metadata
+
+##### child()
+
+(bindings: Record<string, unknown>) => Logger
+
+Creates a child logger with additional bound context fields.
+
+Parameters:
+- bindings: Key-value pairs to include in every log entry from the child
+
+Returns: A new Logger instance with the bindings applied
+
+#### LoggerOptions
+
+LoggerOptions
+
+Configuration options for creating a Logger instance.
+
+All fields are optional and fall back to sensible defaults when omitted.
+
+Members:
+
+##### level
+
+LogLevel | undefined
+
+The minimum log level to emit.
+
+##### name
+
+string | undefined
+
+A name to include in each log entry for identification.
+
+##### pretty
+
+boolean | undefined
+
+Whether to enable pretty-printed, colorized output for development.
+
+#### IO
+
+IO
+
+The top-level IO facade providing logging, environment detection, and context creation.
+
+Obtain an instance via `createIO`. The IO object bundles a configured logger, the detected environment, and a factory for request-scoped contexts.
+
+Members:
+
+##### logger
+
+Logger
+
+The structured logger instance configured for the current environment.
+
+##### env
+
+Environment
+
+The detected or explicitly set runtime environment.
+
+##### createContext()
+
+(name: string) => Context
+
+Creates a new request-scoped Context with the given name.
+
+Parameters:
+- name: A human-readable name for the context
+
+Returns: A new Context instance
+
+#### IOOptions
+
+IOOptions
+
+Configuration options for creating an IO instance.
+
+All fields are optional. When omitted, the environment is auto-detected and the logger is configured with environment-appropriate defaults.
+
+Members:
+
+##### name
+
+string | undefined
+
+A name to identify this IO instance in log output.
+
+##### logger
+
+LoggerOptions | undefined
+
+Logger configuration overrides.
+
+##### env
+
+Environment | undefined
+
+An explicit environment to use instead of auto-detecting from `NODE_ENV`.
+
+### Types
+
+#### ErrorCodeValue
+
+ErrorCodeValue
+
+Structured error codes for categorizing IO operation failures.
+
+Each code maps to a well-known failure category. Use `isErrorCode` to test whether an unknown error matches a specific code, and the factory functions (`notFound`, `validation`, `unauthorized`, `conflict`) to create pre-categorized errors.
+
+#### Result
+
+Result<T, E>
+
+A discriminated union representing either a successful value or an error.
+
+Use the `ok` and `err` constructor functions to create Result values, and the provided combinators (`isOk`, `isErr`, `unwrap`, `mapResult`, etc.) to work with them. The `ok` field acts as the discriminant for type narrowing.
+
+#### Environment
+
+Environment
+
+The set of recognized runtime environments.
+
+Used throughout the IO package to vary behavior (log levels, pretty-printing, etc.) based on the deployment target.
+
+#### LogLevel
+
+LogLevel
+
+Severity levels for log messages, ordered from most to least verbose.
+
+Maps directly to pino log levels. Use `'trace'` or `'debug'` during development and `'info'` or higher in production to control verbosity.
+
+## Package: sdk
+
+### Functions
+
+#### getSchema()
+
+(qualifiedName: string) => ZodType | undefined
+
+Look up a Zod schema by its domain-qualified name.
+
+Returns `undefined` when the name is not registered.
+
+Parameters:
+- qualifiedName: Fully qualified name in `domain.Name` form.
+
+Returns: The registered Zod schema, or `undefined` if unknown.
+
+#### listSchemas()
+
+() => string[]
+
+List every domain-qualified schema name in the registry.
+
+Order is not guaranteed — sort before display if needed.
+
+Returns: Array of `domain.Name` keys registered at codegen time.
+
+#### validate()
+
+<T>(qualifiedName: string, data: unknown) => { ok: true; value: T; } | { ok: false; errors: Array<{ path: string; message: string; }>; }
+
+Validate arbitrary data against a registered schema.
+
+Looks up the schema by `qualifiedName`, runs `safeParse`, and returns a tagged Result. On success, `value` is typed as `T`.
+
+Parameters:
+- qualifiedName: Fully qualified schema name in `domain.Name` form.
+- data: Arbitrary input to validate.
+
+Returns: Success Result with `value`, or error Result with parsed issues.

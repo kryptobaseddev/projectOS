@@ -1,0 +1,55 @@
+---
+title: sdk — Functions
+description: Functions and classes for the sdk package
+---
+
+Functions and classes exported by this package.
+
+## getSchema(qualifiedName)
+
+Look up a Zod schema by its domain-qualified name.
+
+**Signature**
+
+```typescript
+(qualifiedName: string) => ZodType | undefined
+```
+
+**Parameters**
+
+| Name            | Type     | Description                                 |
+| --------------- | -------- | ------------------------------------------- |
+| `qualifiedName` | `string` | Fully qualified name in `domain.Name` form. |
+
+**Returns** — The registered Zod schema, or `undefined` if unknown.
+
+## listSchemas()
+
+List every domain-qualified schema name in the registry.
+
+**Signature**
+
+```typescript
+() => string[]
+```
+
+**Returns** — Array of `domain.Name` keys registered at codegen time.
+
+## validate(qualifiedName, data)
+
+Validate arbitrary data against a registered schema.
+
+**Signature**
+
+```typescript
+<T>(qualifiedName: string, data: unknown) => { ok: true; value: T; } | { ok: false; errors: Array<{ path: string; message: string; }>; }
+```
+
+**Parameters**
+
+| Name            | Type      | Description                                        |
+| --------------- | --------- | -------------------------------------------------- |
+| `qualifiedName` | `string`  | Fully qualified schema name in `domain.Name` form. |
+| `data`          | `unknown` | Arbitrary input to validate.                       |
+
+**Returns** — Success Result with `value`, or error Result with parsed issues.

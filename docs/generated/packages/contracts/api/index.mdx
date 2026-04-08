@@ -1,0 +1,95 @@
+---
+title: contracts — API Reference
+description: Full API reference for the contracts package
+---
+
+API reference for the `contracts` package.
+
+## Types & Interfaces
+
+| Symbol                                                                   | Kind | Description                                                 |
+| ------------------------------------------------------------------------ | ---- | ----------------------------------------------------------- |
+| [`MessageType`](/packages/contracts/api/types#messagetype)               | type | Inferred TypeScript type for the MessageType schema.        |
+| [`IpcRequest`](/packages/contracts/api/types#ipcrequest)                 | type | Inferred TypeScript type for the IpcRequest schema.         |
+| [`IpcResponse`](/packages/contracts/api/types#ipcresponse)               | type | Inferred TypeScript type for the IpcResponse schema.        |
+| [`IpcEvent`](/packages/contracts/api/types#ipcevent)                     | type | Inferred TypeScript type for the IpcEvent schema.           |
+| [`DaemonConfig`](/packages/contracts/api/types#daemonconfig)             | type | Inferred TypeScript type for the DaemonConfig schema.       |
+| [`CliConfig`](/packages/contracts/api/types#cliconfig)                   | type | Inferred TypeScript type for the CliConfig schema.          |
+| [`ServiceStatus`](/packages/contracts/api/types#servicestatus)           | type | Inferred TypeScript type for the ServiceStatus schema.      |
+| [`ServiceHealth`](/packages/contracts/api/types#servicehealth)           | type | Inferred TypeScript type for the ServiceHealth schema.      |
+| [`DaemonHealth`](/packages/contracts/api/types#daemonhealth)             | type | Inferred TypeScript type for the DaemonHealth schema.       |
+| [`ServiceInfo`](/packages/contracts/api/types#serviceinfo)               | type | Inferred TypeScript type for the ServiceInfo schema.        |
+| [`ServiceCommand`](/packages/contracts/api/types#servicecommand)         | type | Inferred TypeScript type for the ServiceCommand schema.     |
+| [`TransportType`](/packages/contracts/api/types#transporttype)           | type | Inferred TypeScript type for the TransportType schema.      |
+| [`ServerCapabilities`](/packages/contracts/api/types#servercapabilities) | type | Inferred TypeScript type for the ServerCapabilities schema. |
+| [`ErrorCode`](/packages/contracts/api/types#errorcode)                   | type | Inferred TypeScript type for the ErrorCode schema.          |
+| [`ErrorEnvelope`](/packages/contracts/api/types#errorenvelope)           | type | Inferred TypeScript type for the ErrorEnvelope schema.      |
+| [`ValidationError`](/packages/contracts/api/types#validationerror)       | type | Inferred TypeScript type for the ValidationError schema.    |
+| [`ValidationResult`](/packages/contracts/api/types#validationresult)     | type | Inferred TypeScript type for the ValidationResult schema.   |
+| [`Id`](/packages/contracts/api/types#id)                                 | type | Inferred TypeScript type for the Id schema.                 |
+| [`Timestamps`](/packages/contracts/api/types#timestamps)                 | type | Inferred TypeScript type for the Timestamps schema.         |
+| [`SoftDeletable`](/packages/contracts/api/types#softdeletable)           | type | Inferred TypeScript type for the SoftDeletable schema.      |
+| [`AuditMeta`](/packages/contracts/api/types#auditmeta)                   | type | Inferred TypeScript type for the AuditMeta schema.          |
+| [`Versioned`](/packages/contracts/api/types#versioned)                   | type | Inferred TypeScript type for the Versioned schema.          |
+| [`OffsetPagination`](/packages/contracts/api/types#offsetpagination)     | type | Inferred TypeScript type for the OffsetPagination schema.   |
+| [`CursorPagination`](/packages/contracts/api/types#cursorpagination)     | type | Inferred TypeScript type for the CursorPagination schema.   |
+| [`PageInfo`](/packages/contracts/api/types#pageinfo)                     | type | Inferred TypeScript type for the PageInfo schema.           |
+| [`ResultOk`](/packages/contracts/api/types#resultok)                     | type | Inferred TypeScript type for the ResultOk schema.           |
+| [`ResultErr`](/packages/contracts/api/types#resulterr)                   | type | Inferred TypeScript type for the ResultErr schema.          |
+| [`Result`](/packages/contracts/api/types#result)                         | type | Inferred TypeScript type for the Result schema.             |
+
+## Other Exports
+
+| Symbol                                                                         | Kind     | Description                                                                      |
+| ------------------------------------------------------------------------------ | -------- | -------------------------------------------------------------------------------- |
+| [`MessageType`](/packages/contracts/api/functions#messagetype)                 | variable | IPC message type enum schema.                                                    |
+| [`IpcRequest`](/packages/contracts/api/functions#ipcrequest)                   | variable | IPC request envelope sent from CLI to daemon.                                    |
+| [`IpcResponse`](/packages/contracts/api/functions#ipcresponse)                 | variable | IPC response envelope sent from daemon to CLI.                                   |
+| [`IpcEvent`](/packages/contracts/api/functions#ipcevent)                       | variable | Push event from daemon to connected clients.                                     |
+| [`__schemas`](/packages/contracts/api/functions#schemas)                       | variable | Internal schema map for the command module.                                      |
+| [`command.schema.ts`](/packages/contracts/api/functions#commandschemats)       | file     |                                                                                  |
+| [`DaemonConfig`](/packages/contracts/api/functions#daemonconfig)               | variable | Daemon configuration schema.                                                     |
+| [`CliConfig`](/packages/contracts/api/functions#cliconfig)                     | variable | CLI runtime configuration from global flags.                                     |
+| [`__schemas`](/packages/contracts/api/functions#schemas)                       | variable | Internal schema map for the config module.                                       |
+| [`config.schema.ts`](/packages/contracts/api/functions#configschemats)         | file     |                                                                                  |
+| [`ServiceStatus`](/packages/contracts/api/functions#servicestatus)             | variable | Current state of a service enum schema.                                          |
+| [`ServiceHealth`](/packages/contracts/api/functions#servicehealth)             | variable | Health report for a single service.                                              |
+| [`DaemonHealth`](/packages/contracts/api/functions#daemonhealth)               | variable | Full daemon health report schema.                                                |
+| [`__schemas`](/packages/contracts/api/functions#schemas)                       | variable | Internal schema map for the health module.                                       |
+| [`health.schema.ts`](/packages/contracts/api/functions#healthschemats)         | file     |                                                                                  |
+| [`ServiceInfo`](/packages/contracts/api/functions#serviceinfo)                 | variable | Metadata about a registered service.                                             |
+| [`ServiceCommand`](/packages/contracts/api/functions#servicecommand)           | variable | A command registered by a service.                                               |
+| [`__schemas`](/packages/contracts/api/functions#schemas)                       | variable | Internal schema map for the service module.                                      |
+| [`service.schema.ts`](/packages/contracts/api/functions#serviceschemats)       | file     |                                                                                  |
+| [`TransportType`](/packages/contracts/api/functions#transporttype)             | variable | IPC transport type enum schema.                                                  |
+| [`ServerCapabilities`](/packages/contracts/api/functions#servercapabilities)   | variable | Daemon capability advertisement schema.                                          |
+| [`__schemas`](/packages/contracts/api/functions#schemas)                       | variable | Internal schema map for the transport module.                                    |
+| [`transport.schema.ts`](/packages/contracts/api/functions#transportschemats)   | file     |                                                                                  |
+| [`ErrorCode`](/packages/contracts/api/functions#errorcode)                     | variable | Enumeration of standard error codes used across projectOS.                       |
+| [`ErrorEnvelope`](/packages/contracts/api/functions#errorenvelope)             | variable | Standardized error envelope used across all projectOS packages.                  |
+| [`ValidationError`](/packages/contracts/api/functions#validationerror)         | variable | Field-level validation error schema.                                             |
+| [`ValidationResult`](/packages/contracts/api/functions#validationresult)       | variable | Result of validating input against a schema.                                     |
+| [`__schemas`](/packages/contracts/api/functions#schemas)                       | variable | Internal schema map for the error module.                                        |
+| [`error.schema.ts`](/packages/contracts/api/functions#errorschemats)           | file     |                                                                                  |
+| [`Id`](/packages/contracts/api/functions#id)                                   | variable | UUID v4 identifier schema.                                                       |
+| [`Timestamps`](/packages/contracts/api/functions#timestamps)                   | variable | Standard creation and modification timestamps schema.                            |
+| [`SoftDeletable`](/packages/contracts/api/functions#softdeletable)             | variable | Soft-delete marker schema.                                                       |
+| [`AuditMeta`](/packages/contracts/api/functions#auditmeta)                     | variable | Audit trail with actor information schema.                                       |
+| [`Versioned`](/packages/contracts/api/functions#versioned)                     | variable | Optimistic concurrency version field schema.                                     |
+| [`__schemas`](/packages/contracts/api/functions#schemas)                       | variable | Internal schema map for the metadata module.                                     |
+| [`metadata.schema.ts`](/packages/contracts/api/functions#metadataschemats)     | file     |                                                                                  |
+| [`OffsetPagination`](/packages/contracts/api/functions#offsetpagination)       | variable | Offset-based pagination parameters schema.                                       |
+| [`CursorPagination`](/packages/contracts/api/functions#cursorpagination)       | variable | Cursor-based pagination parameters schema.                                       |
+| [`PageInfo`](/packages/contracts/api/functions#pageinfo)                       | variable | Pagination metadata returned with paginated results.                             |
+| [`__schemas`](/packages/contracts/api/functions#schemas)                       | variable | Internal schema map for the pagination module.                                   |
+| [`pagination.schema.ts`](/packages/contracts/api/functions#paginationschemats) | file     |                                                                                  |
+| [`ResultOk`](/packages/contracts/api/functions#resultok)                       | variable | Successful result envelope schema.                                               |
+| [`ResultErr`](/packages/contracts/api/functions#resulterr)                     | variable | Error result envelope schema.                                                    |
+| [`Result`](/packages/contracts/api/functions#result)                           | variable | Discriminated union result type schema.                                          |
+| [`__schemas`](/packages/contracts/api/functions#schemas)                       | variable | Internal schema map for the result module.                                       |
+| [`result.schema.ts`](/packages/contracts/api/functions#resultschemats)         | file     |                                                                                  |
+| [`schemaRegistry`](/packages/contracts/api/functions#schemaregistry)           | variable | Schema registry — maps domain-qualified names to Zod schemas. Used by the cod... |
+| [`_registry.ts`](/packages/contracts/api/functions#registryts)                 | file     |                                                                                  |
+| [`index.ts`](/packages/contracts/api/functions#indexts)                        | file     | Core domain contracts for projectOS.                                             |
+| [`index.ts`](/packages/contracts/api/functions#indexts)                        | file     | CLI domain contracts for projectOS.                                              |
+| [`index.ts`](/packages/contracts/api/functions#indexts)                        | file     | Shared Zod schema contracts for projectOS.                                       |

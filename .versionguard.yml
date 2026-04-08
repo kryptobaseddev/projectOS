@@ -1,0 +1,48 @@
+versioning:
+  type: calver
+  semver:
+    allowVPrefix: false
+    allowBuildMetadata: true
+    requirePrerelease: false
+  calver:
+    format: YYYY.M.MICRO
+    preventFutureDates: true
+sync:
+  # CHANGELOG.md is intentionally NOT synced — historical entries must remain
+  # fixed. New releases are added manually with the `vg bump` workflow.
+  files:
+    - README.md
+  patterns:
+    - regex: (version\s*[=:]\s*["'])(.+?)(["'])
+      template: $1{{version}}$3
+changelog:
+  enabled: true
+  file: CHANGELOG.md
+  strict: true
+  requireEntry: true
+github:
+  dependabot: true
+scan:
+  enabled: true
+guard:
+  enabled: true
+publish:
+  enabled: true
+  timeout: 5000
+git:
+  hooks:
+    pre-commit: true
+    pre-push: true
+    post-tag: true
+  enforceHooks: true
+ignore:
+  - node_modules/**
+  - dist/**
+  - "**/dist/**"
+  - .git/**
+  - "*.lock"
+  - .changeset/**
+  - pnpm-lock.yaml
+  # Scaffold templates: produce new user projects starting at "0.1.0" —
+  # these version strings are not the CLI's own version.
+  - packages/cli/src/generators/**

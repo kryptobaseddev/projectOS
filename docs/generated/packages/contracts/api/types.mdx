@@ -1,0 +1,230 @@
+---
+title: contracts — Types
+description: Type contracts for the contracts package
+---
+
+Type contracts exported by this package: interfaces, type aliases, and enums.
+
+## MessageType
+
+Inferred TypeScript type for the MessageType schema.
+
+```typescript
+"request" | "response" | "event"
+```
+
+## IpcRequest
+
+Inferred TypeScript type for the IpcRequest schema.
+
+```typescript
+{ id: string; command: string; params: Record<string, unknown>; timestamp: string; }
+```
+
+## IpcResponse
+
+Inferred TypeScript type for the IpcResponse schema.
+
+```typescript
+{ id: string; ok: boolean; duration: number; result?: unknown; error?: { code: string; message: string; suggestion?: string | undefined; context?: Record<string, unknown> | undefined; } | undefined; }
+```
+
+## IpcEvent
+
+Inferred TypeScript type for the IpcEvent schema.
+
+```typescript
+{ type: string; data: unknown; timestamp: string; }
+```
+
+## DaemonConfig
+
+Inferred TypeScript type for the DaemonConfig schema.
+
+```typescript
+{ host: string; port: number; logLevel: "error" | "trace" | "debug" | "info" | "warn" | "fatal"; gracePeriod: number; }
+```
+
+## CliConfig
+
+Inferred TypeScript type for the CliConfig schema.
+
+```typescript
+{ json: boolean; quiet: boolean; verbose: boolean; timeout: number; socket?: string | undefined; }
+```
+
+## ServiceStatus
+
+Inferred TypeScript type for the ServiceStatus schema.
+
+```typescript
+"error" | "initializing" | "running" | "stopped"
+```
+
+## ServiceHealth
+
+Inferred TypeScript type for the ServiceHealth schema.
+
+```typescript
+{ name: string; status: "error" | "initializing" | "running" | "stopped"; lastCheck?: string | undefined; message?: string | undefined; metadata?: Record<string, unknown> | undefined; }
+```
+
+## DaemonHealth
+
+Inferred TypeScript type for the DaemonHealth schema.
+
+```typescript
+{ status: "healthy" | "degraded" | "unhealthy"; pid: number; uptime: number; services: { name: string; status: "error" | "initializing" | "running" | "stopped"; lastCheck?: string | undefined; message?: string | undefined; metadata?: Record<string, unknown> | undefined; }[]; memory: { heapUsed: number; heapTotal: number; rss: number; }; }
+```
+
+## ServiceInfo
+
+Inferred TypeScript type for the ServiceInfo schema.
+
+```typescript
+{ name: string; description: string; dependencies: string[]; enabled: boolean; }
+```
+
+## ServiceCommand
+
+Inferred TypeScript type for the ServiceCommand schema.
+
+```typescript
+{ path: string; description: string; service: string; requiresDaemon: boolean; }
+```
+
+## TransportType
+
+Inferred TypeScript type for the TransportType schema.
+
+```typescript
+"tcp" | "unix-socket" | "named-pipe"
+```
+
+## ServerCapabilities
+
+Inferred TypeScript type for the ServerCapabilities schema.
+
+```typescript
+{ version: string; commands: string[]; services: string[]; transport: "tcp" | "unix-socket" | "named-pipe"; host: string; port: number; }
+```
+
+## ErrorCode
+
+Inferred TypeScript type for the ErrorCode schema.
+
+```typescript
+"VALIDATION" | "UNKNOWN" | "NOT_FOUND" | "UNAUTHORIZED" | "FORBIDDEN" | "CONFLICT" | "TIMEOUT" | "IO_ERROR" | "CONFIG_ERROR" | "RATE_LIMITED"
+```
+
+## ErrorEnvelope
+
+Inferred TypeScript type for the ErrorEnvelope schema.
+
+```typescript
+{ code: "VALIDATION" | "UNKNOWN" | "NOT_FOUND" | "UNAUTHORIZED" | "FORBIDDEN" | "CONFLICT" | "TIMEOUT" | "IO_ERROR" | "CONFIG_ERROR" | "RATE_LIMITED"; message: string; context?: Record<string, unknown> | undefined; cause?: string | undefined; timestamp?: string | undefined; }
+```
+
+## ValidationError
+
+Inferred TypeScript type for the ValidationError schema.
+
+```typescript
+{ code: "VALIDATION"; message: string; field: string; expected?: string | undefined; received?: string | undefined; }
+```
+
+## ValidationResult
+
+Inferred TypeScript type for the ValidationResult schema.
+
+```typescript
+{ valid: boolean; errors: { code: "VALIDATION"; message: string; field: string; expected?: string | undefined; received?: string | undefined; }[]; }
+```
+
+## Id
+
+Inferred TypeScript type for the Id schema.
+
+```typescript
+string
+```
+
+## Timestamps
+
+Inferred TypeScript type for the Timestamps schema.
+
+```typescript
+{ createdAt: string; updatedAt: string; }
+```
+
+## SoftDeletable
+
+Inferred TypeScript type for the SoftDeletable schema.
+
+```typescript
+{ deletedAt: string | null; }
+```
+
+## AuditMeta
+
+Inferred TypeScript type for the AuditMeta schema.
+
+```typescript
+{ createdAt: string; updatedAt: string; createdBy: string; updatedBy: string; }
+```
+
+## Versioned
+
+Inferred TypeScript type for the Versioned schema.
+
+```typescript
+{ version: number; }
+```
+
+## OffsetPagination
+
+Inferred TypeScript type for the OffsetPagination schema.
+
+```typescript
+{ offset: number; limit: number; }
+```
+
+## CursorPagination
+
+Inferred TypeScript type for the CursorPagination schema.
+
+```typescript
+{ limit: number; direction: "forward" | "backward"; cursor?: string | undefined; }
+```
+
+## PageInfo
+
+Inferred TypeScript type for the PageInfo schema.
+
+```typescript
+{ hasNextPage: boolean; hasPreviousPage: boolean; startCursor?: string | undefined; endCursor?: string | undefined; totalCount?: number | undefined; }
+```
+
+## ResultOk
+
+Inferred TypeScript type for the ResultOk schema.
+
+```typescript
+{ ok: true; value: unknown; }
+```
+
+## ResultErr
+
+Inferred TypeScript type for the ResultErr schema.
+
+```typescript
+{ ok: false; error: { code: string; message: string; context?: Record<string, unknown> | undefined; }; }
+```
+
+## Result
+
+Inferred TypeScript type for the Result schema.
+
+```typescript
+{ ok: true; value: unknown; } | { ok: false; error: { code: string; message: string; context?: Record<string, unknown> | undefined; }; }
+```

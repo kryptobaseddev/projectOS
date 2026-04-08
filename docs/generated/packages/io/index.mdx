@@ -1,0 +1,63 @@
+---
+title: io
+description: io package overview
+---
+
+## Functions & Classes
+
+| Symbol                                                      | Kind     | Description                                                                      |
+| ----------------------------------------------------------- | -------- | -------------------------------------------------------------------------------- |
+| [`IOError`](/packages/io/api/index#ioerror)                 | class    | Structured error class that carries a machine-readable code and optional cont... |
+| [`normalizeError()`](/packages/io/api/index#normalizeerror) | function | Normalizes any thrown value into an IOError.                                     |
+| [`isErrorCode()`](/packages/io/api/index#iserrorcode)       | function | Checks whether an unknown value is an IOError with a specific code.              |
+| [`notFound()`](/packages/io/api/index#notfound)             | function | Creates an IOError with code `'NOT_FOUND'`.                                      |
+| [`validation()`](/packages/io/api/index#validation)         | function | Creates an IOError with code `'VALIDATION'`.                                     |
+| [`unauthorized()`](/packages/io/api/index#unauthorized)     | function | Creates an IOError with code `'UNAUTHORIZED'`.                                   |
+| [`conflict()`](/packages/io/api/index#conflict)             | function | Creates an IOError with code `'CONFLICT'`.                                       |
+| [`ok()`](/packages/io/api/index#ok)                         | function | Creates a successful Result containing the given value.                          |
+| [`err()`](/packages/io/api/index#err)                       | function | Creates a failed Result containing the given error.                              |
+| [`isOk()`](/packages/io/api/index#isok)                     | function | Type guard that checks whether a Result is in the success state.                 |
+| [`isErr()`](/packages/io/api/index#iserr)                   | function | Type guard that checks whether a Result is in the error state.                   |
+| [`unwrap()`](/packages/io/api/index#unwrap)                 | function | Extracts the success value from a Result, throwing if it is an error.            |
+| [`unwrapOr()`](/packages/io/api/index#unwrapor)             | function | Extracts the success value from a Result, returning a fallback if it is an er... |
+| [`mapResult()`](/packages/io/api/index#mapresult)           | function | Transforms the success value of a Result using the provided function.            |
+| [`mapErr()`](/packages/io/api/index#maperr)                 | function | Transforms the error value of a Result using the provided function.              |
+| [`flatMap()`](/packages/io/api/index#flatmap)               | function | Chains a Result-producing function onto a successful Result.                     |
+| [`fromPromise()`](/packages/io/api/index#frompromise)       | function | Converts a Promise into a Result, catching any rejection as an error.            |
+| [`loadConfig()`](/packages/io/api/index#loadconfig)         | function | Loads and validates configuration from environment variables against a Zod sc... |
+| [`createContext()`](/packages/io/api/index#createcontext)   | function | Creates a new Context with a unique ID, timestamp, and empty metadata map.       |
+| [`detectEnv()`](/packages/io/api/index#detectenv)           | function | Detects the current runtime environment from `NODE_ENV`.                         |
+| [`isDev()`](/packages/io/api/index#isdev)                   | function | Checks whether the given (or detected) environment is `'development'`.           |
+| [`isProd()`](/packages/io/api/index#isprod)                 | function | Checks whether the given (or detected) environment is `'production'`.            |
+| [`isTest()`](/packages/io/api/index#istest)                 | function | Checks whether the given (or detected) environment is `'test'`.                  |
+| [`createLogger()`](/packages/io/api/index#createlogger)     | function | Creates a structured Logger backed by pino.                                      |
+| [`createIO()`](/packages/io/api/index#createio)             | function | Creates a fully configured IO instance with logging, environment, and context... |
+
+## Types & Interfaces
+
+| Symbol                                                    | Kind      | Description                                                                      |
+| --------------------------------------------------------- | --------- | -------------------------------------------------------------------------------- |
+| [`ErrorCodeValue`](/packages/io/api/index#errorcodevalue) | type      | Structured error codes for categorizing IO operation failures.                   |
+| [`Result`](/packages/io/api/index#result)                 | type      | A discriminated union representing either a successful value or an error.        |
+| [`ConfigOptions`](/packages/io/api/index#configoptions)   | interface | Options for loading and validating configuration from environment variables.     |
+| [`Context`](/packages/io/api/index#context)               | interface | A request-scoped context carrying an identifier, timing, and arbitrary metadata. |
+| [`Environment`](/packages/io/api/index#environment)       | type      | The set of recognized runtime environments.                                      |
+| [`LogLevel`](/packages/io/api/index#loglevel)             | type      | Severity levels for log messages, ordered from most to least verbose.            |
+| [`Logger`](/packages/io/api/index#logger)                 | interface | Structured logging interface with level methods and child logger support.        |
+| [`LoggerOptions`](/packages/io/api/index#loggeroptions)   | interface | Configuration options for creating a Logger instance.                            |
+| [`IO`](/packages/io/api/index#io)                         | interface | The top-level IO facade providing logging, environment detection, and context... |
+| [`IOOptions`](/packages/io/api/index#iooptions)           | interface | Configuration options for creating an IO instance.                               |
+
+## Other Exports
+
+| Symbol                                                  | Kind | Description                                    |
+| ------------------------------------------------------- | ---- | ---------------------------------------------- |
+| [`tsup.config.ts`](/packages/io/api/index#tsupconfigts) | file |                                                |
+| [`errors.ts`](/packages/io/api/index#errorsts)          | file |                                                |
+| [`result.ts`](/packages/io/api/index#resultts)          | file |                                                |
+| [`config.ts`](/packages/io/api/index#configts)          | file |                                                |
+| [`context.ts`](/packages/io/api/index#contextts)        | file |                                                |
+| [`env.ts`](/packages/io/api/index#envts)                | file |                                                |
+| [`logger.ts`](/packages/io/api/index#loggerts)          | file |                                                |
+| [`io.ts`](/packages/io/api/index#iots)                  | file |                                                |
+| [`index.ts`](/packages/io/api/index#indexts)            | file | Core IO primitives for the projectOS platform. |

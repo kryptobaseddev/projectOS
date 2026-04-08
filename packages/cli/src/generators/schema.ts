@@ -1,9 +1,19 @@
+/**
+ * @packageDocumentation
+ *
+ * Internal Zod schema file generators used by `pos init`.
+ *
+ * @internal
+ */
+
 import { entityName, schemaFileName } from './names.js';
 import type { FileWriter } from './files.js';
 
 /**
  * Generate a Zod schema file + barrel for a domain.
  * Produces: {domain}/{entity}.schema.ts and {domain}/index.ts
+ *
+ * @internal
  */
 export function generateDomainSchema(
 	w: FileWriter,
@@ -64,7 +74,10 @@ export const __schemas = { ${Name}, ${Name}Create, ${Name}Update } as const;
 	);
 }
 
-/** Generate the contracts barrel index that re-exports all domains. */
+/**
+ * Generate the contracts barrel index that re-exports all domains.
+ * @internal
+ */
 export function generateContractsIndex(
 	w: FileWriter,
 	basePath: string,

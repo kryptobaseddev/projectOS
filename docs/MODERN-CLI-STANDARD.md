@@ -776,7 +776,7 @@ Every CLI application MUST ship a `SKILL.md` file for AI agent discovery:
 ---
 name: "mycli"
 description: "What the CLI does in one sentence"
-version: "1.0.0"
+version: "X.Y.Z"
 ---
 
 # mycli

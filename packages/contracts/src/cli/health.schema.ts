@@ -34,7 +34,7 @@ export const ServiceHealth = z
 		status: ServiceStatus,
 		lastCheck: z.string().datetime().optional().describe('Timestamp of last health check'),
 		message: z.string().optional().describe('Status message or error detail'),
-		metadata: z.record(z.unknown()).optional().describe('Service-specific health data'),
+		metadata: z.record(z.string(), z.unknown()).optional().describe('Service-specific health data'),
 	})
 	.describe('Health report for a single service');
 
