@@ -20,13 +20,13 @@
   "dependencies": {
     "@projectos/contracts": "workspace:*",
     "@projectos/io": "workspace:*",
-    "citty": "^0.1.6",
+    "citty": "^0.2.2",
     "env-paths": "^3.0.0",
     "tree-kill": "^1.2.2",
     "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@forge-ts/cli": "^0.23.0",
+    "@forge-ts/cli": "^0.23.1",
     "@types/node": "^22.0.0",
     "tsup": "^8.3.0",
     "typescript": "^5.7.0"

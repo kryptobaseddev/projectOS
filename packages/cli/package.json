@@ -57,7 +57,7 @@
     "prepublishOnly": "forge-ts prepublish"
   },
   "dependencies": {
-    "citty": "^0.1.6",
+    "citty": "^0.2.2",
     "env-paths": "^3.0.0",
     "glob": "^11.0.0",
     "pino": "^9.6.0",
@@ -66,7 +66,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@forge-ts/cli": "^0.23.0",
+    "@forge-ts/cli": "^0.23.1",
     "@projectos/cli-kernel": "workspace:*",
     "@projectos/codegen": "workspace:*",
     "@projectos/contracts": "workspace:*",

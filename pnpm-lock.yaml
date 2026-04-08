@@ -12,11 +12,11 @@ importers:
         specifier: ^1.9.0
         version: 1.9.4
       '@forge-ts/core':
-        specifier: ^0.23.0
-        version: 0.23.0
+        specifier: ^0.23.1
+        version: 0.23.1
       turbo:
-        specifier: ^2.3.0
-        version: 2.9.3
+        specifier: ^2.9.5
+        version: 2.9.5
       typescript:
         specifier: ^5.7.0
         version: 5.9.3
@@ -27,8 +27,8 @@ importers:
   packages/cli:
     dependencies:
       citty:
-        specifier: ^0.1.6
-        version: 0.1.6
+        specifier: ^0.2.2
+        version: 0.2.2
       env-paths:
         specifier: ^3.0.0
         version: 3.0.0
@@ -49,8 +49,8 @@ importers:
         version: 4.3.6
     devDependencies:
       '@forge-ts/cli':
-        specifier: ^0.23.0
-        version: 0.23.0
+        specifier: ^0.23.1
+        version: 0.23.1
       '@projectos/cli-kernel':
         specifier: workspace:*
         version: link:../cli-kernel
@@ -82,8 +82,8 @@ importers:
         specifier: workspace:*
         version: link:../io
       citty:
-        specifier: ^0.1.6
-        version: 0.1.6
+        specifier: ^0.2.2
+        version: 0.2.2
       env-paths:
         specifier: ^3.0.0
         version: 3.0.0
@@ -95,8 +95,8 @@ importers:
         version: 4.3.6
     devDependencies:
       '@forge-ts/cli':
-        specifier: ^0.23.0
-        version: 0.23.0
+        specifier: ^0.23.1
+        version: 0.23.1
       '@types/node':
         specifier: ^22.0.0
         version: 22.19.17
@@ -120,8 +120,8 @@ importers:
         version: 4.3.6
     devDependencies:
       '@forge-ts/cli':
-        specifier: ^0.23.0
-        version: 0.23.0
+        specifier: ^0.23.1
+        version: 0.23.1
       '@types/node':
         specifier: ^22.0.0
         version: 22.19.17
@@ -139,8 +139,8 @@ importers:
         version: 4.3.6
     devDependencies:
       '@forge-ts/cli':
-        specifier: ^0.23.0
-        version: 0.23.0
+        specifier: ^0.23.1
+        version: 0.23.1
       typescript:
         specifier: ^5.7.0
         version: 5.9.3
@@ -161,8 +161,8 @@ importers:
         version: 4.3.6
     devDependencies:
       '@forge-ts/cli':
-        specifier: ^0.23.0
-        version: 0.23.0
+        specifier: ^0.23.1
+        version: 0.23.1
       tsup:
         specifier: ^8.3.0
         version: 8.5.1(postcss@8.5.8)(typescript@5.9.3)
@@ -183,8 +183,8 @@ importers:
         version: 4.3.6
     devDependencies:
       '@forge-ts/cli':
-        specifier: ^0.23.0
-        version: 0.23.0
+        specifier: ^0.23.1
+        version: 0.23.1
       typescript:
         specifier: ^5.7.0
         version: 5.9.3
@@ -259,8 +259,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@cleocode/lafs@2026.4.0':
-    resolution: {integrity: sha512-bN6MqUFcxxMEPHL/3CvrmcMdgxbKsnG3H8+cGwOlKvRfFsZkUa5RLaDYILwCGKzspRbZDATDI5LxYAaL+Ibn4A==}
+  '@cleocode/lafs@2026.4.11':
+    resolution: {integrity: sha512-X/FeGM5NgBG6bwVdvPcyHCdWnDCpMW7v/4w5O5xDVdeZZGKdTWC+j7g1BeqW1T5QB1FPLoZDDpNvb3MItyrAlg==}
+    engines: {node: '>=22.0.0'}
     hasBin: true
 
   '@esbuild/aix-ppc64@0.27.7':
@@ -419,28 +420,28 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@forge-ts/api@0.23.0':
-    resolution: {integrity: sha512-mCbf+8Jn93EDEvGb8v/k6PVedv3EVIH2Ty95DpdeYzfJyA+EKoUzZmLoI8nbX6u6quEu8FtA3D5YAp0Yd2Yu8g==}
+  '@forge-ts/api@0.23.1':
+    resolution: {integrity: sha512-jnJ1gsULPt7fl/J9LXwUtSp1JqL7HH/17W2Dy8NpCzBPQfd06gbwf2uv+YZL898+s1DZanyEN3Nvt9T3j4b2/w==}
     engines: {node: '>=22.0.0'}
 
-  '@forge-ts/cli@0.23.0':
-    resolution: {integrity: sha512-aBiirXew9oWLBf8IEgUda/f9VfxuJT/2mRF56J9ccYHzKJxD+s7nyZ1Z5qghMnTjlH3lWsqwX/e5AxEPe0qyig==}
+  '@forge-ts/cli@0.23.1':
+    resolution: {integrity: sha512-vFi/XAgG6flIUlOo9ZgFQSFyUy9ZXY1cv7JkD+fUc7C0P65vIk+0ISUrxh84dhUrwj21MvlBDIvDMfdU8zk/yA==}
     hasBin: true
 
-  '@forge-ts/core@0.23.0':
-    resolution: {integrity: sha512-kRqpy40KDpEaXYYxNSOqGtd0PcVtPc0lu8kQRdVQzD5FPcAZ3eSNvZq+BYvDuMuKdZY3OAhGNFA85gPh2BPZIg==}
+  '@forge-ts/core@0.23.1':
+    resolution: {integrity: sha512-q2HUECWPS0MxaS3UaQc7IN2PVmhOua+LhHaMGGaIWqquZb1TONyklJWnqcpCXfR5Ajnyjrn0BVoWP9AT3r/zrQ==}
     engines: {node: '>=22.0.0'}
 
-  '@forge-ts/doctest@0.23.0':
-    resolution: {integrity: sha512-AEF45WjXq7FekliGtpoMklMxo9M+cM6Zi7OTmPFVQzk9ywOGq9Z7MDYoMzrdPqNuqzNksdblb28EO36Imakxog==}
+  '@forge-ts/doctest@0.23.1':
+    resolution: {integrity: sha512-84gEdc1mCLAH1icX3kVHt5HKFb1xItSsnwjwKmERr3XHj5kYFKwnCSHCxt0aMpTSgIkUmJ9uaXv7N/XU0n+S8g==}
     engines: {node: '>=22.0.0'}
 
-  '@forge-ts/enforcer@0.23.0':
-    resolution: {integrity: sha512-9k3JA1eABGyvSMhsj9Qx/X7cOHZIg/SwON64d9UntKIyqMEeyj+P3kLHYGq2xcBJRrpu+Mhxa6KrCb7SsWoZzg==}
+  '@forge-ts/enforcer@0.23.1':
+    resolution: {integrity: sha512-vLK4SZVm9bBeVgvexBlmWPg5hcfqw6DhZJPqxh1K9RZbyNvldDNeB38KnGugXuhjsqrd+Nqhp13918vIgHb8OQ==}
     engines: {node: '>=22.0.0'}
 
-  '@forge-ts/gen@0.23.0':
-    resolution: {integrity: sha512-sdWOg1ezs0EmW2yKEQkGZnhssGWkor9D3PtZuUZoz/MDI4lDLAiy4+eVtyvIkMNF4w9+WWRmzgf4ZLA6Ks6zVQ==}
+  '@forge-ts/gen@0.23.1':
+    resolution: {integrity: sha512-/mNNly5zkTjJy919u4PghpZMPMYFB+vufmFV7t1dRUMTTtgtsiHTMm2qfryMZRLupA7pULz9L2v1fNLTT87kiw==}
     engines: {node: '>=18'}
 
   '@isaacs/cliui@9.0.0':
@@ -594,33 +595,33 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@turbo/darwin-64@2.9.3':
-    resolution: {integrity: sha512-P8foouaP+y/p+hhEGBoZpzMbpVvUMwPjDpcy6wN7EYfvvyISD1USuV27qWkczecihwuPJzQ1lDBuL8ERcavTyg==}
+  '@turbo/darwin-64@2.9.5':
+    resolution: {integrity: sha512-qPxhKsLMQP+9+dsmPgAGidi5uNifD4AoAOnEnljab3Qgn0QZRR31Hp+/CgW3Ia5AanWj6JuLLTBYvuQj4mqTWg==}
     cpu: [x64]
     os: [darwin]
 
-  '@turbo/darwin-arm64@2.9.3':
-    resolution: {integrity: sha512-SIzEkvtNdzdI50FJDaIQ6kQGqgSSdFPcdn0wqmmONN6iGKjy6hsT+EH99GP65FsfV7DLZTh2NmtTIRl2kdoz5Q==}
+  '@turbo/darwin-arm64@2.9.5':
+    resolution: {integrity: sha512-vkF/9F/l3aWd4bHxTui5Hh0F5xrTZ4e3rbBsc57zA6O8gNbmHN3B6eZ5psAIP2CnJRZ8ZxRjV3WZHeNXMXkPBw==}
     cpu: [arm64]
     os: [darwin]
 
-  '@turbo/linux-64@2.9.3':
-    resolution: {integrity: sha512-pLRwFmcHHNBvsCySLS6OFabr/07kDT2pxEt/k6eBf/3asiVQZKJ7Rk88AafQx2aYA641qek4RsXvYO3JYpiBug==}
+  '@turbo/linux-64@2.9.5':
+    resolution: {integrity: sha512-z/Get5NUaUxm5HSGFqVMICDRjFNsCUhSc4wnFa/PP1QD0NXCjr7bu9a2EM6md/KMCBW0Qe393Ac+UM7/ryDDTw==}
     cpu: [x64]
     os: [linux]
 
-  '@turbo/linux-arm64@2.9.3':
-    resolution: {integrity: sha512-gy6ApUroC2Nzv+qjGtE/uPNkhHAFU4c8God+zd5Aiv9L9uBgHlxVJpHT3XWl5xwlJZ2KWuMrlHTaS5kmNB+q1Q==}
+  '@turbo/linux-arm64@2.9.5':
+    resolution: {integrity: sha512-jyBifaNoI5/NheyswomiZXJvjdAdvT7hDRYzQ4meP0DKGvpXUjnqsD+4/J2YSDQ34OHxFkL30FnSCUIVOh2PHw==}
     cpu: [arm64]
     os: [linux]
 
-  '@turbo/windows-64@2.9.3':
-    resolution: {integrity: sha512-d0YelTX6hAsB7kIEtGB3PzIzSfAg3yDoUlHwuwJc3adBXUsyUIs0YLG+1NNtuhcDOUGnWQeKUoJ2pGWvbpRj7w==}
+  '@turbo/windows-64@2.9.5':
+    resolution: {integrity: sha512-ph24K5uPtvo7UfuyDXnBiB/8XvrO+RQWbbw5zkA/bVNoy9HDiNoIJJj3s62MxT9tjEb6DnPje5PXSz1UR7QAyg==}
     cpu: [x64]
     os: [win32]
 
-  '@turbo/windows-arm64@2.9.3':
-    resolution: {integrity: sha512-/08CwpKJl3oRY8nOlh2YgilZVJDHsr60XTNxRhuDeuFXONpUZ5X+Nv65izbG/xBew9qxcJFbDX9/sAmAX+ITcQ==}
+  '@turbo/windows-arm64@2.9.5':
+    resolution: {integrity: sha512-6c5RccT/+iR39SdT1G5HyZaD2n57W77o+l0TTfxG/cVlhV94Acyg2gTQW7zUOhW1BeQpBjHzu9x8yVBZwrHh7g==}
     cpu: [arm64]
     os: [win32]
 
@@ -789,9 +790,6 @@ packages:
     resolution: {integrity: sha512-Qgzu8kfBvo+cA4962jnP1KkS6Dop5NS6g7R5LFYJr4b8Ub94PPQXUksCw9PvXoeXPRRddRNC5C1JQUR2SMGtnA==}
     engines: {node: '>= 14.16.0'}
 
-  citty@0.1.6:
-    resolution: {integrity: sha512-tskPPKEs8D2KPafUypv2gxwJP8h/OaJmC82QQGGDQcHvXX43xF2VDACcJVmZ0EuSxkpO9Kc4MlrA3q0+FG58AQ==}
-
   citty@0.2.2:
     resolution: {integrity: sha512-+6vJA3L98yv+IdfKGZHBNiGW5KHn22e/JwID0Strsz8h4S/csAu/OuICwxrg44k5MRiZHWIo8XXuJgQTriRP4w==}
 
@@ -814,8 +812,8 @@ packages:
     resolution: {integrity: sha512-5IKcdX0nnYavi6G7TtOhwkYzyjfJlatbjMjuLSfE2kYT5pMDOilZ4OvMhi637CcDICTmz3wARPoyhqyX1Y+XvA==}
     engines: {node: ^14.18.0 || >=16.10.0}
 
-  content-disposition@1.0.1:
-    resolution: {integrity: sha512-oIXISMynqSqm241k6kcQ5UwttDILMK4BiurCfGEREw6+X9jkkpEe5T9FZaApyLGGOnFuyMWZpdolTXMtvEJ08Q==}
+  content-disposition@1.1.0:
+    resolution: {integrity: sha512-5jRCH9Z/+DRP7rkvY83B+yGIGX96OYdJmzngqnw2SBSxqCFPd0w2km3s5iawpGX8krnwSGmF0FW5Nhr0Hfai3g==}
     engines: {node: '>=18'}
 
   content-type@1.0.5:
@@ -1445,8 +1443,8 @@ packages:
   pump@3.0.4:
     resolution: {integrity: sha512-VS7sjc6KR7e1ukRFhQSY5LM2uBWAUPiOPa/A3mkKmiMwSmRFUITt0xuj+/lesgnCv+dPIEYlkzrcyXgquIHMcA==}
 
-  qs@6.15.0:
-    resolution: {integrity: sha512-mAZTtNCeetKMH+pSjrb76NAM8V9a05I9aBZOHztWy/UqcJdQYNsf59vrRKWnojAT9Y+GbIvoTBC++CPHqpDBhQ==}
+  qs@6.15.1:
+    resolution: {integrity: sha512-6YHEFRL9mfgcAvql/XhwTvf5jKcOiiupt2FiJxHkiX1z4j7WL8J/jRHYLluORvc1XxB5rV20KoeK00gVJamspg==}
     engines: {node: '>=0.6'}
 
   quick-format-unescaped@4.0.4:
@@ -1538,8 +1536,8 @@ packages:
     resolution: {integrity: sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==}
     engines: {node: '>=8'}
 
-  side-channel-list@1.0.0:
-    resolution: {integrity: sha512-FCLHtRD/gnpCiCHEiJLOwdmFP+wzCmDEkc9y7NsYxeF4u7Btsn1ZuwgwJGxImImHicJArLP4R0yX4c2KCrMrTA==}
+  side-channel-list@1.0.1:
+    resolution: {integrity: sha512-mjn/0bi/oUURjc5Xl7IaWi/OJJJumuoJFQJfDDyO46+hBWsfaVM65TBHq2eoZBhzl9EchxOijpkbRC8SVBQU0w==}
     engines: {node: '>= 0.4'}
 
   side-channel-map@1.0.1:
@@ -1677,8 +1675,8 @@ packages:
       typescript:
         optional: true
 
-  turbo@2.9.3:
-    resolution: {integrity: sha512-J/VUvsGRykPb9R8Kh8dHVBOqioDexLk9BhLCU/ZybRR+HN9UR3cURdazFvNgMDt9zPP8TF6K73Z+tplfmi0PqQ==}
+  turbo@2.9.5:
+    resolution: {integrity: sha512-JXNkRe6H6MjSlk5UQRTjyoKX5YN2zlc2632xcSlSFBao5yvbMWTpv9SNolOZlZmUlcDOHuszPLItbKrvcXnnZA==}
     hasBin: true
 
   type-is@2.0.1:
@@ -1872,7 +1870,7 @@ snapshots:
   '@biomejs/cli-win32-x64@1.9.4':
     optional: true
 
-  '@cleocode/lafs@2026.4.0':
+  '@cleocode/lafs@2026.4.11':
     dependencies:
       '@a2a-js/sdk': 0.3.13(express@5.2.1)
       ajv: 8.18.0
@@ -1961,18 +1959,18 @@ snapshots:
   '@esbuild/win32-x64@0.27.7':
     optional: true
 
-  '@forge-ts/api@0.23.0':
+  '@forge-ts/api@0.23.1':
     dependencies:
-      '@forge-ts/core': 0.23.0
+      '@forge-ts/core': 0.23.1
 
-  '@forge-ts/cli@0.23.0':
+  '@forge-ts/cli@0.23.1':
     dependencies:
-      '@cleocode/lafs': 2026.4.0
-      '@forge-ts/api': 0.23.0
-      '@forge-ts/core': 0.23.0
-      '@forge-ts/doctest': 0.23.0
-      '@forge-ts/enforcer': 0.23.0
-      '@forge-ts/gen': 0.23.0
+      '@cleocode/lafs': 2026.4.11
+      '@forge-ts/api': 0.23.1
+      '@forge-ts/core': 0.23.1
+      '@forge-ts/doctest': 0.23.1
+      '@forge-ts/enforcer': 0.23.1
+      '@forge-ts/gen': 0.23.1
       citty: 0.2.2
       consola: 3.4.2
     transitivePeerDependencies:
@@ -1980,23 +1978,23 @@ snapshots:
       - '@grpc/grpc-js'
       - supports-color
 
-  '@forge-ts/core@0.23.0':
+  '@forge-ts/core@0.23.1':
     dependencies:
       '@microsoft/tsdoc': 0.16.0
       '@microsoft/tsdoc-config': 0.18.1
       typescript: 6.0.2
 
-  '@forge-ts/doctest@0.23.0':
+  '@forge-ts/doctest@0.23.1':
     dependencies:
-      '@forge-ts/core': 0.23.0
+      '@forge-ts/core': 0.23.1
 
-  '@forge-ts/enforcer@0.23.0':
+  '@forge-ts/enforcer@0.23.1':
     dependencies:
-      '@forge-ts/core': 0.23.0
+      '@forge-ts/core': 0.23.1
 
-  '@forge-ts/gen@0.23.0':
+  '@forge-ts/gen@0.23.1':
     dependencies:
-      '@forge-ts/core': 0.23.0
+      '@forge-ts/core': 0.23.1
       ckm-sdk: 2026.3.3
       gray-matter: 4.0.3
       remark-frontmatter: 5.0.0
@@ -2111,22 +2109,22 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.60.1':
     optional: true
 
-  '@turbo/darwin-64@2.9.3':
+  '@turbo/darwin-64@2.9.5':
     optional: true
 
-  '@turbo/darwin-arm64@2.9.3':
+  '@turbo/darwin-arm64@2.9.5':
     optional: true
 
-  '@turbo/linux-64@2.9.3':
+  '@turbo/linux-64@2.9.5':
     optional: true
 
-  '@turbo/linux-arm64@2.9.3':
+  '@turbo/linux-arm64@2.9.5':
     optional: true
 
-  '@turbo/windows-64@2.9.3':
+  '@turbo/windows-64@2.9.5':
     optional: true
 
-  '@turbo/windows-arm64@2.9.3':
+  '@turbo/windows-arm64@2.9.5':
     optional: true
 
   '@types/chai@5.2.3':
@@ -2250,7 +2248,7 @@ snapshots:
       http-errors: 2.0.1
       iconv-lite: 0.7.2
       on-finished: 2.4.1
-      qs: 6.15.0
+      qs: 6.15.1
       raw-body: 3.0.2
       type-is: 2.0.1
     transitivePeerDependencies:
@@ -2303,10 +2301,6 @@ snapshots:
     dependencies:
       readdirp: 4.1.2
 
-  citty@0.1.6:
-    dependencies:
-      consola: 3.4.2
-
   citty@0.2.2: {}
 
   ckm-sdk@2026.3.3: {}
@@ -2319,7 +2313,7 @@ snapshots:
 
   consola@3.4.2: {}
 
-  content-disposition@1.0.1: {}
+  content-disposition@1.1.0: {}
 
   content-type@1.0.5: {}
 
@@ -2433,7 +2427,7 @@ snapshots:
     dependencies:
       accepts: 2.0.0
       body-parser: 2.2.2
-      content-disposition: 1.0.1
+      content-disposition: 1.1.0
       content-type: 1.0.5
       cookie: 0.7.2
       cookie-signature: 1.2.2
@@ -2451,7 +2445,7 @@ snapshots:
       once: 1.4.0
       parseurl: 1.3.3
       proxy-addr: 2.0.7
-      qs: 6.15.0
+      qs: 6.15.1
       range-parser: 1.2.1
       router: 2.2.0
       send: 1.2.1
@@ -3228,7 +3222,7 @@ snapshots:
       end-of-stream: 1.4.5
       once: 1.4.0
 
-  qs@6.15.0:
+  qs@6.15.1:
     dependencies:
       side-channel: 1.1.0
 
@@ -3384,7 +3378,7 @@ snapshots:
 
   shebang-regex@3.0.0: {}
 
-  side-channel-list@1.0.0:
+  side-channel-list@1.0.1:
     dependencies:
       es-errors: 1.3.0
       object-inspect: 1.13.4
@@ -3408,7 +3402,7 @@ snapshots:
     dependencies:
       es-errors: 1.3.0
       object-inspect: 1.13.4
-      side-channel-list: 1.0.0
+      side-channel-list: 1.0.1
       side-channel-map: 1.0.1
       side-channel-weakmap: 1.0.2
 
@@ -3522,14 +3516,14 @@ snapshots:
       - tsx
       - yaml
 
-  turbo@2.9.3:
+  turbo@2.9.5:
     optionalDependencies:
-      '@turbo/darwin-64': 2.9.3
-      '@turbo/darwin-arm64': 2.9.3
-      '@turbo/linux-64': 2.9.3
-      '@turbo/linux-arm64': 2.9.3
-      '@turbo/windows-64': 2.9.3
-      '@turbo/windows-arm64': 2.9.3
+      '@turbo/darwin-64': 2.9.5
+      '@turbo/darwin-arm64': 2.9.5
+      '@turbo/linux-64': 2.9.5
+      '@turbo/linux-arm64': 2.9.5
+      '@turbo/windows-64': 2.9.5
+      '@turbo/windows-arm64': 2.9.5
 
   type-is@2.0.1:
     dependencies:
