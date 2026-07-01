@@ -19,7 +19,7 @@
     "prepublishOnly": "forge-ts prepublish"
   },
   "devDependencies": {
-    "@biomejs/biome": "^1.9.0",
+    "@biomejs/biome": "^2.5.2",
     "@forge-ts/core": "^0.23.0",
     "turbo": "^2.3.0",
     "typescript": "^5.7.0",
